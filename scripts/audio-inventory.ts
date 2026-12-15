@@ -17,7 +17,7 @@ const english = (t?: string) => !!t && /[a-z]/i.test(t) && !/[·_…]|^\d+$|^[A-
 const voiceOf = (t: string): 'F' | 'M' => (/\?$/.test(t.trim()) || !/\s/.test(t.trim()) || t.split(' ').length <= 2 ? 'F' : 'M');
 const add = (t: string | undefined, where: string): void => {
   if (t && t.includes(' / ')) { t.split(' / ').forEach((x) => add(x, where)); return; }
-  if (!english(t)) return;
+  if (!english(t) || /^(i|you|he|she|it|yes, he|yes, she)$/i.test(t!.trim())) return;
   const text = t!.replace(/^“|”$/g, '').trim();
   const key = phraseKey(text);
   if (!key || (manifest as Record<string, string>)[key]) return;
