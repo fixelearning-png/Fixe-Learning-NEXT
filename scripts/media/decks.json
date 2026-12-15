@@ -1,0 +1,1128 @@
+{
+"L01": [
+{
+"n": 1,
+"hidden": false,
+"title": "First Day, First Hello",
+"media": []
+},
+{
+"n": 2,
+"hidden": false,
+"title": "Alex",
+"media": []
+},
+{
+"n": 3,
+"hidden": false,
+"title": "Mia",
+"media": []
+},
+{
+"n": 4,
+"hidden": false,
+"title": "Teacher Carlos",
+"media": []
+},
+{
+"n": 5,
+"hidden": false,
+"title": "Hello!",
+"media": []
+},
+{
+"n": 6,
+"hidden": false,
+"title": "Places",
+"media": [
+"media-6-3.mp4"
+]
+},
+{
+"n": 7,
+"hidden": false,
+"title": "Who are they?",
+"media": [
+"media-7-3.mp4"
+]
+},
+{
+"n": 8,
+"hidden": false,
+"title": "Your secret name",
+"media": []
+},
+{
+"n": 9,
+"hidden": false,
+"title": "Nia",
+"media": []
+},
+{
+"n": 10,
+"hidden": false,
+"title": "Dialogue B",
+"media": [
+"media-10-3.mp3"
+]
+},
+{
+"n": 11,
+"hidden": false,
+"title": "Dialogue B",
+"media": [
+"media-11-3.mp3"
+]
+},
+{
+"n": 12,
+"hidden": false,
+"title": "Dialogue A",
+"media": [
+"media-12-3.mp3"
+]
+},
+{
+"n": 13,
+"hidden": false,
+"title": "Dialogue A",
+"media": [
+"media-13-3.mp3"
+]
+},
+{
+"n": 14,
+"hidden": false,
+"title": "Dialogues B and A",
+"media": []
+},
+{
+"n": 15,
+"hidden": false,
+"title": "Listen and repeat",
+"media": [
+"media-15-4.mp3"
+]
+},
+{
+"n": 16,
+"hidden": false,
+"title": "Numbers 0–10",
+"media": [
+"media-16-3.mp3"
+]
+},
+{
+"n": 17,
+"hidden": false,
+"title": "Listen and write",
+"media": [
+"media-17-3.mp3"
+]
+},
+{
+"n": 18,
+"hidden": false,
+"title": "My first name and my class",
+"media": [
+"media-18-4.mp3"
+]
+},
+{
+"n": 19,
+"hidden": false,
+"title": "I’m · You’re · Are you…?",
+"media": []
+},
+{
+"n": 20,
+"hidden": false,
+"title": "Complete and say",
+"media": []
+},
+{
+"n": 21,
+"hidden": false,
+"title": "Negative and questions",
+"media": []
+},
+{
+"n": 22,
+"hidden": false,
+"title": "I’m not · You aren’t",
+"media": []
+},
+{
+"n": 23,
+"hidden": false,
+"title": "Yes or no?",
+"media": []
+},
+{
+"n": 24,
+"hidden": false,
+"title": "Mia’s badge",
+"media": []
+},
+{
+"n": 25,
+"hidden": false,
+"title": "At the classroom door",
+"media": [
+"media-25-4.mp3"
+]
+},
+{
+"n": 26,
+"hidden": false,
+"title": "At the welcome desk",
+"media": [
+"media-26-4.mp3"
+]
+},
+{
+"n": 27,
+"hidden": false,
+"title": "Beatriz",
+"media": []
+},
+{
+"n": 28,
+"hidden": false,
+"title": "Mateus",
+"media": []
+},
+{
+"n": 29,
+"hidden": false,
+"title": "Find your class",
+"media": []
+},
+{
+"n": 30,
+"hidden": false,
+"title": "Welcome Desk",
+"media": []
+},
+{
+"n": 31,
+"hidden": false,
+"title": "Welcome Desk – Your Turn",
+"media": []
+},
+{
+"n": 32,
+"hidden": false,
+"title": "Word bank",
+"media": []
+},
+{
+"n": 33,
+"hidden": false,
+"title": "Word bank",
+"media": []
+},
+{
+"n": 34,
+"hidden": false,
+"title": "Word bank",
+"media": []
+},
+{
+"n": 35,
+"hidden": false,
+"title": "Word bank",
+"media": []
+},
+{
+"n": 36,
+"hidden": false,
+"title": "I can…",
+"media": []
+},
+{
+"n": 37,
+"hidden": false,
+"title": "After class",
+"media": []
+},
+{
+"n": 38,
+"hidden": false,
+"title": "What next?",
+"media": []
+},
+{
+"n": 39,
+"hidden": false,
+"title": "Thank you!",
+"media": []
+},
+{
+"n": 40,
+"hidden": true,
+"title": "A New Face",
+"media": []
+},
+{
+"n": 41,
+"hidden": true,
+"title": "A New Face",
+"media": [
+"media-41-5.mp3"
+]
+},
+{
+"n": 42,
+"hidden": true,
+"title": "A New Face",
+"media": []
+},
+{
+"n": 43,
+"hidden": true,
+"title": "Class One or Two?",
+"media": [
+"media-43-5.mp3"
+]
+},
+{
+"n": 44,
+"hidden": true,
+"title": "Class One or Two?",
+"media": []
+},
+{
+"n": 45,
+"hidden": true,
+"title": "Is this my class?",
+"media": [
+"media-45-4.mp3"
+]
+},
+{
+"n": 46,
+"hidden": true,
+"title": "In the classroom",
+"media": [
+"media-46-4.mp3"
+]
+},
+{
+"n": 47,
+"hidden": true,
+"title": "zero",
+"media": [
+"media-47-3.mp3"
+]
+},
+{
+"n": 48,
+"hidden": true,
+"title": "Transcript · Dialogue B · On the first day",
+"media": []
+},
+{
+"n": 49,
+"hidden": true,
+"title": "Transcript · Dialogue A · At reception",
+"media": []
+},
+{
+"n": 50,
+"hidden": true,
+"title": "Transcript · Dialogue B · On the first day",
+"media": []
+},
+{
+"n": 51,
+"hidden": true,
+"title": "Transcript · Dialogue C · At the classroom door",
+"media": []
+},
+{
+"n": 52,
+"hidden": true,
+"title": "Transcript · Dialogue E · At the welcome desk",
+"media": []
+},
+{
+"n": 53,
+"hidden": true,
+"title": "Transcript · Dialogue D · Is this my class?",
+"media": []
+},
+{
+"n": 54,
+"hidden": true,
+"title": "Transcript · Dialogue F · In the classroom",
+"media": []
+},
+{
+"n": 55,
+"hidden": true,
+"title": "Transcript · A New Face",
+"media": []
+},
+{
+"n": 56,
+"hidden": true,
+"title": "Transcript · Class One or Two?",
+"media": []
+}
+],
+"L02": [
+{
+"n": 1,
+"hidden": false,
+"title": "Where Are You From?",
+"media": []
+},
+{
+"n": 2,
+"hidden": false,
+"title": "Classroom Two",
+"media": [
+"media-2-4.mp3"
+]
+},
+{
+"n": 3,
+"hidden": false,
+"title": "Hello again",
+"media": []
+},
+{
+"n": 4,
+"hidden": false,
+"title": "Where are they?",
+"media": [
+"media-4-3.mp4"
+]
+},
+{
+"n": 5,
+"hidden": false,
+"title": "Countries in the video",
+"media": [
+"media-4-3.mp4"
+]
+},
+{
+"n": 6,
+"hidden": false,
+"title": "Angola",
+"media": []
+},
+{
+"n": 7,
+"hidden": false,
+"title": "Portugal",
+"media": []
+},
+{
+"n": 8,
+"hidden": false,
+"title": "Mozambique",
+"media": []
+},
+{
+"n": 9,
+"hidden": false,
+"title": "Cape Verde",
+"media": []
+},
+{
+"n": 10,
+"hidden": false,
+"title": "Brazil",
+"media": []
+},
+{
+"n": 11,
+"hidden": false,
+"title": "Picture match",
+"media": [
+"media-11-8.mp3"
+]
+},
+{
+"n": 12,
+"hidden": false,
+"title": "Angola",
+"media": [
+"media-12-6.mp3"
+]
+},
+{
+"n": 13,
+"hidden": false,
+"title": "Strong syllable",
+"media": [
+"media-13-6.mp3"
+]
+},
+{
+"n": 14,
+"hidden": false,
+"title": "Alex and Mia",
+"media": [
+"media-14-4.mp3"
+]
+},
+{
+"n": 15,
+"hidden": false,
+"title": "Country or nationality?",
+"media": []
+},
+{
+"n": 16,
+"hidden": false,
+"title": "Are you Portuguese?",
+"media": []
+},
+{
+"n": 17,
+"hidden": false,
+"title": "He, she, it",
+"media": []
+},
+{
+"n": 18,
+"hidden": false,
+"title": "He, she or it?",
+"media": []
+},
+{
+"n": 19,
+"hidden": false,
+"title": "Photo practice",
+"media": []
+},
+{
+"n": 20,
+"hidden": false,
+"title": "Photo practice",
+"media": []
+},
+{
+"n": 21,
+"hidden": false,
+"title": "Photo practice",
+"media": []
+},
+{
+"n": 22,
+"hidden": false,
+"title": "Photo practice",
+"media": []
+},
+{
+"n": 23,
+"hidden": false,
+"title": "Negative and questions",
+"media": []
+},
+{
+"n": 24,
+"hidden": false,
+"title": "Isn’t, aren’t, ’m not",
+"media": []
+},
+{
+"n": 25,
+"hidden": false,
+"title": "Yes or no?",
+"media": []
+},
+{
+"n": 26,
+"hidden": false,
+"title": "Four people",
+"media": [
+"media-26-3.mp3"
+]
+},
+{
+"n": 27,
+"hidden": false,
+"title": "He or she?",
+"media": [
+"media-27-3.mp3"
+]
+},
+{
+"n": 28,
+"hidden": false,
+"title": "Find your match",
+"media": []
+},
+{
+"n": 29,
+"hidden": false,
+"title": "Find your match · Round 2",
+"media": []
+},
+{
+"n": 30,
+"hidden": false,
+"title": "Two profiles",
+"media": []
+},
+{
+"n": 31,
+"hidden": false,
+"title": "Meet the new classmates",
+"media": []
+},
+{
+"n": 32,
+"hidden": false,
+"title": "Round 2",
+"media": []
+},
+{
+"n": 33,
+"hidden": false,
+"title": "People and things",
+"media": []
+},
+{
+"n": 34,
+"hidden": false,
+"title": "My profile",
+"media": []
+},
+{
+"n": 35,
+"hidden": false,
+"title": "One sentence",
+"media": []
+},
+{
+"n": 36,
+"hidden": false,
+"title": "I can…",
+"media": []
+},
+{
+"n": 37,
+"hidden": false,
+"title": "What next?",
+"media": []
+},
+{
+"n": 38,
+"hidden": false,
+"title": "Sing along",
+"media": [
+"media-38-3.mp4"
+]
+},
+{
+"n": 39,
+"hidden": false,
+"title": "Thank you!",
+"media": []
+},
+{
+"n": 40,
+"hidden": true,
+"title": "02X1 · A New Classmate",
+"media": []
+},
+{
+"n": 41,
+"hidden": true,
+"title": "02X1 · A New Classmate",
+"media": [
+"media-41-5.mp3"
+]
+},
+{
+"n": 42,
+"hidden": true,
+"title": "02X1 · A New Classmate",
+"media": []
+},
+{
+"n": 43,
+"hidden": true,
+"title": "02X2 · Same Country?",
+"media": [
+"media-43-5.mp3"
+]
+},
+{
+"n": 44,
+"hidden": true,
+"title": "02X2 · Same Country?",
+"media": []
+},
+{
+"n": 45,
+"hidden": true,
+"title": "Groups",
+"media": []
+},
+{
+"n": 46,
+"hidden": true,
+"title": "02X4 · He, she, it",
+"media": [
+"media-46-6.mp3"
+]
+},
+{
+"n": 47,
+"hidden": true,
+"title": "More countries · 1",
+"media": []
+},
+{
+"n": 48,
+"hidden": true,
+"title": "More countries · 2",
+"media": []
+},
+{
+"n": 49,
+"hidden": true,
+"title": "Transcript · Classroom Two",
+"media": []
+},
+{
+"n": 50,
+"hidden": true,
+"title": "Transcript · Core pairs",
+"media": []
+},
+{
+"n": 51,
+"hidden": true,
+"title": "Transcript · Three words",
+"media": []
+},
+{
+"n": 52,
+"hidden": true,
+"title": "Transcript · Ask and answer",
+"media": []
+},
+{
+"n": 53,
+"hidden": true,
+"title": "Transcript · Four profiles",
+"media": []
+},
+{
+"n": 54,
+"hidden": true,
+"title": "Transcript · A New Classmate",
+"media": []
+},
+{
+"n": 55,
+"hidden": true,
+"title": "Transcript · Same Country?",
+"media": []
+},
+{
+"n": 56,
+"hidden": true,
+"title": "Transcript · He, she, it",
+"media": []
+}
+],
+"SC01": [
+{
+"n": 1,
+"hidden": false,
+"title": "Could You Spell That?",
+"media": []
+},
+{
+"n": 2,
+"hidden": false,
+"title": "Say hello",
+"media": []
+},
+{
+"n": 3,
+"hidden": false,
+"title": "What country is it?",
+"media": []
+},
+{
+"n": 4,
+"hidden": false,
+"title": "Where is she from?",
+"media": [
+"media1.mp3"
+]
+},
+{
+"n": 5,
+"hidden": false,
+"title": "Where is he from?",
+"media": [
+"media2.mp3"
+]
+},
+{
+"n": 6,
+"hidden": false,
+"title": "Say the letters",
+"media": []
+},
+{
+"n": 7,
+"hidden": false,
+"title": "Listen and choose",
+"media": [
+"media3.mp3"
+]
+},
+{
+"n": 8,
+"hidden": false,
+"title": "Who spells?",
+"media": []
+},
+{
+"n": 9,
+"hidden": false,
+"title": "Spell your surname",
+"media": []
+},
+{
+"n": 10,
+"hidden": false,
+"title": "Spell your surname",
+"media": []
+},
+{
+"n": 11,
+"hidden": false,
+"title": "Spell your surname · Pair 1",
+"media": []
+},
+{
+"n": 12,
+"hidden": false,
+"title": "Spell your surname · Pair 2",
+"media": []
+},
+{
+"n": 13,
+"hidden": false,
+"title": "Spell your surname · Pair 3",
+"media": []
+},
+{
+"n": 14,
+"hidden": false,
+"title": "Listen for the surname",
+"media": [
+"media4.mp3"
+]
+},
+{
+"n": 15,
+"hidden": false,
+"title": "Check the spelling",
+"media": [
+"media4.mp3"
+]
+},
+{
+"n": 16,
+"hidden": false,
+"title": "At the café",
+"media": []
+},
+{
+"n": 17,
+"hidden": false,
+"title": "Register a guest",
+"media": []
+},
+{
+"n": 18,
+"hidden": false,
+"title": "Register a guest",
+"media": []
+},
+{
+"n": 19,
+"hidden": false,
+"title": "Register a guest · Pair 1",
+"media": []
+},
+{
+"n": 20,
+"hidden": false,
+"title": "Register a guest · Pair 2",
+"media": []
+},
+{
+"n": 21,
+"hidden": false,
+"title": "Register a guest · Pair 3",
+"media": []
+},
+{
+"n": 22,
+"hidden": false,
+"title": "Introduce someone",
+"media": [
+"media5.mp3"
+]
+},
+{
+"n": 23,
+"hidden": false,
+"title": "Who introduces?",
+"media": []
+},
+{
+"n": 24,
+"hidden": false,
+"title": "Introduce your guest",
+"media": []
+},
+{
+"n": 25,
+"hidden": false,
+"title": "Introduce your guest",
+"media": []
+},
+{
+"n": 26,
+"hidden": false,
+"title": "Final challenge",
+"media": []
+},
+{
+"n": 27,
+"hidden": false,
+"title": "SC01 · Could You Spell That?     27",
+"media": []
+},
+{
+"n": 28,
+"hidden": false,
+"title": "Spell the mystery surname",
+"media": []
+},
+{
+"n": 29,
+"hidden": false,
+"title": "Spell the mystery surname · Pair 1",
+"media": []
+},
+{
+"n": 30,
+"hidden": false,
+"title": "Spell the mystery surname · Pair 2",
+"media": []
+},
+{
+"n": 31,
+"hidden": false,
+"title": "Spell the mystery surname · Pair 3",
+"media": []
+},
+{
+"n": 32,
+"hidden": false,
+"title": "A mistake on the form",
+"media": []
+},
+{
+"n": 33,
+"hidden": false,
+"title": "Check the guest form",
+"media": []
+},
+{
+"n": 34,
+"hidden": false,
+"title": "Register a new guest",
+"media": []
+},
+{
+"n": 35,
+"hidden": false,
+"title": "Meet my guest",
+"media": []
+},
+{
+"n": 36,
+"hidden": false,
+"title": "Two guests called Sara",
+"media": []
+},
+{
+"n": 37,
+"hidden": false,
+"title": "Find the right guest",
+"media": []
+},
+{
+"n": 38,
+"hidden": false,
+"title": "Alex meets Mia",
+"media": []
+},
+{
+"n": 39,
+"hidden": false,
+"title": "Two classmates look at a photo",
+"media": []
+},
+{
+"n": 40,
+"hidden": false,
+"title": "Mia registers Alex",
+"media": []
+},
+{
+"n": 41,
+"hidden": false,
+"title": "Getting to Know You",
+"media": []
+},
+{
+"n": 42,
+"hidden": false,
+"title": "My Family and Friends",
+"media": []
+},
+{
+"n": 43,
+"hidden": false,
+"title": "Home, Work and Everyday Life",
+"media": []
+},
+{
+"n": 44,
+"hidden": true,
+"title": "What country is it?",
+"media": []
+},
+{
+"n": 45,
+"hidden": true,
+"title": "Where is it from?",
+"media": []
+},
+{
+"n": 46,
+"hidden": false,
+"title": "Thank You For Coming",
+"media": []
+},
+{
+"n": 47,
+"hidden": false,
+"title": "© 2026 Fixe Learning Portugal Limited. All rights reserved. No part of",
+"media": []
+},
+{
+"n": 48,
+"hidden": true,
+"title": "Private card · Sara Dias",
+"media": []
+},
+{
+"n": 49,
+"hidden": true,
+"title": "Private card · Joana Mota",
+"media": []
+},
+{
+"n": 50,
+"hidden": true,
+"title": "Private card · Daniel Pires",
+"media": []
+},
+{
+"n": 51,
+"hidden": true,
+"title": "Private card · Inês Costa",
+"media": []
+},
+{
+"n": 52,
+"hidden": true,
+"title": "Private card · Paulo Melo",
+"media": []
+},
+{
+"n": 53,
+"hidden": true,
+"title": "Private card · Alex Lima",
+"media": []
+},
+{
+"n": 54,
+"hidden": true,
+"title": "Private card · Sara Costa",
+"media": []
+},
+{
+"n": 55,
+"hidden": true,
+"title": "Transcript · Where is she from?",
+"media": [
+"media1.mp3"
+]
+},
+{
+"n": 56,
+"hidden": true,
+"title": "Transcript · Where is he from?",
+"media": [
+"media2.mp3"
+]
+},
+{
+"n": 57,
+"hidden": true,
+"title": "Transcript · Listen and choose",
+"media": [
+"media3.mp3"
+]
+},
+{
+"n": 58,
+"hidden": true,
+"title": "Transcript · Registration dialogue",
+"media": [
+"media4.mp3"
+]
+},
+{
+"n": 59,
+"hidden": true,
+"title": "Transcript · Introduce someone",
+"media": [
+"media5.mp3"
+]
+},
+{
+"n": 60,
+"hidden": true,
+"title": "Model dialogues · scripts",
+"media": []
+},
+{
+"n": 61,
+"hidden": true,
+"title": "Model dialogues · extension scripts",
+"media": []
+}
+]
+}

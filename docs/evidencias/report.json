@@ -1,0 +1,224 @@
+[
+  {
+    "step": "AC-01 Login bloqueado antes de verificar o e-mail",
+    "ok": true,
+    "detail": "",
+    "t": 3
+  },
+  {
+    "step": "AC-01 Ligação de verificação funciona e não pode ser reutilizada",
+    "ok": true,
+    "detail": "",
+    "t": 3
+  },
+  {
+    "step": "AC-01 Recuperação por ligação temporária de uso único",
+    "ok": true,
+    "detail": "",
+    "t": 4
+  },
+  {
+    "step": "AC-03 Inscrição com preço guardado (cupão 10%) e comprovativo em validação",
+    "ok": true,
+    "detail": "40500.00 Kz · pending_validation",
+    "t": 5
+  },
+  {
+    "step": "AC-09 Estudante sem pagamento validado não acede à aula",
+    "ok": true,
+    "detail": "",
+    "t": 6
+  },
+  {
+    "step": "AC-02 Administrador publica Aula 1 e Aula 2; Social Club 1 fica em revisão (lacunas)",
+    "ok": true,
+    "detail": "L01:published L02:published SC01:review",
+    "t": 8
+  },
+  {
+    "step": "AC-02 Administrador cria curso, módulo/unidade e aula e publica a aula",
+    "ok": true,
+    "detail": "{\"cs\":\"draft\",\"ls\":\"published\",\"acts\":1}",
+    "t": 10
+  },
+  {
+    "step": "AC-03 Pagamento validado, turma atribuída e estudante marcado como testador-piloto",
+    "ok": true,
+    "detail": "",
+    "t": 11
+  },
+  {
+    "step": "Notificações no painel (comprovativo recebido, acesso activo)",
+    "ok": true,
+    "detail": "2 notificações",
+    "t": 11
+  },
+  {
+    "step": "Feedback por item em «Dialogues B and A» (resposta errada assinalada e solução mostrada)",
+    "ok": true,
+    "detail": "",
+    "t": 40
+  },
+  {
+    "step": "Transcrição disponível só depois de responder («Dialogues B and A»)",
+    "ok": true,
+    "detail": "",
+    "t": 40
+  },
+  {
+    "step": "AC-04 Posição do vídeo guardada no servidor",
+    "ok": true,
+    "detail": "posição 14.01s",
+    "t": 141
+  },
+  {
+    "step": "Retoma: depois de sair e entrar noutro dispositivo abre a última actividade",
+    "ok": true,
+    "detail": "a=beatriz-mateus",
+    "t": 143
+  },
+  {
+    "step": "AC-04 Vídeo retoma no ponto anterior (noutro dispositivo)",
+    "ok": true,
+    "detail": "",
+    "t": 143
+  },
+  {
+    "step": "Progresso persistente por actividade",
+    "ok": true,
+    "detail": "20 actividades concluídas antes de sair",
+    "t": 143
+  },
+  {
+    "step": "Aula 1 concluída (todas as actividades obrigatórias)",
+    "ok": true,
+    "detail": "",
+    "t": 146
+  },
+  {
+    "step": "Aula 2 concluída",
+    "ok": true,
+    "detail": "",
+    "t": 294
+  },
+  {
+    "step": "SC01 visível ao testador-piloto com aviso «em revisão»",
+    "ok": true,
+    "detail": "",
+    "t": 295
+  },
+  {
+    "step": "Feedback por item em «Oral quiz» (resposta errada assinalada e solução mostrada)",
+    "ok": true,
+    "detail": "",
+    "t": 297
+  },
+  {
+    "step": "Transcrição disponível só depois de responder («Oral quiz»)",
+    "ok": true,
+    "detail": "",
+    "t": 297
+  },
+  {
+    "step": "Ficha: correcção campo a campo depois da submissão (Lema → Lima)",
+    "ok": true,
+    "detail": "",
+    "t": 344
+  },
+  {
+    "step": "Social Club 1 concluído; extensão bloqueada antes e libertada depois da prática principal",
+    "ok": true,
+    "detail": "",
+    "t": 353
+  },
+  {
+    "step": "Extensão: cartões de conversa, uma pergunta de cada vez, modelo depois da tentativa",
+    "ok": true,
+    "detail": "",
+    "t": 353
+  },
+  {
+    "step": "Resumo do estudante",
+    "ok": true,
+    "detail": "L01: 26/26 actividades, exercícios 30.00/32.00 · L02: 26/26 actividades, exercícios 46.00/46.00 · SC01: 15/15 actividades, exercícios 7.00/9.00",
+    "t": 353
+  },
+  {
+    "step": "AC-09 Estudante sem inscrição: aula, media (403), API de progresso (403) e /admin (404) bloqueados",
+    "ok": true,
+    "detail": "media 403 · progress 403 · admin 404",
+    "t": 354
+  },
+  {
+    "step": "AC-09 Media sem sessão: 401 (sem ligação pública directa)",
+    "ok": true,
+    "detail": "",
+    "t": 354
+  },
+  {
+    "step": "AC-09 Professora de outra turma não vê a Turma Piloto (404)",
+    "ok": true,
+    "detail": "",
+    "t": 355
+  },
+  {
+    "step": "AC-09 Financeiro: sem edição de conteúdos nem relatórios académicos; com relatório de pagamentos",
+    "ok": true,
+    "detail": "conteúdos 404 · progresso 403 · pagamentos 200",
+    "t": 356
+  },
+  {
+    "step": "AUTH-06 Bloqueio após 5 tentativas falhadas e registo de evento de segurança",
+    "ok": true,
+    "detail": "",
+    "t": 361
+  },
+  {
+    "step": "AC-05 Professor vê a turma, regista presença e corrige tarefa",
+    "ok": true,
+    "detail": "",
+    "t": 364
+  },
+  {
+    "step": "AC-07 Ligação da aula ao vivo visível ao professor da turma",
+    "ok": true,
+    "detail": "",
+    "t": 364
+  },
+  {
+    "step": "AC-07 Estudante de outra turma não vê a ligação da Turma Piloto",
+    "ok": true,
+    "detail": "",
+    "t": 364
+  },
+  {
+    "step": "AC-08 Relatório de progresso exportado em CSV",
+    "ok": true,
+    "detail": "9 linhas",
+    "t": 364
+  },
+  {
+    "step": "AC-08 Relatório «estudantes» exportado",
+    "ok": true,
+    "detail": "",
+    "t": 364
+  },
+  {
+    "step": "AC-08 Relatório «presencas» exportado",
+    "ok": true,
+    "detail": "",
+    "t": 364
+  },
+  {
+    "step": "AC-08 Relatório «pagamentos» exportado",
+    "ok": true,
+    "detail": "",
+    "t": 364
+  },
+  {
+    "step": "ADM-03 Registo de auditoria das operações sensíveis",
+    "ok": true,
+    "detail": "19 registos",
+    "t": 365
+  }
+]

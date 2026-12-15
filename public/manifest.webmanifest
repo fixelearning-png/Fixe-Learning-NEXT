@@ -1,0 +1,2 @@
+{ "name": "Fixe Learning NEXT", "short_name": "Fixe Learning", "start_url": "/painel", "display": "standalone", "background_color": "#091629", "theme_color": "#091629", "lang": "pt-PT",
+  "icons": [{ "src": "/brand/icon-192.png", "sizes": "192x192", "type": "image/png" }] }

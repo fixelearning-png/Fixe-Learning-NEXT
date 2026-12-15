@@ -1,0 +1,39 @@
+{
+  "name": "fixe-learning-next",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Fixe Learning NEXT — plataforma de aprendizagem (MVP, Unidade 1 Beginner A1)",
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "db:migrate": "tsx scripts/migrate.ts up",
+    "db:rollback": "tsx scripts/migrate.ts down",
+    "db:seed": "tsx scripts/seed.ts",
+    "db:reset": "tsx scripts/migrate.ts reset && tsx scripts/seed.ts",
+    "test": "tsx --test tests/unit/*.test.ts",
+    "e2e": "node tests/e2e/run.mjs",
+    "typecheck": "tsc --noEmit",
+    "docs": "tsx scripts/docs/generate.ts",
+    "backup": "bash scripts/ops/backup.sh",
+    "restore:test": "bash scripts/ops/restore-test.sh",
+    "media:prepare": "python3 scripts/media/prepare_media.py"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "next": "15.5.29",
+    "pg": "^8.16.3",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.0",
+    "@types/pg": "^8.15.5",
+    "@types/react": "^19.1.12",
+    "@types/react-dom": "^19.1.9",
+    "playwright-core": "^1.55.0",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2"
+  }
+}

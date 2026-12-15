@@ -1,0 +1,9 @@
+users              origem=9      restaurado=9      OK
+enrolments         origem=3      restaurado=3      OK
+payments           origem=1      restaurado=1      OK
+activity_progress  origem=69     restaurado=69     OK
+attempts           origem=27     restaurado=27     OK
+lesson_progress    origem=3      restaurado=3      OK
+attendance         origem=2      restaurado=2      OK
+audit_log          origem=15     restaurado=15     OK
+restauro em 0 s · backup: /tmp/fixe-backups/20261215T023239Z/ · resultado: SUCESSO

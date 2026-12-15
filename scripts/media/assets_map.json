@@ -1,0 +1,31 @@
+{
+ "L01": {
+  "cover": "image-1-1.jpg", "alex": "image-2-3.jpg", "mia": "image-3-3.jpg", "teacher_carlos": "image-4-3.jpg",
+  "hello_circle": "image-5-3.jpg", "video1_poster": "image-6-5.png", "scene_door": "image-6-6.jpg", "scene_reception": "image-6-7.jpg",
+  "scene_corridor": "image-6-8.jpg", "video2_poster": "image-7-5.png", "secret_name": "image-8-3.jpg", "nia": "image-9-3.jpg",
+  "nia_alex_reception": "image-13-6.jpg", "alex_mia_corridor": "image-15-3.jpg", "carlos_badge": "image-18-3.jpg",
+  "mia_badge": "image-24-3.jpg", "classroom_door": "image-25-3.jpg", "welcome_desk": "image-26-3.jpg", "beatriz": "image-27-3.jpg",
+  "mateus": "image-28-3.jpg", "beatriz_mateus": "image-29-3.jpg", "nia_mateus": "image-30-3.jpg", "your_turn": "image-31-3.jpg",
+  "blank_badge": "image-31-4.jpg", "after_class": "image-37-3.jpg", "is_this_my_class": "image-45-3.jpg", "in_the_classroom": "image-46-3.jpg"
+ },
+ "L02": {
+  "cover": "image-1-1.jpg", "classroom_two": "image-2-3.jpg", "alex_mia_scene": "image-3-3.jpg", "video_poster": "image-4-5.png",
+  "city_angola": "image-6-3.jpg", "city_portugal": "image-7-3.jpg", "city_mozambique": "image-8-3.jpg", "city_cape_verde": "image-9-3.jpg", "city_brazil": "image-10-3.jpg",
+  "flag_angola": "image-16-3.png", "flag_portugal": "image-16-4.png", "flag_mozambique": "image-16-5.png", "flag_cape_verde": "image-16-6.png", "flag_brazil": "image-16-7.png",
+  "alex_mia_crop": "image-14-3.jpg", "frame_alex": "image-19-3.jpg", "frame_mia": "image-20-3.jpg", "car": "image-21-3.jpg",
+  "flag_china": "image-21-4.png", "frame_woman_brazil": "image-35-4.jpg", "frame_man_mozambique": "image-35-5.jpg", "car_small": "image-35-3.jpg",
+  "group": "image-28-3.jpg", "portrait_alex": "image-30-3.jpg", "portrait_mia": "image-30-5.jpg", "song_poster": "image-38-5.png",
+  "classroom_scene": "image-44-3.jpg", "beatriz": "image-41-4.jpg", "teacher_carlos": "image-43-3.jpg",
+  "city_nigeria": "image-47-3.jpg", "city_uk": "image-47-5.jpg", "city_usa": "image-47-7.jpg", "city_canada": "image-47-9.jpg", "city_china": "image-47-11.jpg",
+  "city_spain": "image-48-3.jpg", "city_argentina": "image-48-5.jpg", "city_japan": "image-48-7.jpg", "city_australia": "image-48-9.jpg", "city_south_africa": "image-48-11.jpg"
+ },
+ "SC01": {
+  "cover": "image42.jpg", "terrace": "image4.jpg", "flag_angola": "image6.png", "joana": "image7.jpg", "paulo": "image9.png",
+  "spelling": "image10.jpg", "sara_card": "image11.png", "guest_card_example": "image12.png",
+  "card_sara_dias": "image15.png", "card_ines_costa": "image17.png", "card_joana_mota": "image19.png", "card_paulo_melo": "image21.png",
+  "card_daniel_pires": "image23.png", "card_alex_lima": "image24.png", "card_sara_costa": "image41.png",
+  "registration": "image25.png", "mia_form": "image26.png", "mia_interviews_alex": "image27.png", "trio": "image28.jpg",
+  "alex_mia_joana": "image29.png", "cafe": "image30.jpg", "host_form": "image32.png", "alex_mia": "image35.png",
+  "joana_photo": "image36.png", "mia_registers_alex": "image37.png", "car": "image38.jpg", "thanks": "image39.jpg"
+ }
+}
