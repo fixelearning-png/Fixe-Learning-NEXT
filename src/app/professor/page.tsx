@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { requireUser } from '@/lib/authz';
 import { q } from '@/lib/db';
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Turmas' };
+export const metadata = { title: 'Classes' };
 export default async function Page() {
   const u = await requireUser(['teacher', 'admin', 'coordinator']);
   // Professor: só as turmas atribuídas (filtrado na consulta, no servidor).
@@ -12,15 +12,15 @@ export default async function Page() {
     FROM classes k JOIN courses c ON c.id=k.course_id WHERE ($1 <> 'teacher' OR k.teacher_id=$2) ORDER BY k.name`, [u.role, u.id]);
   return (
     <div className="stack">
-      <h1>{u.role === 'teacher' ? 'As minhas turmas' : 'Turmas'}</h1>
-      {!rows.length && <p className="muted">Sem turmas atribuídas.</p>}
+      <h1>{u.role === 'teacher' ? 'My classes' : 'Classes'}</h1>
+      {!rows.length && <p className="muted">No classes assigned.</p>}
       <div className="grid two">
         {rows.map((k) => (
           <div className="card" key={k.id}>
             <h2>{k.name}</h2>
-            <p className="small muted">{k.course} {k.level} · {k.schedule} · {k.n} estudantes</p>
-            <p className="small">Próxima aula ao vivo: {k.next_live ? new Date(k.next_live).toLocaleString('pt-PT', { timeZone: u.timezone, dateStyle: 'medium', timeStyle: 'short' }) : '—'}<br />Tarefas por corrigir: <b>{k.to_grade}</b></p>
-            <Link className="btn" href={`/professor/turma/${k.id}`}>Abrir turma</Link>
+            <p className="small muted">{k.course} {k.level} · {k.schedule} · {k.n} students</p>
+            <p className="small">Next live class: {k.next_live ? new Date(k.next_live).toLocaleString('en-GB', { timeZone: u.timezone, dateStyle: 'medium', timeStyle: 'short' }) : '—'}<br />Assignments to mark: <b>{k.to_grade}</b></p>
+            <Link className="btn" href={`/professor/turma/${k.id}`}>Open class</Link>
           </div>
         ))}
       </div>

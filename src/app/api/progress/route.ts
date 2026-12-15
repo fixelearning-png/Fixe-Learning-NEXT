@@ -16,13 +16,13 @@ const body = z.object({
 
 export async function POST(req: Request) {
   try {
-    if (!sameOrigin(req)) return NextResponse.json({ error: 'Origem inválida' }, { status: 403 });
+    if (!sameOrigin(req)) return NextResponse.json({ error: 'Invalid origin' }, { status: 403 });
     const u = await apiUser();
     const b = body.parse(await req.json());
-    if (b.state && JSON.stringify(b.state).length > 20000) return NextResponse.json({ error: 'Estado demasiado grande' }, { status: 413 });
+    if (b.state && JSON.stringify(b.state).length > 20000) return NextResponse.json({ error: 'State too large' }, { status: 413 });
     const a = await q1<any>('SELECT id, lesson_id, type, scored, required, content, version FROM activities WHERE id=$1 AND status=\'published\'', [b.activityId]);
-    if (!a) return NextResponse.json({ error: 'Actividade não encontrada' }, { status: 404 });
-    if (!(await canAccessLesson(u, a.lesson_id))) return NextResponse.json({ error: 'Sem acesso a esta aula' }, { status: 403 });
+    if (!a) return NextResponse.json({ error: 'Activity not found' }, { status: 404 });
+    if (!(await canAccessLesson(u, a.lesson_id))) return NextResponse.json({ error: 'No access to this lesson' }, { status: 403 });
 
     const upsert = (status: string | null, state: object | null) =>
       q(`INSERT INTO activity_progress(user_id, activity_id, status, state, activity_version) VALUES ($1,$2,coalesce($3,'in_progress'),coalesce($4,'{}'::jsonb),$5)
@@ -41,12 +41,12 @@ export async function POST(req: Request) {
     } else if (b.action === 'save') {
       await upsert(null, b.state ?? {});
     } else if (b.action === 'complete') {
-      if (a.scored) return NextResponse.json({ error: 'Esta actividade conclui-se ao submeter as respostas.' }, { status: 400 });
+      if (a.scored) return NextResponse.json({ error: 'This activity is completed when you submit your answers.' }, { status: 400 });
       await upsert('completed', b.state ?? null);
       await learningEvent(u.id, 'activity_complete', 'activity', a.id);
     } else if (b.action === 'submit') {
       const g = grade(a.content, b.answers ?? {});
-      if (!g) return NextResponse.json({ error: 'Actividade sem correcção automática.' }, { status: 400 });
+      if (!g) return NextResponse.json({ error: 'This activity has no automatic marking.' }, { status: 400 });
       await tx(async (c) => {
         await c.query('INSERT INTO attempts(user_id, activity_id, activity_version, answers, score, max_score) VALUES ($1,$2,$3,$4,$5,$6)', [u.id, a.id, a.version, JSON.stringify(b.answers ?? {}), g.score, g.max]);
         await c.query(`INSERT INTO activity_progress(user_id, activity_id, status, score, max_score, attempts, state, activity_version, first_completed_at)
@@ -69,7 +69,7 @@ export async function POST(req: Request) {
         if (done) {
           const l = await q1<any>('SELECT title FROM lessons WHERE id=$1', [a.lesson_id]);
           await learningEvent(u.id, 'lesson_complete', 'lesson', a.lesson_id);
-          await notifyAndEmail(u, `Concluiu «${l.title}»`, 'Parabéns! Todas as actividades obrigatórias estão feitas.', 'lesson_completed', { lesson: l.title, link: `${process.env.APP_URL ?? ''}/painel` }, '/painel');
+          await notifyAndEmail(u, `You completed “${l.title}”`, 'Well done! All required activities are complete.', 'lesson_completed', { lesson: l.title, link: `${process.env.APP_URL ?? ''}/painel` }, '/painel');
           result.lessonCompleted = true;
         }
       }
@@ -77,7 +77,7 @@ export async function POST(req: Request) {
     }
     return NextResponse.json(result);
   } catch (e) {
-    if (e instanceof z.ZodError) return NextResponse.json({ error: 'Pedido inválido' }, { status: 400 });
+    if (e instanceof z.ZodError) return NextResponse.json({ error: 'Invalid request' }, { status: 400 });
     return jsonError(e);
   }
 }

@@ -1,15 +1,16 @@
 import Link from 'next/link';
 import { verifyEmail } from '@/app/actions/auth';
-export const metadata = { title: 'Confirmar e-mail' };
+import { Tr } from '@/components/i18n';
+export const metadata = { title: 'Confirm email' };
 export const dynamic = 'force-dynamic';
 export default async function Page({ params }: { params: Promise<{ token: string }> }) {
   const { token } = await params;
   const ok = await verifyEmail(token);
   return (
     <div className="narrow card">
-      <h1>Confirmar e-mail</h1>
-      {ok ? <><div className="alert ok">E-mail confirmado. A sua conta está activa.</div><Link className="btn" href="/entrar">Entrar</Link></>
-          : <><div className="alert error">Esta ligação expirou ou já foi utilizada.</div><Link href="/recuperar">Pedir nova ligação</Link></>}
+      <h1>Confirm email</h1>
+      {ok ? <><div className="alert ok"><Tr en="Email confirmed. Your account is active." block /></div><Link className="btn" href="/entrar">Sign in</Link></>
+          : <><div className="alert error"><Tr en="This link has expired or has already been used." block /></div><Link href="/recuperar">Request a new link</Link></>}
     </div>
   );
 }

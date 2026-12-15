@@ -2,10 +2,12 @@
 import { useActionState } from 'react';
 import Link from 'next/link';
 import { loginAction, registerAction, forgotAction, resetAction, type FormState } from '@/app/actions/auth';
+import { SUPPORT_LANGS } from '@/lib/i18n';
+import { Tr } from './i18n';
 
-function Alert({ s }: { s: FormState }) {
-  if (s.error) return <div className="alert error" role="alert">{s.error}</div>;
-  if (s.ok) return <div className="alert ok" role="status">{s.ok}</div>;
+export function Alert({ s }: { s: FormState }) {
+  if (s.error) return <div className="alert error" role="alert"><Tr en={s.error} block /></div>;
+  if (s.ok) return <div className="alert ok" role="status"><Tr en={s.ok} block /></div>;
   return null;
 }
 function Field({ name, label, type = 'text', s, hint, auto, required = true }: { name: string; label: string; type?: string; s: FormState; hint?: string; auto?: string; required?: boolean }) {
@@ -15,13 +17,13 @@ function Field({ name, label, type = 'text', s, hint, auto, required = true }: {
       <label htmlFor={name}>{label}</label>
       <input id={name} name={name} type={type} defaultValue={type === 'password' ? undefined : s.fields?.[name]} autoComplete={auto} required={required}
         aria-invalid={!!err} aria-describedby={err ? `${name}-err` : hint ? `${name}-hint` : undefined} />
-      {hint && !err && <div className="hint" id={`${name}-hint`}>{hint}</div>}
-      {err && <div className="err" id={`${name}-err`}>{err}</div>}
+      {hint && !err && <div className="hint" id={`${name}-hint`}><Tr en={hint} /></div>}
+      {err && <div className="err" id={`${name}-err`}><Tr en={err} /></div>}
     </div>
   );
 }
 function Submit({ pending, children }: { pending: boolean; children: React.ReactNode }) {
-  return <button className="btn block" type="submit" disabled={pending}>{pending ? <><span className="loading" aria-hidden /> A enviar…</> : children}</button>;
+  return <button className="btn block" type="submit" disabled={pending}>{pending ? <><span className="loading" aria-hidden /> Sending…</> : children}</button>;
 }
 
 export function LoginForm({ next }: { next?: string }) {
@@ -30,30 +32,38 @@ export function LoginForm({ next }: { next?: string }) {
     <form action={act} noValidate>
       <Alert s={s} />
       <input type="hidden" name="next" value={next ?? ''} />
-      <Field name="email" label="E-mail" type="email" s={s} auto="email" />
-      <Field name="password" label="Palavra-passe" type="password" s={s} auto="current-password" />
-      <Submit pending={pending}>Entrar</Submit>
-      <p className="small" style={{ marginTop: 12 }}><Link href="/recuperar">Esqueceu-se da palavra-passe?</Link> · <Link href="/registar">Criar conta</Link></p>
+      <Field name="email" label="Email" type="email" s={s} auto="email" />
+      <Field name="password" label="Password" type="password" s={s} auto="current-password" />
+      <Submit pending={pending}>Sign in</Submit>
+      <p className="small" style={{ marginTop: 12 }}><Link href="/recuperar">Forgot your password?</Link> · <Link href="/registar">Create account</Link></p>
     </form>
   );
 }
 
 export function RegisterForm() {
   const [s, act, pending] = useActionState(registerAction, {});
-  if (s.ok) return <><Alert s={s} /><p>Abra a mensagem e carregue na ligação para activar a conta. Depois <Link href="/entrar">entre aqui</Link>.</p></>;
+  if (s.ok) return <><Alert s={s} /><p><Tr en="Open the message and click the link to activate your account." block /> <Link href="/entrar">Sign in</Link></p></>;
   return (
     <form action={act} noValidate>
       <Alert s={s} />
-      <Field name="name" label="Nome completo" s={s} auto="name" />
-      <Field name="email" label="E-mail" type="email" s={s} auto="email" />
-      <Field name="country" label="País" s={s} auto="country-name" required={false} />
-      <Field name="password" label="Palavra-passe" type="password" s={s} auto="new-password" hint="Pelo menos 10 caracteres, com letras e números." />
-      <Field name="password2" label="Repetir palavra-passe" type="password" s={s} auto="new-password" />
+      <Field name="name" label="Full name" s={s} auto="name" />
+      <Field name="email" label="Email" type="email" s={s} auto="email" />
+      <Field name="country" label="Country" s={s} auto="country-name" required={false} />
       <div className="field">
-        <label className="check"><input type="checkbox" name="terms" /> <span>Aceito os <Link href="/termos" target="_blank">termos de utilização e a política de privacidade</Link>.</span></label>
-        {s.fieldErrors?.terms && <div className="err">{s.fieldErrors.terms}</div>}
+        <label htmlFor="support_lang">Support language</label>
+        <select id="support_lang" name="support_lang" defaultValue={s.fields?.support_lang ?? 'pt'}>
+          {SUPPORT_LANGS.map((l) => <option key={l.code} value={l.code}>{l.label}</option>)}
+          <option value="none">English only (no translation)</option>
+        </select>
+        <div className="hint"><Tr en="The platform is in English. You can show translations in this language at any time." /></div>
       </div>
-      <Submit pending={pending}>Criar conta</Submit>
+      <Field name="password" label="Password" type="password" s={s} auto="new-password" hint="At least 10 characters, with letters and numbers." />
+      <Field name="password2" label="Repeat password" type="password" s={s} auto="new-password" />
+      <div className="field">
+        <label className="check"><input type="checkbox" name="terms" /> <span>I accept the <Link href="/termos" target="_blank">terms of use and privacy policy</Link>.</span></label>
+        {s.fieldErrors?.terms && <div className="err"><Tr en={s.fieldErrors.terms} /></div>}
+      </div>
+      <Submit pending={pending}>Create account</Submit>
     </form>
   );
 }
@@ -63,8 +73,8 @@ export function ForgotForm() {
   return (
     <form action={act} noValidate>
       <Alert s={s} />
-      <Field name="email" label="E-mail da conta" type="email" s={s} auto="email" />
-      <Submit pending={pending}>Enviar ligação</Submit>
+      <Field name="email" label="Account email" type="email" s={s} auto="email" />
+      <Submit pending={pending}>Send link</Submit>
     </form>
   );
 }
@@ -75,9 +85,9 @@ export function ResetForm({ token }: { token: string }) {
     <form action={act} noValidate>
       <Alert s={s} />
       <input type="hidden" name="token" value={token} />
-      <Field name="password" label="Nova palavra-passe" type="password" s={s} auto="new-password" hint="Pelo menos 10 caracteres, com letras e números." />
-      <Field name="password2" label="Repetir palavra-passe" type="password" s={s} auto="new-password" />
-      <Submit pending={pending}>Guardar e entrar</Submit>
+      <Field name="password" label="New password" type="password" s={s} auto="new-password" hint="At least 10 characters, with letters and numbers." />
+      <Field name="password2" label="Repeat password" type="password" s={s} auto="new-password" />
+      <Submit pending={pending}>Save and sign in</Submit>
     </form>
   );
 }

@@ -74,3 +74,10 @@ Os e-mails (verificação, recuperação, notificações) ficam na tabela `email
 - `docs/DEMONSTRACAO.md` — guião da demonstração de teste
 - `docs/SEGURANCA.md` — modelo de ameaças, checklist OWASP, backups
 - `docs/ROTEIRO.md` — etapas seguintes e Fase 2
+
+## Interface em inglês com tradução de apoio (Dez 2026)
+- Toda a plataforma está em inglês (en-GB). Cada utilizador escolhe uma **língua de apoio** no registo ou no perfil (Português na demo, ou «English only»).
+- O botão **文A PT** no topo liga/desliga a tradução: as instruções, mensagens e explicações mostram a versão PT por baixo, em itálico.
+- Conteúdos: cada campo de texto tem `*_en` (mostrado) e `*_pt` (tradução). Instruções das actividades: `instructions_en` + `instructions_pt` (migração 002).
+- Dicionário da interface: `src/lib/i18n/pt.ts`. Para outra língua: acrescentar o código em `src/lib/i18n.ts` e um dicionário.
+- Leitor: actividades concluem-se automaticamente quando o requisito é cumprido; o botão «Next» fica laranja quando a actividade está feita; a lista de actividades recolhe/abre com ☰ / ⟨ (gaveta no telemóvel); letra dos conteúdos maior.

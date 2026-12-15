@@ -25,33 +25,33 @@ async function main() {
     ON CONFLICT (slug) DO UPDATE SET title_pt=EXCLUDED.title_pt RETURNING id`);
   const course = await one(
     `INSERT INTO courses(programme_id, slug, title, level, modality, duration, language, price_kz, description, status, position)
-     VALUES ($1,'beginner-a1','Beginner','A1','Híbrido (autoestudo + aulas ao vivo)','12 unidades','en-GB',45000,
-       'Inglês do zero: cumprimentos, nomes, países, soletração e apresentações. Conteúdos em inglês britânico.', 'published', 1)
-     ON CONFLICT (slug) DO UPDATE SET title=EXCLUDED.title RETURNING id`, [prog.id]);
+     VALUES ($1,'beginner-a1','Beginner','A1','Blended (self-study + live classes)','12 units','en-GB',45000,
+       'English from zero: greetings, names, countries, spelling and introductions. British English.', 'published', 1)
+     ON CONFLICT (slug) DO UPDATE SET title=EXCLUDED.title, modality=EXCLUDED.modality, duration=EXCLUDED.duration, description=EXCLUDED.description RETURNING id`, [prog.id]);
   const unit = await one(`INSERT INTO units(course_id, slug, title, position, status) VALUES ($1,'unidade-1','Unit 1 · Hello!',1,'published')
     ON CONFLICT (course_id, slug) DO UPDATE SET title=EXCLUDED.title RETURNING id`, [course.id]);
 
   const lessonIds: Record<string, string> = {};
   for (const [i, l] of lessons.entries()) {
     const row = await one(
-      `INSERT INTO lessons(unit_id, slug, code, title, kind, summary_pt, objectives, position, status, source_ref, review_note)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)
-       ON CONFLICT (unit_id, slug) DO UPDATE SET title=EXCLUDED.title, summary_pt=EXCLUDED.summary_pt, objectives=EXCLUDED.objectives,
+      `INSERT INTO lessons(unit_id, slug, code, title, kind, summary_pt, objectives, position, status, source_ref, review_note, summary_en)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)
+       ON CONFLICT (unit_id, slug) DO UPDATE SET title=EXCLUDED.title, summary_pt=EXCLUDED.summary_pt, summary_en=EXCLUDED.summary_en, objectives=EXCLUDED.objectives,
          source_ref=EXCLUDED.source_ref, review_note=EXCLUDED.review_note, updated_at=now()
        RETURNING id`,
-      [unit.id, l.slug, l.code, l.title, l.kind, l.summary_pt, JSON.stringify(l.objectives), i + 1, l.status, l.source_ref, l.review_note ?? null]);
+      [unit.id, l.slug, l.code, l.title, l.kind, l.summary_pt, JSON.stringify(l.objectives), i + 1, l.status, l.source_ref, l.review_note ?? null, l.summary_en]);
     lessonIds[l.code] = row.id;
     for (const [j, a] of l.activities.entries()) {
       const scored = SCORED_TYPES.includes(a.content.type) && !(a.content.type === 'choice' && a.content.feedbackOnly) && !(a.content.type === 'video' && a.content.questions.length === 0)
         || (a.content.type === 'spell_cards' && !!a.content.hostTask);
       const act = await one(
-        `INSERT INTO activities(lesson_id, slug, position, type, title, stage, instructions_pt, content, required, scored, source_slides)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)
+        `INSERT INTO activities(lesson_id, slug, position, type, title, stage, instructions_pt, content, required, scored, source_slides, instructions_en)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)
          ON CONFLICT (lesson_id, slug) DO UPDATE SET position=EXCLUDED.position, type=EXCLUDED.type, title=EXCLUDED.title, stage=EXCLUDED.stage,
-           instructions_pt=EXCLUDED.instructions_pt, content=EXCLUDED.content, required=EXCLUDED.required, scored=EXCLUDED.scored,
+           instructions_pt=EXCLUDED.instructions_pt, instructions_en=EXCLUDED.instructions_en, content=EXCLUDED.content, required=EXCLUDED.required, scored=EXCLUDED.scored,
            source_slides=EXCLUDED.source_slides, updated_at=now()
          RETURNING id, version`,
-        [row.id, a.slug, j + 1, a.content.type, a.title, a.stage, a.instructions_pt, JSON.stringify(a.content), a.required !== false, scored, a.slides]);
+        [row.id, a.slug, j + 1, a.content.type, a.title, a.stage, a.instructions_pt, JSON.stringify(a.content), a.required !== false, scored, a.slides, a.instructions_en]);
       await db.query('INSERT INTO activity_versions(activity_id, version, content, title) SELECT $1,$2,$3,$4 WHERE NOT EXISTS (SELECT 1 FROM activity_versions WHERE activity_id=$1 AND version=$2)', [act.id, act.version, JSON.stringify(a.content), a.title]);
     }
   }
@@ -82,22 +82,25 @@ async function main() {
 
   // ---------- Modelos de e-mail e configurações ----------
   const tpl: [string, string, string][] = [
-    ['verify_email', 'Confirme o seu e-mail · Fixe Learning', 'Olá {{name}},\n\nBem-vindo(a) à Fixe Learning! Confirme o seu e-mail nesta ligação (válida 24 horas):\n{{link}}\n\nAprender Inglês é Fixe!'],
-    ['reset_password', 'Recuperar acesso · Fixe Learning', 'Olá {{name}},\n\nPara definir uma nova palavra-passe use esta ligação (válida 30 minutos, uso único):\n{{link}}\n\nSe não pediu a recuperação, ignore esta mensagem.'],
-    ['payment_received', 'Recebemos o seu comprovativo', 'Olá {{name}},\n\nRecebemos o comprovativo de {{amount}} para {{course}}. Vamos validar e avisamos assim que o acesso estiver activo.'],
-    ['payment_validated', 'Acesso activo · {{course}}', 'Olá {{name}},\n\nO seu pagamento foi validado. Já pode estudar {{course}}: {{link}}\n\nBons estudos!'],
-    ['payment_rejected', 'Comprovativo: é preciso corrigir', 'Olá {{name}},\n\nNão foi possível validar o comprovativo ({{note}}). Envie um novo comprovativo em: {{link}}'],
-    ['live_session', 'Aula ao vivo: {{title}}', 'Olá {{name}},\n\nA sua aula ao vivo «{{title}}» é em {{when}}. A ligação está no seu painel.'],
-    ['lesson_completed', 'Parabéns! Concluiu {{lesson}}', 'Olá {{name}},\n\nConcluiu {{lesson}}. Continue na próxima sessão: {{link}}'],
+    ['verify_email', 'Confirm your email · Fixe Learning', 'Hello {{name}},\n\nWelcome to Fixe Learning! Confirm your email with this link (valid for 24 hours):\n{{link}}\n\nLearning English is Fixe!'],
+    ['reset_password', 'Reset your access · Fixe Learning', 'Hello {{name}},\n\nUse this link to set a new password (valid for 30 minutes, single use):\n{{link}}\n\nIf you didn’t ask for this, ignore this message.'],
+    ['payment_received', 'We’ve received your proof of payment', 'Hello {{name}},\n\nWe’ve received your proof of payment of {{amount}} for {{course}}. We’ll check it and let you know when your access is active.'],
+    ['payment_validated', 'Access activated · {{course}}', 'Hello {{name}},\n\nYour payment has been confirmed. You can now study {{course}}: {{link}}\n\nEnjoy your studies!'],
+    ['payment_rejected', 'Proof of payment: please correct', 'Hello {{name}},\n\nWe couldn’t confirm your proof of payment ({{note}}). Please upload a new one here: {{link}}'],
+    ['live_session', 'Live class: {{title}}', 'Hello {{name}},\n\nYour live class “{{title}}” is on {{when}}. The link is on your dashboard.'],
+    ['lesson_completed', 'Well done! You completed {{lesson}}', 'Hello {{name}},\n\nYou completed {{lesson}}. Continue with the next session: {{link}}'],
   ];
-  for (const [k, s, b] of tpl) await db.query('INSERT INTO email_templates(key, subject, body) VALUES ($1,$2,$3) ON CONFLICT (key) DO NOTHING', [k, s, b]);
+  // Substitui só os modelos ainda iguais aos de origem em português (não apaga edições da equipa).
+  for (const [k, s, b] of tpl) await db.query(`INSERT INTO email_templates(key, subject, body) VALUES ($1,$2,$3)
+    ON CONFLICT (key) DO UPDATE SET subject=EXCLUDED.subject, body=EXCLUDED.body WHERE email_templates.body LIKE 'Olá {{name}}%'`, [k, s, b]);
   const settings: [string, unknown][] = [
-    ['brand', { name: 'Fixe Learning', slogan: 'Aprender Inglês é Fixe!', site: 'https://www.fixelearning.com', email: 'info@fixelearning.com', phones: ['+351 931 461 161', '+244 950 693 471', '+244 946 477 145'], whatsapp: 'https://wa.me/351931461161' }],
-    ['terms', { version: '2026-12-v1', text: 'Termos de utilização de teste (texto definitivo a aprovar pela Fixe Learning).' }],
-    ['payment_instructions', { bank: 'DADOS BANCÁRIOS DE TESTE — substituir pelos dados oficiais', iban: 'AO06 0000 0000 0000 0000 0000 0 (fictício)', note: 'Indique o seu nome e o curso na descrição da transferência.' }],
-    ['coupons', [{ code: 'PILOTO10', percent: 10, note: 'Cupão de teste' }]],
+    ['brand', { name: 'Fixe Learning', slogan: 'Learning English is Fixe!', site: 'https://www.fixelearning.com', email: 'info@fixelearning.com', phones: ['+351 931 461 161', '+244 950 693 471', '+244 946 477 145'], whatsapp: 'https://wa.me/351931461161' }],
+    ['terms', { version: '2026-12-v1', text: 'Test terms of use (final text to be approved by Fixe Learning).' }],
+    ['payment_instructions', { bank: 'TEST BANK DETAILS — replace with the official details', iban: 'AO06 0000 0000 0000 0000 0000 0 (fictitious)', note: 'Write your name and the course in the transfer description.' }],
+    ['coupons', [{ code: 'PILOTO10', percent: 10, note: 'Test coupon' }]],
   ];
-  for (const [k, v] of settings) await db.query('INSERT INTO settings(key, value) VALUES ($1,$2) ON CONFLICT (key) DO NOTHING', [k, JSON.stringify(v)]);
+  for (const [k, v] of settings) await db.query(`INSERT INTO settings(key, value) VALUES ($1,$2)
+    ON CONFLICT (key) DO UPDATE SET value=EXCLUDED.value WHERE settings.value::text ~ '(Aprender|Termos|DADOS BANC|Cupão de teste)'`, [k, JSON.stringify(v)]);
 
   // ---------- Contas de demonstração (dados fictícios) ----------
   const pw = process.env.DEMO_PASSWORD;
@@ -105,30 +108,35 @@ async function main() {
     const hash = await bcrypt.hash(pw, 12);
     const mk = async (email: string, name: string, role: string, prefs: object = {}) =>
       (await one(`INSERT INTO users(email, password_hash, name, role, status, email_verified_at, country, prefs) VALUES ($1,$2,$3,$4,'active',now(),'Angola',$5)
-        ON CONFLICT (email) DO UPDATE SET name=EXCLUDED.name RETURNING id`, [email, hash, name, role, JSON.stringify(prefs)])).id;
-    const admin = await mk('admin@demo.fixelearning.test', 'Administração (demo)', 'admin');
-    await mk('financeiro@demo.fixelearning.test', 'Financeiro (demo)', 'finance');
-    await mk('coordenacao@demo.fixelearning.test', 'Coordenação (demo)', 'coordinator');
-    const teacher = await mk('professor@demo.fixelearning.test', 'Professor Demo', 'teacher');
-    const teacher2 = await mk('professora2@demo.fixelearning.test', 'Professora Outra Turma (demo)', 'teacher');
-    const s1 = await mk('aluna.piloto@demo.fixelearning.test', 'Aluna Piloto (demo)', 'student', { pilot: true });
-    const s2 = await mk('aluno.outra.turma@demo.fixelearning.test', 'Aluno Outra Turma (demo)', 'student', { pilot: true });
-    await mk('aluno.sem.curso@demo.fixelearning.test', 'Aluno Sem Inscrição (demo)', 'student');
+        ON CONFLICT (email) DO UPDATE SET name=EXCLUDED.name, prefs = users.prefs || jsonb_build_object('support_lang', coalesce(users.prefs->>'support_lang','pt')) RETURNING id`, [email, hash, name, role, JSON.stringify({ support_lang: 'pt', ...prefs })])).id;
+    const admin = await mk('admin@demo.fixelearning.test', 'Admin (demo)', 'admin');
+    await mk('financeiro@demo.fixelearning.test', 'Finance (demo)', 'finance');
+    await mk('coordenacao@demo.fixelearning.test', 'Coordinator (demo)', 'coordinator');
+    const teacher = await mk('professor@demo.fixelearning.test', 'Teacher Demo', 'teacher');
+    const teacher2 = await mk('professora2@demo.fixelearning.test', 'Teacher, other class (demo)', 'teacher');
+    const s1 = await mk('aluna.piloto@demo.fixelearning.test', 'Pilot Student (demo)', 'student', { pilot: true });
+    const s2 = await mk('aluno.outra.turma@demo.fixelearning.test', 'Student, other class (demo)', 'student', { pilot: true });
+    await mk('aluno.sem.curso@demo.fixelearning.test', 'Student, not enrolled (demo)', 'student');
     for (const s of [s1, s2]) {
       await db.query(`INSERT INTO enrolments(user_id, course_id, price_kz, status, activated_at) VALUES ($1,$2,45000,'active',now()) ON CONFLICT DO NOTHING`, [s, course.id]);
     }
+    // Dados de demonstração antigos (PT) → inglês
+    await db.query(`UPDATE classes SET name=replace(replace(name,'Turma Piloto','Pilot Class'),'Turma B','Class B'),
+      schedule=CASE WHEN schedule LIKE '2.ª%' THEN 'Mon, Wed, Fri · 18:30–20:00 (Luanda)' WHEN schedule LIKE '3.ª%' THEN 'Tue, Thu · 19:00–20:30 (Luanda)' ELSE schedule END
+      WHERE name LIKE '%Turma%'`);
+    await db.query(`UPDATE live_sessions SET title=replace(replace(title,'Aula ao vivo','Live class'),'Turma B','Class B') WHERE title LIKE 'Aula ao vivo%'`);
     const k1 = await one(`INSERT INTO classes(course_id, name, teacher_id, starts_on, ends_on, capacity, schedule)
-      SELECT $1,'Beginner A1 · Turma Piloto (demo)',$2,current_date, current_date + 90, 12,'2.ª, 4.ª e 6.ª · 18:30–20:00 (Luanda)'
-      WHERE NOT EXISTS (SELECT 1 FROM classes WHERE name='Beginner A1 · Turma Piloto (demo)') RETURNING id`, [course.id, teacher]);
+      SELECT $1,'Beginner A1 · Pilot Class (demo)',$2,current_date, current_date + 90, 12,'Mon, Wed, Fri · 18:30–20:00 (Luanda)'
+      WHERE NOT EXISTS (SELECT 1 FROM classes WHERE name='Beginner A1 · Pilot Class (demo)') RETURNING id`, [course.id, teacher]);
     const k2 = await one(`INSERT INTO classes(course_id, name, teacher_id, starts_on, ends_on, capacity, schedule)
-      SELECT $1,'Beginner A1 · Turma B (demo)',$2,current_date, current_date + 90, 12,'3.ª e 5.ª · 19:00–20:30 (Luanda)'
-      WHERE NOT EXISTS (SELECT 1 FROM classes WHERE name='Beginner A1 · Turma B (demo)') RETURNING id`, [course.id, teacher2]);
+      SELECT $1,'Beginner A1 · Class B (demo)',$2,current_date, current_date + 90, 12,'Tue, Thu · 19:00–20:30 (Luanda)'
+      WHERE NOT EXISTS (SELECT 1 FROM classes WHERE name='Beginner A1 · Class B (demo)') RETURNING id`, [course.id, teacher2]);
     if (k1 && k2) {
       await db.query('INSERT INTO class_members(class_id, user_id) VALUES ($1,$2),($3,$4) ON CONFLICT DO NOTHING', [k1.id, s1, k2.id, s2]);
       await db.query(`INSERT INTO live_sessions(class_id, lesson_id, title, starts_at, ends_at, provider, meeting_url) VALUES
-        ($1,$2,'Aula ao vivo · First Day, First Hello', date_trunc('day', now()) + interval '1 day 17 hours 30 minutes', date_trunc('day', now()) + interval '1 day 19 hours', 'google_meet','https://meet.google.com/demo-fixe-piloto'),
-        ($1,$3,'Aula ao vivo · Where Are You From?', date_trunc('day', now()) + interval '3 day 17 hours 30 minutes', date_trunc('day', now()) + interval '3 day 19 hours', 'google_meet','https://meet.google.com/demo-fixe-piloto'),
-        ($4,$2,'Aula ao vivo (Turma B)', date_trunc('day', now()) + interval '2 day 18 hours', date_trunc('day', now()) + interval '2 day 19 hours 30 minutes', 'zoom','https://zoom.us/j/0000000000')`,
+        ($1,$2,'Live class · First Day, First Hello', date_trunc('day', now()) + interval '1 day 17 hours 30 minutes', date_trunc('day', now()) + interval '1 day 19 hours', 'google_meet','https://meet.google.com/demo-fixe-piloto'),
+        ($1,$3,'Live class · Where Are You From?', date_trunc('day', now()) + interval '3 day 17 hours 30 minutes', date_trunc('day', now()) + interval '3 day 19 hours', 'google_meet','https://meet.google.com/demo-fixe-piloto'),
+        ($4,$2,'Live class (Class B)', date_trunc('day', now()) + interval '2 day 18 hours', date_trunc('day', now()) + interval '2 day 19 hours 30 minutes', 'zoom','https://zoom.us/j/0000000000')`,
         [k1.id, lessonIds.L01, lessonIds.L02, k2.id]);
       await db.query(`INSERT INTO assignments(class_id, lesson_id, title, instructions, due_at, created_by) VALUES
         ($1,$2,'My profile (Lesson 02 · 02J)','Write your profile: I’m … I’m from … I’m … Upload a photo or PDF of your page, or type it.', now() + interval '7 days', $3)`, [k1.id, lessonIds.L02, teacher]);

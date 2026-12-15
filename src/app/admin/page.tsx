@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { requireUser } from '@/lib/authz';
 import { q, q1 } from '@/lib/db';
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Gestão' };
+export const metadata = { title: 'Management' };
 export default async function Page({ searchParams }: { searchParams: Promise<{ dias?: string }> }) {
   await requireUser(['admin', 'coordinator', 'finance']);
   const days = Math.min(365, Math.max(1, Number((await searchParams).dias ?? 30)));
@@ -25,21 +25,21 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ d
   return (
     <div className="stack">
       <div className="spread"><h1>Dashboard</h1>
-        <form className="row"><label htmlFor="dias" className="small">Período</label><select id="dias" name="dias" defaultValue={String(days)} style={{ width: 'auto' }}>{[7, 30, 90, 365].map((d) => <option key={d} value={d}>{d} dias</option>)}</select><button className="btn small">Aplicar</button></form></div>
+        <form className="row"><label htmlFor="dias" className="small">Period</label><select id="dias" name="dias" defaultValue={String(days)} style={{ width: 'auto' }}>{[7, 30, 90, 365].map((d) => <option key={d} value={d}>{d} days</option>)}</select><button className="btn small">Apply</button></form></div>
       <div className="kpis">
-        <div className="kpi"><b>{k.students}</b>Estudantes activos</div>
-        <div className="kpi"><b>{k.active_enrol}</b>Matrículas activas</div>
-        <div className="kpi"><b>{k.new_enrol}</b>Novas inscrições ({days} d)</div>
-        <div className="kpi"><b>{k.pending_pay}</b><Link href="/admin/pagamentos">Comprovativos por validar</Link></div>
-        <div className="kpi"><b>{Number(k.revenue).toLocaleString('pt-PT')} Kz</b>Pagamentos validados ({days} d)</div>
-        <div className="kpi"><b>{k.weekly_active}</b>Activos nos últimos 7 dias</div>
-        <div className="kpi"><b>{k.lessons_done}</b>Sessões concluídas</div>
-        <div className="kpi"><b>{k.attempts}</b>Tentativas de exercícios ({days} d)</div>
+        <div className="kpi"><b>{k.students}</b>Active students</div>
+        <div className="kpi"><b>{k.active_enrol}</b>Active enrolments</div>
+        <div className="kpi"><b>{k.new_enrol}</b>New enrolments ({days} d)</div>
+        <div className="kpi"><b>{k.pending_pay}</b><Link href="/admin/pagamentos">Payment proofs to check</Link></div>
+        <div className="kpi"><b>{Number(k.revenue).toLocaleString('en-GB')} Kz</b>Confirmed payments ({days} d)</div>
+        <div className="kpi"><b>{k.weekly_active}</b>Active in the last 7 days</div>
+        <div className="kpi"><b>{k.lessons_done}</b>Sessions completed</div>
+        <div className="kpi"><b>{k.attempts}</b>Exercise attempts ({days} d)</div>
       </div>
       <div className="grid two">
-        <div className="card"><h2>Sessões</h2><div className="tablewrap"><table className="data"><thead><tr><th>Sessão</th><th>Estado</th><th>Iniciadas</th><th>Concluídas</th><th>Média exercícios</th></tr></thead>
+        <div className="card"><h2>Sessions</h2><div className="tablewrap"><table className="data"><thead><tr><th>Session</th><th>Status</th><th>Started</th><th>Completed</th><th>Exercise average</th></tr></thead>
           <tbody>{lessons.map((l) => <tr key={l.title}><td>{l.title}</td><td>{l.status}</td><td>{l.started}</td><td>{l.completed}</td><td>{l.avg_score ?? '—'}%</td></tr>)}</tbody></table></div></div>
-        <div className="card"><h2>Alertas</h2>{alerts.length ? <ul>{alerts.map((a) => <li key={a.name}>{a.name}: sem actividade há mais de 7 dias</li>)}</ul> : <p className="muted">Sem alertas.</p>}</div>
+        <div className="card"><h2>Alerts</h2>{alerts.length ? <ul>{alerts.map((a) => <li key={a.name}>{a.name}: no activity for more than 7 days</li>)}</ul> : <p className="muted">No alerts.</p>}</div>
       </div>
     </div>
   );

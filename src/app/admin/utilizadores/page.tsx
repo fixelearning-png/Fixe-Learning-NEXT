@@ -2,7 +2,7 @@ import { requireUser } from '@/lib/authz';
 import { q } from '@/lib/db';
 import { setPilot, setUserRole, setUserStatus } from '@/app/actions/admin';
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Utilizadores' };
+export const metadata = { title: 'Users' };
 export default async function Page({ searchParams }: { searchParams: Promise<{ q?: string; papel?: string; estado?: string; p?: string }> }) {
   const me = await requireUser(['admin', 'coordinator']);
   const sp = await searchParams;
@@ -14,26 +14,26 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ q
   const isAdmin = me.role === 'admin';
   return (
     <div className="stack">
-      <div className="spread"><h1>Utilizadores</h1><a className="btn small ghost" href={`/api/relatorios/estudantes?formato=csv`}>Exportar CSV</a></div>
+      <div className="spread"><h1>Users</h1><a className="btn small ghost" href={`/api/relatorios/estudantes?formato=csv`}>Export CSV</a></div>
       <form className="row card">
-        <input name="q" type="text" placeholder="Nome ou e-mail" defaultValue={sp.q} aria-label="Pesquisar" style={{ maxWidth: 260 }} />
-        <select name="papel" defaultValue={sp.papel ?? ''} aria-label="Papel" style={{ width: 'auto' }}><option value="">Todos os papéis</option>{['student', 'teacher', 'coordinator', 'admin', 'finance'].map((r) => <option key={r}>{r}</option>)}</select>
-        <select name="estado" defaultValue={sp.estado ?? ''} aria-label="Estado" style={{ width: 'auto' }}><option value="">Todos os estados</option>{['active', 'pending', 'suspended', 'archived'].map((r) => <option key={r}>{r}</option>)}</select>
-        <button className="btn small">Filtrar</button>
+        <input name="q" type="text" placeholder="Name or email" defaultValue={sp.q} aria-label="Search" style={{ maxWidth: 260 }} />
+        <select name="papel" defaultValue={sp.papel ?? ''} aria-label="Role" style={{ width: 'auto' }}><option value="">All roles</option>{['student', 'teacher', 'coordinator', 'admin', 'finance'].map((r) => <option key={r}>{r}</option>)}</select>
+        <select name="estado" defaultValue={sp.estado ?? ''} aria-label="Status" style={{ width: 'auto' }}><option value="">All statuses</option>{['active', 'pending', 'suspended', 'archived'].map((r) => <option key={r}>{r}</option>)}</select>
+        <button className="btn small">Filter</button>
       </form>
-      <div className="card tablewrap"><table className="data"><thead><tr><th>Nome</th><th>Papel</th><th>Estado</th><th>Turmas</th><th>Piloto</th>{isAdmin && <th>Acções</th>}</tr></thead><tbody>
+      <div className="card tablewrap"><table className="data"><thead><tr><th>Name</th><th>Role</th><th>Status</th><th>Classes</th><th>Pilot</th>{isAdmin && <th>Actions</th>}</tr></thead><tbody>
         {rows.map((u) => (
           <tr key={u.id}><td><b>{u.name}</b><br /><span className="small muted">{u.email}</span></td><td>{u.role}</td><td>{u.status}</td><td className="small">{u.classes ?? '—'}</td>
             <td>{u.role === 'student' && <form action={setPilot}><input type="hidden" name="id" value={u.id} /><input type="hidden" name="on" value={u.prefs?.pilot ? '0' : '1'} />
-              <button className="btn small ghost" aria-label={`${u.prefs?.pilot ? 'Retirar' : 'Marcar'} ${u.name} como testador-piloto`}>{u.prefs?.pilot ? '✓ piloto' : 'marcar piloto'}</button></form>}</td>
+              <button className="btn small ghost" aria-label={`${u.prefs?.pilot ? 'Remove' : 'Mark'} ${u.name} as pilot tester`}>{u.prefs?.pilot ? '✓ pilot' : 'mark as pilot'}</button></form>}</td>
             {isAdmin && <td>{u.id !== me.id && <div className="stack">
-              <form action={setUserStatus} className="row"><input type="hidden" name="id" value={u.id} /><select name="status" defaultValue={u.status} aria-label="Estado" style={{ width: 'auto' }}>{['active', 'pending', 'suspended', 'archived'].map((r) => <option key={r}>{r}</option>)}</select><button className="btn small">OK</button></form>
-              <form action={setUserRole} className="row"><input type="hidden" name="id" value={u.id} /><select name="role" defaultValue={u.role} aria-label="Papel" style={{ width: 'auto' }}>{['student', 'teacher', 'coordinator', 'admin', 'finance'].map((r) => <option key={r}>{r}</option>)}</select><button className="btn small">OK</button></form>
+              <form action={setUserStatus} className="row"><input type="hidden" name="id" value={u.id} /><select name="status" defaultValue={u.status} aria-label="Status" style={{ width: 'auto' }}>{['active', 'pending', 'suspended', 'archived'].map((r) => <option key={r}>{r}</option>)}</select><button className="btn small">OK</button></form>
+              <form action={setUserRole} className="row"><input type="hidden" name="id" value={u.id} /><select name="role" defaultValue={u.role} aria-label="Role" style={{ width: 'auto' }}>{['student', 'teacher', 'coordinator', 'admin', 'finance'].map((r) => <option key={r}>{r}</option>)}</select><button className="btn small">OK</button></form>
             </div>}</td>}
           </tr>
         ))}
       </tbody></table>
-        <div className="row" style={{ marginTop: 8 }}>{page > 1 && <a href={`?${new URLSearchParams({ ...sp, p: String(page - 1) } as any)}`}>← Anterior</a>}{rows.length === 25 && <a href={`?${new URLSearchParams({ ...sp, p: String(page + 1) } as any)}`}>Seguinte →</a>}</div>
+        <div className="row" style={{ marginTop: 8 }}>{page > 1 && <a href={`?${new URLSearchParams({ ...sp, p: String(page - 1) } as any)}`}>← Previous</a>}{rows.length === 25 && <a href={`?${new URLSearchParams({ ...sp, p: String(page + 1) } as any)}`}>Next →</a>}</div>
       </div>
     </div>
   );

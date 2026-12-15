@@ -9,7 +9,7 @@ const ROOT = resolve(process.env.STORAGE_DIR ?? './storage');
 
 export function safePath(rel: string) {
   const p = resolve(ROOT, rel);
-  if (!p.startsWith(ROOT + sep)) throw new Error('Caminho inválido');
+  if (!p.startsWith(ROOT + sep)) throw new Error('Invalid path');
   return p;
 }
 
@@ -21,11 +21,11 @@ export const MAX_UPLOAD = 5 * 1024 * 1024;
 
 /** Valida tipo (pela assinatura do ficheiro, não só pela extensão) e tamanho; grava em uploads/<kind>/. */
 export async function saveUpload(kind: 'payments' | 'submissions', file: File): Promise<{ path: string; mime: string }> {
-  if (file.size === 0) throw new Error('O ficheiro está vazio.');
-  if (file.size > MAX_UPLOAD) throw new Error('O ficheiro excede 5 MB.');
+  if (file.size === 0) throw new Error('The file is empty.');
+  if (file.size > MAX_UPLOAD) throw new Error('The file is larger than 5 MB.');
   const buf = Buffer.from(await file.arrayBuffer());
   const mime = sniff(buf);
-  if (!mime || !ALLOWED[mime]) throw new Error('Formato não aceite. Envie PDF, JPG, PNG ou WebP.');
+  if (!mime || !ALLOWED[mime]) throw new Error('Format not accepted. Upload a PDF, JPG, PNG or WebP.');
   const rel = join('uploads', kind, `${randomUUID()}${ALLOWED[mime]}`);
   await fs.mkdir(safePath(join('uploads', kind, 'x')).replace(/x$/, ''), { recursive: true });
   await fs.writeFile(safePath(rel), buf, { mode: 0o600 });

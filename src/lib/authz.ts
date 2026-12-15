@@ -22,8 +22,8 @@ export async function requireUser(roles?: Role[]): Promise<User> {
 /** APIs: igual mas lança erro em vez de redireccionar. */
 export async function apiUser(roles?: Role[]): Promise<User> {
   const u = await getCurrentUser();
-  if (!u) throw Object.assign(new Error('Sessão inválida'), { status: 401 });
-  if (roles && !roles.includes(u.role)) throw new Forbidden('Sem permissão');
+  if (!u) throw Object.assign(new Error('Invalid session'), { status: 401 });
+  if (roles && !roles.includes(u.role)) throw new Forbidden('No permission');
   return u;
 }
 

@@ -1,6 +1,7 @@
 'use client';
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import type { MediaInfo } from '@/lib/content';
+import { Tr } from '@/components/i18n';
 
 type Ctx = {
   play: (m: MediaInfo, cue?: number | { start: number; end: number }) => Promise<void>;
@@ -57,15 +58,15 @@ export function AudioProvider({ children, lowData }: { children: React.ReactNode
   return <AudioCtx.Provider value={{ play, stop, playing, lowData }}>{children}</AudioCtx.Provider>;
 }
 
-export function PlayButton({ m, cue, label = 'Ouvir', small, onEnd }: { m?: MediaInfo; cue?: number; label?: string; small?: boolean; onEnd?: () => void }) {
+export function PlayButton({ m, cue, label = 'Listen', small, onEnd }: { m?: MediaInfo; cue?: number; label?: string; small?: boolean; onEnd?: () => void }) {
   const { play, stop, playing } = useAudio();
-  if (!m) return <span className="tag warn">Áudio indisponível</span>;
+  if (!m) return <span className="tag warn">Audio unavailable</span>;
   const key = `${m.id}:${typeof cue === 'number' ? cue : 'all'}`;
   const on = playing === key;
   return (
     <button type="button" className={`btn ${small ? 'small' : ''} ghost`} aria-pressed={on}
       onClick={async () => { if (on) return stop(); await play(m, cue); onEnd?.(); }}>
-      <span aria-hidden>{on ? '■' : '▶'}</span> {on ? 'Parar' : label}
+      <span aria-hidden>{on ? '■' : '▶'}</span> {on ? 'Stop' : label}
     </button>
   );
 }
@@ -74,10 +75,10 @@ export function PlayButton({ m, cue, label = 'Ouvir', small, onEnd }: { m?: Medi
 export function Transcript({ m, locked, lockedMsg }: { m?: MediaInfo; locked?: boolean; lockedMsg?: string }) {
   const [open, setOpen] = useState(false);
   if (!m?.cues?.length) return null;
-  if (locked) return <p className="small muted" style={{ marginTop: 8 }}>🔒 {lockedMsg ?? 'A transcrição fica disponível depois de responderes.'}</p>;
+  if (locked) return <p className="small muted" style={{ marginTop: 8 }}>🔒 <Tr en={lockedMsg ?? 'The transcript is available after you answer.'} /></p>;
   return (
     <div>
-      <button type="button" className="linkbtn" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Esconder transcrição' : 'Ver transcrição'}</button>
+      <button type="button" className="linkbtn" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Hide transcript' : 'Show transcript'}</button>
       {open && (
         <div className="transcript" lang="en-GB">
           {m.cues.map((c, i) => {
@@ -100,7 +101,7 @@ export function VideoPlayer({ m, onEnded }: { m?: MediaInfo; onEnded?: () => voi
     const v = ref.current; if (!v || !m) return;
     fetch('/api/media-progress', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ mediaId: m.id, position: v.currentTime, duration: v.duration || undefined, event }) }).catch(() => {});
   }, [m]);
-  if (!m) return <div className="alert warn">Vídeo indisponível.</div>;
+  if (!m) return <div className="alert warn">Video unavailable.</div>;
   return (
     <div>
       <div className="media-frame">
@@ -114,7 +115,7 @@ export function VideoPlayer({ m, onEnded }: { m?: MediaInfo; onEnded?: () => voi
           {m.captions && <track kind="captions" src={m.captions} srcLang="en-GB" label="English" default />}
         </video>
       </div>
-      {resumeAt && <p className="small muted" role="status">Retomas em {fmt(resumeAt)} (onde ficaste). <button className="linkbtn" onClick={() => { if (ref.current) ref.current.currentTime = 0; setResumeAt(null); }}>Ver do início</button></p>}
+      {resumeAt && <p className="small muted" role="status">Resuming at {fmt(resumeAt)}. <button className="linkbtn" onClick={() => { if (ref.current) ref.current.currentTime = 0; setResumeAt(null); }}>Start from the beginning</button></p>}
     </div>
   );
 }

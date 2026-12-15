@@ -26,8 +26,8 @@ export const newToken = () => randomBytes(32).toString('base64url');
 export async function hashPassword(pw: string) { return bcrypt.hash(pw, 12); }
 
 export function passwordProblems(pw: string): string | null {
-  if (pw.length < 10) return 'A palavra-passe deve ter pelo menos 10 caracteres.';
-  if (!/[A-Za-z]/.test(pw) || !/[0-9]/.test(pw)) return 'Use letras e números na palavra-passe.';
+  if (pw.length < 10) return 'Your password must have at least 10 characters.';
+  if (!/[A-Za-z]/.test(pw) || !/[0-9]/.test(pw)) return 'Use letters and numbers in your password.';
   return null;
 }
 
@@ -62,7 +62,7 @@ export type SignInResult = { ok: true; user: User } | { ok: false; error: string
 export async function signIn(emailRaw: string, password: string): Promise<SignInResult> {
   const email = emailRaw.trim().toLowerCase();
   const ip = await clientIp();
-  const generic = 'E-mail ou palavra-passe incorrectos.';
+  const generic = 'Incorrect email or password.';
   const u = await q1<User & { password_hash: string; failed_logins: number; locked_until: string | null }>('SELECT * FROM users WHERE email=$1', [email]);
   if (!u) {
     dummyHash ??= await bcrypt.hash('fixe-learning-timing', 12);
@@ -72,7 +72,7 @@ export async function signIn(emailRaw: string, password: string): Promise<SignIn
   }
   if (u.locked_until && new Date(u.locked_until) > new Date()) {
     await securityEvent(u.id, email, 'login_while_locked', ip);
-    return { ok: false, error: `Conta bloqueada temporariamente após várias tentativas. Tente de novo dentro de ${LOCK_MINUTES} minutos ou recupere a palavra-passe.` };
+    return { ok: false, error: `Account temporarily locked after several attempts. Try again in ${LOCK_MINUTES} minutes or reset your password.` };
   }
   const ok = await bcrypt.compare(password, u.password_hash);
   if (!ok) {
@@ -80,10 +80,10 @@ export async function signIn(emailRaw: string, password: string): Promise<SignIn
     const lock = failed >= MAX_FAILED;
     await q(`UPDATE users SET failed_logins=$2, locked_until=${lock ? `now() + interval '${LOCK_MINUTES} minutes'` : 'locked_until'} WHERE id=$1`, [u.id, lock ? 0 : failed]);
     await securityEvent(u.id, email, lock ? 'account_locked' : 'login_failed', ip);
-    return { ok: false, error: lock ? `Demasiadas tentativas. A conta ficou bloqueada durante ${LOCK_MINUTES} minutos.` : generic };
+    return { ok: false, error: lock ? `Too many attempts. Your account is locked for ${LOCK_MINUTES} minutes.` : generic };
   }
-  if (u.status === 'pending' || !u.email_verified_at) return { ok: false, error: 'Confirme primeiro o seu e-mail. Procure a mensagem de verificação na sua caixa de correio.' };
-  if (u.status !== 'active') return { ok: false, error: 'Esta conta não está activa. Contacte o suporte da Fixe Learning.' };
+  if (u.status === 'pending' || !u.email_verified_at) return { ok: false, error: 'Please confirm your email first. Look for the verification message in your inbox.' };
+  if (u.status !== 'active') return { ok: false, error: 'This account is not active. Please contact Fixe Learning support.' };
   await q('UPDATE users SET failed_logins=0, locked_until=NULL WHERE id=$1', [u.id]);
   await createSession(u.id);
   await securityEvent(u.id, email, 'login_ok', ip);

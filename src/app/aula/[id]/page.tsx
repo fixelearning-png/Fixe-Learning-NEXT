@@ -4,6 +4,7 @@ import { requireUser, canAccessLesson } from '@/lib/authz';
 import { clientActivities, lessonActivities, lessonContext, mediaRefs, progressFor, resolveMedia } from '@/lib/content';
 import { q1 } from '@/lib/db';
 import Player from '@/components/player/Player';
+import { Tr } from '@/components/i18n';
 
 export const dynamic = 'force-dynamic';
 
@@ -11,7 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const { id } = await params;
   if (!/^[0-9a-f-]{36}$/.test(id)) return {};
   const l = await q1<{ title: string }>('SELECT title FROM lessons WHERE id=$1', [id]);
-  return { title: l?.title ?? 'Aula' };
+  return { title: l?.title ?? 'Lesson' };
 }
 
 export default async function Page({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ a?: string }> }) {
@@ -22,9 +23,9 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   if (!(await canAccessLesson(u, id))) {
     return (
       <div className="narrow card">
-        <h1>Sem acesso a esta aula</h1>
-        <p>Esta aula só está disponível para estudantes com inscrição activa no curso (ou ainda não foi publicada).</p>
-        <Link className="btn" href="/cursos">Ver cursos e inscrever-me</Link>
+        <h1>No access to this lesson</h1>
+        <p><Tr en="This lesson is only available to students with an active enrolment (or it has not been published yet)." block /></p>
+        <Link className="btn" href="/cursos">See courses and enrol</Link>
       </div>
     );
   }

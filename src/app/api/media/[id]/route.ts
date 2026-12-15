@@ -7,12 +7,12 @@ import { serveFile } from '@/lib/serve-file';
 export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }) {
   const { id } = await ctx.params;
   const u = await getCurrentUser();
-  if (!u) return new Response('Sessão necessária', { status: 401 });
-  if (!/^[0-9a-f-]{36}$/.test(id)) return new Response('Não encontrado', { status: 404 });
+  if (!u) return new Response('Sign-in required', { status: 401 });
+  if (!/^[0-9a-f-]{36}$/.test(id)) return new Response('Not found', { status: 404 });
   const m = await q1<{ storage_path: string; storage_path_low: string | null; captions_path: string | null; poster_path: string | null; mime: string; lesson_id: string | null }>(
     'SELECT storage_path, storage_path_low, captions_path, poster_path, mime, lesson_id FROM media WHERE id = $1', [id]);
-  if (!m) return new Response('Não encontrado', { status: 404 });
-  if (!m.lesson_id || !(await canAccessLesson(u, m.lesson_id))) return new Response('Sem acesso', { status: 403 });
+  if (!m) return new Response('Not found', { status: 404 });
+  if (!m.lesson_id || !(await canAccessLesson(u, m.lesson_id))) return new Response('No access', { status: 403 });
   const url = new URL(req.url);
   const variant = url.searchParams.get('v');
   const t = url.searchParams.get('t');

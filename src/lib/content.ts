@@ -11,7 +11,7 @@ export type MediaInfo = {
 };
 
 export type ActivityView = {
-  id: string; slug: string; position: number; type: string; title: string; stage: string; instructions_pt: string;
+  id: string; slug: string; position: number; type: string; title: string; stage: string; instructions_pt: string; instructions_en: string;
   required: boolean; scored: boolean; version: number; source_slides: string | null; content: ActivityContent;
 };
 export type ProgressView = { status: 'in_progress' | 'completed'; score: number | null; max_score: number | null; attempts: number; state: any };
@@ -60,14 +60,14 @@ export async function resolveMedia(keys: string[], userId?: string, low = false)
 
 export async function lessonContext(lessonId: string) {
   return q1<any>(
-    `SELECT l.*, un.title AS unit_title, un.id AS unit_id, c.title AS course_title, c.slug AS course_slug, c.level, p.title_pt AS programme
+    `SELECT l.*, un.title AS unit_title, un.id AS unit_id, c.title AS course_title, c.slug AS course_slug, c.level, p.title_en AS programme, p.title_pt AS programme_pt
        FROM lessons l JOIN units un ON un.id = l.unit_id JOIN courses c ON c.id = un.course_id JOIN programmes p ON p.id = c.programme_id
       WHERE l.id = $1`, [lessonId]);
 }
 
 export async function lessonActivities(lessonId: string, includeDraft = false): Promise<ActivityView[]> {
   return q<ActivityView>(
-    `SELECT id, slug, position, type, title, stage, instructions_pt, required, scored, version, source_slides, content
+    `SELECT id, slug, position, type, title, stage, instructions_pt, instructions_en, required, scored, version, source_slides, content
        FROM activities WHERE lesson_id = $1 AND status = ANY($2::text[]) ORDER BY position`,
     [lessonId, includeDraft ? ['published', 'draft'] : ['published']]);
 }
@@ -93,11 +93,11 @@ export function clientActivities(acts: ActivityView[], progress: Record<string, 
 
 /** Cursos e unidades com aulas visíveis para o utilizador e respectivo progresso. */
 export async function courseOutline(user: User, courseSlug: string) {
-  const course = await q1<any>('SELECT c.*, p.title_pt AS programme FROM courses c JOIN programmes p ON p.id=c.programme_id WHERE c.slug=$1', [courseSlug]);
+  const course = await q1<any>('SELECT c.*, p.title_en AS programme, p.title_pt AS programme_pt FROM courses c JOIN programmes p ON p.id=c.programme_id WHERE c.slug=$1', [courseSlug]);
   if (!course) return null;
   const statuses = visibleStatuses(user);
   const lessons = await q<any>(
-    `SELECT l.id, l.slug, l.code, l.title, l.kind, l.summary_pt, l.status, l.position, un.title AS unit_title, un.position AS unit_pos,
+    `SELECT l.id, l.slug, l.code, l.title, l.kind, l.summary_pt, l.summary_en, l.status, l.position, un.title AS unit_title, un.position AS unit_pos,
             (SELECT count(*) FROM activities a WHERE a.lesson_id=l.id AND a.required AND a.status='published')::int AS required_total,
             (SELECT count(*) FROM activity_progress p JOIN activities a ON a.id=p.activity_id WHERE a.lesson_id=l.id AND a.required AND p.user_id=$2 AND p.status='completed')::int AS required_done,
             (SELECT completed_at FROM lesson_progress lp WHERE lp.lesson_id=l.id AND lp.user_id=$2) AS completed_at,

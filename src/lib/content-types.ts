@@ -21,7 +21,9 @@ export type ChoiceItem = {
   options: string[];
   answer: string | string[]; // removido antes de enviar ao cliente
   multi?: boolean;
-  explain?: string; // explicação mostrada depois da resposta
+  explain?: string; // explicação mostrada depois da resposta (EN)
+  explain_pt?: string;
+  prompt_pt?: string;
 };
 
 export type GapItem = {
@@ -54,16 +56,16 @@ export type FormStep = {
 export type GuestCard = { key: string; image: string; first: string; surname: string; country: string };
 
 export type ActivityContent =
-  | { type: 'intro'; image?: string; heading: string; text_pt: string; objectives_en?: string[]; mission_pt?: string }
+  | { type: 'intro'; image?: string; heading: string; text_en: string; text_pt: string; objectives_en?: string[]; mission_en?: string; mission_pt?: string }
   | { type: 'reveal'; steps: { image?: string; question: string; answer: string; model?: string; audio?: string; cue?: number }[] }
   | {
       type: 'speak';
       image?: string;
       card?: { title: string; lines: string[]; image?: string };
-      steps: { prompt: string; speaker?: string; audio?: string; cue?: number; model: string; you?: string }[];
-      note_pt?: string;
+      steps: { prompt: string; prompt_pt?: string; speaker?: string; audio?: string; cue?: number; model: string; you?: string }[];
+      note_en?: string; note_pt?: string;
     }
-  | { type: 'video'; video: string; task_pt: string; questions: ChoiceItem[]; captionsNote_pt?: string }
+  | { type: 'video'; video: string; task_en: string; task_pt: string; questions: ChoiceItem[]; captionsNote_en?: string; captionsNote_pt?: string }
   | {
       type: 'choice';
       image?: string;
@@ -75,7 +77,7 @@ export type ActivityContent =
     }
   | { type: 'gapfill'; bank?: string[]; items: GapItem[]; note?: string }
   | { type: 'typed'; image?: string; audio?: string; transcriptAfter?: boolean; items: TypedItem[] }
-  | { type: 'listen_repeat'; audio: string; image?: string; words?: { label: string; sub?: string; cue: number }[]; tip_pt?: string }
+  | { type: 'listen_repeat'; audio: string; image?: string; words?: { label: string; sub?: string; cue: number }[]; tip_en?: string; tip_pt?: string }
   | {
       type: 'dialogue';
       audio?: string; // falas vêm das marcas (cues) do áudio
@@ -88,12 +90,12 @@ export type ActivityContent =
   | { type: 'grammar'; table?: { head: string[]; rows: string[][] }; panels?: { title: string; rows: string[]; note?: string }[]; example?: Line[]; rule?: string }
   | { type: 'flashcards'; audio?: string; cards: { image?: string; flag?: string; front: string; back: string; cue?: number; label?: string }[] }
   | { type: 'form'; image?: string; title: string; host: string; guest: string; steps: FormStep[]; swap?: { card: GuestCard; questions: { t: string; audio?: string; cue?: number; model: string }[] } }
-  | { type: 'spell_cards'; model: Line[]; cards: GuestCard[]; hostTask?: { audio: string; cue: number; answer: string[]; prompt: string }; askAudio?: { audio: string; cues: number[] } }
-  | { type: 'speaking_cards'; cards: { heading: string; student: string; questions: string[]; models: string[] }[]; pairNote_pt?: string }
+  | { type: 'spell_cards'; model: Line[]; cards: GuestCard[]; hostTask?: { audio: string; cue: number; answer: string[]; prompt: string; prompt_pt?: string }; askAudio?: { audio: string; cues: number[] } }
+  | { type: 'speaking_cards'; cards: { heading: string; student: string; questions: string[]; models: string[] }[]; pairNote_en?: string; pairNote_pt?: string }
   | { type: 'checklist'; image?: string; items: string[]; timer_s?: number }
   | { type: 'review'; groups: { title: string; items: string[] }[] }
-  | { type: 'guess'; character: string; image: string; question_pt: string; options: { label: string; image: string; nationality: string; country: string }[]; secret: string }
-  | { type: 'write'; image?: string; fields: { label: string; prefix: string; placeholder: string }[]; model: string[]; note_pt?: string };
+  | { type: 'guess'; character: string; image: string; question_en: string; question_pt: string; options: { label: string; image: string; nationality: string; country: string }[]; secret: string }
+  | { type: 'write'; image?: string; fields: { label: string; prefix: string; placeholder: string }[]; model: string[]; note_en?: string; note_pt?: string };
 
 export type ActivityType = ActivityContent['type'];
 
@@ -101,7 +103,7 @@ export type ActivitySeed = {
   slug: string;
   title: string;
   stage: Stage;
-  instructions_pt: string;
+  instructions_en: string; instructions_pt: string;
   required?: boolean; // por defeito true; extensões = false
   slides: string; // diapositivos de origem
   content: ActivityContent;
@@ -112,7 +114,7 @@ export type LessonSeed = {
   code: string;
   title: string;
   kind: 'lesson' | 'social_club';
-  summary_pt: string;
+  summary_en: string; summary_pt: string;
   objectives: string[];
   source_ref: string;
   status: 'draft' | 'review' | 'published';
