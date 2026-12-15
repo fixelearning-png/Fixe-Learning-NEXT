@@ -6,4 +6,4 @@ COPY . .
 RUN npx next build
 ENV NODE_ENV=production
 EXPOSE 3000
-CMD ["sh", "-c", "npx tsx scripts/migrate.ts up && npx next start -p 3000"]
+CMD ["sh", "-c", "npx tsx scripts/migrate.ts up && if [ \"$RUN_SEED\" = \"1\" ]; then npx tsx scripts/seed.ts; fi && npx next start -p ${PORT:-3000}"]
