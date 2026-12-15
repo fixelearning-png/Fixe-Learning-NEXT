@@ -2,11 +2,12 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import type { MediaInfo } from '@/lib/content';
 import { Tr } from '@/components/i18n';
+import { phraseUrl } from '@/lib/phrases';
 
 type Ctx = {
   play: (m: MediaInfo, cue?: number | { start: number; end: number }) => Promise<void>;
   stop: () => void;
-  /** Lê um texto em inglês britânico (voz do navegador) quando não há gravação aprovada. */
+  /** Toca a gravação de uma frase em inglês, se existir (nunca a voz do navegador). */
   say: (text: string, key?: string) => Promise<void>;
   playing: string | null; // `${id}:${cue}` ou `tts:${key}`
   lowData: boolean;
@@ -44,27 +45,23 @@ export function AudioProvider({ children, lowData }: { children: React.ReactNode
 
   const stop = useCallback(() => {
     ref.current?.pause();
-    try { window.speechSynthesis?.cancel(); } catch {}
     finish();
   }, [finish]);
 
+  /** Toca a gravação de uma frase (manifesto de áudios gravados). Sem gravação, não toca nada: a voz do navegador não é usada. */
   const say = useCallback((text: string, key?: string) => {
-    ref.current?.pause(); finish();
-    try { window.speechSynthesis?.cancel(); } catch {}
-    const clean = text.replace(/[_…]+/g, ' ').replace(/\s+–\s+/g, ', ').trim();
-    if (!clean || typeof window === 'undefined' || !window.speechSynthesis) return Promise.resolve();
+    const url = phraseUrl(text);
+    const a = el();
+    a.pause(); finish();
+    if (!url) return Promise.resolve();
     return new Promise<void>((resolve) => {
-      const u = new SpeechSynthesisUtterance(clean);
-      u.lang = 'en-GB'; u.rate = 0.9;
-      const v = pickVoice(); if (v) u.voice = v;
-      const end = () => { clearTimeout(t); setPlaying(null); done.current = null; resolve(); };
-      const t = setTimeout(end, 9000); // nunca bloquear o avanço
-      done.current = end;
-      u.onend = end; u.onerror = end;
-      setPlaying(`tts:${key ?? clean}`);
-      window.speechSynthesis.speak(u);
+      done.current = resolve;
+      endAt.current = null;
+      setPlaying(`tts:${key ?? text}`);
+      a.src = url; a.currentTime = 0;
+      a.play().catch(() => finish());
     });
-  }, [finish]);
+  }, [finish, el]);
 
   const play = useCallback((m: MediaInfo, cue?: number | { start: number; end: number }) => {
     const a = el();
@@ -84,15 +81,6 @@ export function AudioProvider({ children, lowData }: { children: React.ReactNode
   }, [finish, lowData, el]);
 
   return <AudioCtx.Provider value={{ play, stop, say, playing, lowData }}>{children}</AudioCtx.Provider>;
-}
-
-/** Voz britânica, se o dispositivo tiver (Google UK English, Microsoft Libby/Sonia/Ryan, Daniel, Serena…). */
-function pickVoice(): SpeechSynthesisVoice | null {
-  try {
-    const vs = window.speechSynthesis.getVoices();
-    const gb = vs.filter((v) => /en[-_]GB/i.test(v.lang));
-    return gb.find((v) => /Google UK English Female|Sonia|Libby|Serena|Kate/i.test(v.name)) ?? gb[0] ?? vs.find((v) => /^en/i.test(v.lang)) ?? null;
-  } catch { return null; }
 }
 
 export function PlayButton({ m, cue, label = 'Listen', small, onEnd }: { m?: MediaInfo; cue?: number; label?: string; small?: boolean; onEnd?: () => void }) {

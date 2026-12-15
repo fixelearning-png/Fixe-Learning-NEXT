@@ -14,6 +14,7 @@ const body = z.object({
   action: z.enum(['visit', 'save', 'complete', 'submit', 'check']),
   cardId: z.string().max(120).optional(),
   answer: z.any().optional(),
+  practice: z.boolean().optional(),
   state: z.record(z.any()).optional(),
   answers: z.record(z.any()).optional(),
 });
@@ -46,9 +47,11 @@ export async function POST(req: Request) {
       // Guarda a resposta deste cartão (percentagem por actividade, lista de erros e PDF da aula).
       const graded = !(card.kind === 'type' && card.free);
       const rec = JSON.stringify({ [card.id]: { c: graded ? r.correct : null, g: typeof b.answer === 'string' ? b.answer.slice(0, 300) : b.answer } });
-      await q(`INSERT INTO activity_progress(user_id, activity_id, status, state, activity_version) VALUES ($1,$2,'in_progress',jsonb_build_object('results',$3::jsonb),$4)
-               ON CONFLICT (user_id, activity_id) DO UPDATE SET state = activity_progress.state || jsonb_build_object('results', coalesce(activity_progress.state->'results','{}'::jsonb) || $3::jsonb), updated_at=now()`,
-        [u.id, a.id, rec, a.version]);
+      // «Practise my mistakes»: as correcções ficam em state.retry (a nota da 1.ª tentativa mantém-se para o professor e o PDF).
+      const field = b.practice ? 'retry' : 'results';
+      await q(`INSERT INTO activity_progress(user_id, activity_id, status, state, activity_version) VALUES ($1,$2,'in_progress',jsonb_build_object($5::text,$3::jsonb),$4)
+               ON CONFLICT (user_id, activity_id) DO UPDATE SET state = activity_progress.state || jsonb_build_object($5::text, coalesce(activity_progress.state->$5,'{}'::jsonb) || $3::jsonb), updated_at=now()`,
+        [u.id, a.id, rec, a.version, field]);
       return NextResponse.json(r);
     }
     if (b.action === 'visit') {

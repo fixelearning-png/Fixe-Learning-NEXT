@@ -1,12 +1,17 @@
 'use client';
-// Um cartão de cada vez: tocar na resposta → som + verde/vermelho → avança sozinho.
-// Qualquer frase em inglês pode ser ouvida com um toque (gravação aprovada ou voz britânica do navegador).
+// Um cartão de cada vez, estilo Duolingo, para um beginner que estuda sozinho.
+// Regras: uma só tarefa por cartão (instrução-padrão com sticker) · a pergunta é sempre maior do que os botões ·
+// tocar responde logo · feedback só com cor, ✓/✗ e som (sem caixas «Correct»/«Wrong») · no erro, a opção certa fica
+// verde ao mesmo tempo · ouve-se sempre a frase completa e certa, nunca a opção errada · barra de tempo fina na base.
 import { useEffect, useRef, useState } from 'react';
 import type { MediaInfo } from '@/lib/content';
 import type { Card, CheckResult } from '@/lib/cards';
 import { Tr } from '@/components/i18n';
+import Sticker from '@/components/Sticker';
+import { hasPhrase } from '@/lib/phrases';
 import { Img, useAudio, VideoPlayer } from './media';
 import { sfx } from './sfx';
+import Mic from './Mic';
 
 export type CardDone = { given?: unknown; correct?: boolean };
 type Props = {
@@ -16,30 +21,32 @@ type Props = {
   onDone: (r: CardDone) => void;
 };
 
-const norm = (s: unknown) => String(s ?? '').replace(/[’‘]/g, "'").toLowerCase().replace(/\s+/g, ' ').trim().replace(/[.!?,]+$/g, '');
+const norm = (s: unknown) => String(s ?? '').replace(/[’‘´]/g, "'").toLowerCase().replace(/\s+/g, ' ').trim().replace(/[.!?,]+$/g, '');
 const aud = (media: Record<string, MediaInfo>, k?: string) => (k ? media[`audio:${k}`] : undefined);
 const img = (media: Record<string, MediaInfo>, k?: string) => (k ? media[`img:${k}`] : undefined);
 const PORTRAIT = /\/(alex|mia|nia|beatriz|mateus|teacher_carlos|joana|paulo|portrait_\w+|frame_\w+)$/;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const capped = (p: Promise<void>, ms: number) => Promise.race([p, wait(ms)]);
-/** Textos que vale a pena ler em voz alta (inglês; sem marcas internas como «Dialogue B · Name?»). */
-const speakable = (t?: string) => !!t && !/[·]|:$/.test(t) && /[a-z]/i.test(t);
+const RIGHT_MS = 1600;
+const WRONG_MS = 4200; // tempo para ver a resposta certa
 
-/** Texto que se ouve ao tocar (discreto: só um pequeno altifalante ao lado). */
+/** Texto que se ouve ao tocar (gravação da aula ou frase gravada). Sem gravação, é texto normal. */
 function Say({ text, audio, cue, media, className, children }: { text: string; audio?: string; cue?: number; media: Record<string, MediaInfo>; className?: string; children?: React.ReactNode }) {
   const { play, say, playing } = useAudio();
   const m = aud(media, audio);
+  if (!m && !hasPhrase(text)) return <span className={className}>{children ?? text}</span>;
   const on = m ? playing === `${m.id}:${typeof cue === 'number' ? cue : 'all'}` : playing === `tts:${text}`;
+  const go = () => (m ? play(m, cue) : say(text, text));
   return (
     <span role="button" tabIndex={0} className={`say ${on ? 'on' : ''} ${className ?? ''}`} lang="en-GB" title="Listen"
-      onClick={(e) => { e.stopPropagation(); m ? play(m, cue) : say(text, text); }}
-      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); m ? play(m, cue) : say(text, text); } }}>
-      {children ?? text}<span className="saydot" aria-hidden>🔈</span>
+      onClick={(e) => { e.stopPropagation(); go(); }}
+      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }}>
+      {children ?? text}
     </span>
   );
 }
 
-/** Botão de áudio redondo no canto da imagem (para o áudio de compreensão). */
+/** Botão de áudio (sticker) no canto da imagem. */
 function AudioFab({ m, cue, corner, autoplay }: { m?: MediaInfo; cue?: number; corner?: boolean; autoplay?: boolean }) {
   const { play, stop, playing } = useAudio();
   const key = m ? `${m.id}:${typeof cue === 'number' ? cue : 'all'}` : '';
@@ -47,8 +54,8 @@ function AudioFab({ m, cue, corner, autoplay }: { m?: MediaInfo; cue?: number; c
   if (!m) return null;
   const on = playing === key;
   return (
-    <button type="button" className={`audiofab ${corner ? 'corner' : ''} ${on ? 'on' : ''}`} aria-label={on ? 'Stop' : 'Listen'} onClick={() => (on ? stop() : play(m, cue))}>
-      <span aria-hidden>{on ? '■' : '🔊'}</span>
+    <button type="button" className={`audiofab ${corner ? 'corner' : ''} ${on ? 'on' : ''}`} aria-label={on ? 'Stop' : 'Listen again'} onClick={() => (on ? stop() : play(m, cue))}>
+      <Sticker name="audio" size={60} tone={on ? 'orange' : 'navy'} />
     </button>
   );
 }
@@ -57,9 +64,9 @@ function Picture({ card, media, audioCorner }: { card: Card; media: Record<strin
   if (!card.image) return null;
   const portrait = PORTRAIT.test(card.image) || card.image.includes('flag');
   return (
-    <div className={`cardpic ${portrait ? 'portrait' : ''}`}>
+    <div className={`cardpic ${portrait ? 'portrait' : 'wide'}`}>
       <Img m={img(media, card.image)} alt="" eager />
-      {audioCorner && <AudioFab m={aud(media, card.audio)} cue={card.cue} corner autoplay={card.autoplay} />}
+      {audioCorner && <AudioFab m={aud(media, card.audio)} cue={card.cue} corner autoplay={card.autoplay ?? true} />}
     </div>
   );
 }
@@ -67,7 +74,7 @@ function Picture({ card, media, audioCorner }: { card: Card; media: Record<strin
 /** Falas: tocar numa fala toca o áudio dessa fala. `progressive`: aparecem enquanto o áudio toca. */
 function Bubbles({ list, media, progressive, onFinished }: { list: NonNullable<Card['bubbles']>; media: Record<string, MediaInfo>; progressive?: boolean; onFinished?: () => void }) {
   const { play, say, playing } = useAudio();
-  const withAudio = list.some((b) => b.audio);
+  const withAudio = list.some((b) => b.audio || hasPhrase(b.t));
   const [shown, setShown] = useState(progressive && withAudio ? 0 : list.length);
   const [cur, setCur] = useState<number | null>(null);
   useEffect(() => {
@@ -77,13 +84,13 @@ function Bubbles({ list, media, progressive, onFinished }: { list: NonNullable<C
         for (let i = 0; i < list.length && alive; i++) {
           setShown(i + 1); const b = list[i]; const m = aud(media, b.audio);
           setCur(i);
-          if (m) await play(m, b.cue); else await capped(say(b.t), 6000);
+          if (m) await play(m, b.cue); else await capped(say(b.t), 7000);
         }
         if (alive) { setCur(null); onFinished?.(); }
       } else if (list.length === 1) {
         const b = list[0]; const m = aud(media, b.audio);
         setCur(0);
-        if (m) await play(m, b.cue); else if (speakable(b.t)) await capped(say(b.t), 6000);
+        if (m) await play(m, b.cue); else await capped(say(b.t), 7000);
         if (alive) setCur(null);
         onFinished?.();
       } else onFinished?.();
@@ -108,24 +115,12 @@ function Bubbles({ list, media, progressive, onFinished }: { list: NonNullable<C
   );
 }
 
-function Feedback({ ok, res, extra, ms }: { ok: boolean; res?: CheckResult | null; extra?: string; ms: number }) {
-  return (
-    <div className={`fbbar ${ok ? 'ok' : 'bad'}`} role="status" aria-live="assertive">
-      <b>{ok ? '✓ Correct!' : '✗ Correct answer:'}</b>
-      {!ok && res?.expected && <span className="exp" lang="en-GB"> {res.fixed ?? res.expected}</span>}
-      {extra && <div className="model" lang="en-GB">{extra}</div>}
-      {res?.explain && <div className="small"><Tr en={res.explain} pt={res.explain_pt} /></div>}
-      <span className="countdown" style={{ animationDuration: `${ms}ms` }} aria-hidden />
-    </div>
-  );
-}
-
 function ContinueBtn({ onClick, disabled, label = 'Continue' }: { onClick: () => void; disabled?: boolean; label?: string }) {
   return <div className="cardfoot"><button className="btn orange big" onClick={onClick} disabled={disabled} autoFocus>{label}</button></div>;
 }
 
-const RIGHT_MS = 1400;
-const WRONG_MS = 4200; // tempo para ver o erro e a resposta certa
+/** Linha fina na base do cartão: vai esvaziando até passar ao seguinte. */
+const Timeline = ({ ms, ok }: { ms: number; ok: boolean }) => <span className={`timeline ${ok ? 'ok' : 'bad'}`} style={{ animationDuration: `${ms}ms` }} aria-hidden />;
 
 export default function CardView({ card, media, check, onDone }: Props) {
   const { play, say, stop } = useAudio();
@@ -138,16 +133,31 @@ export default function CardView({ card, media, check, onDone }: Props) {
   const [left, setLeft] = useState<number | null>(null);
   const [reveal, setReveal] = useState(false);
   const [hold, setHold] = useState(0);
+  const [step, setStep] = useState(!card.rows?.some((r) => r.includes(' → ')));
   const doneRef = useRef(false);
+  const micUsed = useRef(false);
+  const [micOn, setMicOn] = useState(false);
   const finish = (r: CardDone, delay = 0) => { if (doneRef.current) return; doneRef.current = true; setTimeout(() => { stop(); onDone(r); }, delay); };
   useEffect(() => { if (left === null || left <= 0) return; const t = setTimeout(() => setLeft(left - 1), 1000); return () => clearTimeout(t); }, [left]);
 
-  // A plataforma faz a pergunta em voz alta (o aluno pode tocar na frase para ouvir outra vez).
+  // Ao abrir, ouve-se o conteúdo principal (a palavra grande ou a pergunta), nunca a instrução.
   useEffect(() => {
-    if ((card.kind === 'choice' || card.kind === 'type') && !card.audio && !card.bubbles?.length && !card.gap && speakable(card.prompt)) {
-      const t = setTimeout(() => say(card.prompt!, card.prompt), 350);
-      return () => clearTimeout(t);
-    }
+    if ((card.kind !== 'choice' && card.kind !== 'type') || card.audio || card.bubbles?.length) return;
+    const t = setTimeout(() => { if (card.big) say(card.big, card.big); else if (card.prompt && !card.gap) say(card.prompt, card.prompt); }, 350);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Gramática: lê cada frase; nas frases em dois passos (The car → It) mostra o segundo passo depois.
+  useEffect(() => {
+    if (card.kind !== 'info' || !card.rows?.length) return;
+    let alive = true;
+    (async () => {
+      await wait(400);
+      for (const r of card.rows!) { const [a, b] = r.split(' → '); if (!alive) return; await capped(say(a, a), 6000); if (b) { await wait(500); if (!alive) return; setStep(true); await capped(say(b, b), 6000); } }
+      if (alive) setStep(true);
+    })();
+    return () => { alive = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -158,9 +168,9 @@ export default function CardView({ card, media, check, onDone }: Props) {
     const m = aud(media, card.audio);
     (async () => {
       await wait(250);
-      if (m) { const seg = typeof card.cue === 'number' ? m.cues?.[card.cue] : undefined; await play(m, card.cue); if (alive) setReveal(true); await wait(Math.max(1400, ((seg ? seg.end - seg.start : 1.5) * 1000) + 900)); }
-      else await wait(1500);
-      if (alive) finish({});
+      if (m) { const seg = typeof card.cue === 'number' ? m.cues?.[card.cue] : undefined; await play(m, card.cue); if (alive) setReveal(true); const ms = Math.max(2600, ((seg ? seg.end - seg.start : 1.5) * 1000) + 1800); if (alive) setHold(ms); await wait(ms); }
+      else { setReveal(true); await wait(1500); }
+      if (alive && !micUsed.current) finish({});
     })();
     return () => { alive = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -171,55 +181,63 @@ export default function CardView({ card, media, check, onDone }: Props) {
     setBusy(true);
     let r: CheckResult;
     try { r = await check(card.id, given); } catch { r = { correct: true, expected: '' }; }
-    const gradable = !(card.kind === 'type' && r.correct && r.expected); // escrita livre: sem certo/errado
-    if (gradable) (r.correct ? sfx.correct : sfx.wrong)();
+    const free = card.kind === 'type' && r.correct && !!r.expected; // escrita livre: sem certo/errado
+    if (!free) (r.correct ? sfx.correct : sfx.wrong)();
     const ms = r.correct ? RIGHT_MS : WRONG_MS;
     setHold(ms); setRes(r); setBusy(false);
     const t0 = Date.now();
-    // ouvir o modelo: gravação aprovada da fala, senão a frase certa na voz do navegador
+    // Ouvir a frase completa e certa: gravação da aula, senão a frase gravada.
+    await wait(r.correct ? 250 : 700);
     const m = aud(media, card.after?.audio);
-    const line = card.model ?? (r.fixed || r.expected);
-    await wait(250);
     if (m) await capped(play(m, card.after?.cue), 7000);
-    else if (!card.multi && speakable(line) && !/^\d+$/.test(line)) await capped(say(line, line), 6000);
-    finish({ given, correct: r.correct }, Math.max(r.correct ? 500 : 1400, ms - (Date.now() - t0)));
+    else if (r.say) await capped(say(r.say, r.say), 7000);
+    finish({ given, correct: r.correct }, Math.max(r.correct ? 500 : 1200, ms - (Date.now() - t0)));
   };
 
-  const isRight = (label: string) => !!res && (card.multi ? (res.expected.split(', ').map(norm)).includes(norm(label)) : norm(res.expected) === norm(label));
+  const isRight = (label: string) => !!res && (card.multi ? res.expected.split(', ').map(norm).includes(norm(label)) : norm(res.expected) === norm(label));
   const pickedReply = card.options?.find((o) => o.label === picked[0])?.reply;
-  const prompt = card.prompt ? <p className="prompt">{speakable(card.prompt) ? <Say text={card.prompt} media={media}><Tr en={card.prompt} pt={card.prompt_pt} block /></Say> : <Tr en={card.prompt} pt={card.prompt_pt} block />}</p> : null;
+  const prompt = card.prompt && !card.gap ? <h2 className="prompt"><Say text={card.prompt} media={media}><Tr en={card.prompt} pt={card.prompt_pt} block /></Say></h2> : null;
 
-  // ---------- cartões ----------
+  // ---------- vídeo ----------
   if (card.kind === 'video') {
     return (
-      <div className="cardbody">
-        <VideoPlayer m={media[`video:${card.video}`]} onEnded={() => finish({}, 400)} />
+      <div className="cardbody solo">
+        <div className="videowrap"><VideoPlayer m={media[`video:${card.video}`]} onEnded={() => finish({}, 400)} /></div>
         <ContinueBtn onClick={() => finish({})} />
       </div>
     );
   }
 
+  // ---------- ouvir e repetir ----------
   if (card.kind === 'listen') {
     return (
-      <div className="cardbody center">
+      <div className="cardbody solo">
         {card.image && <Picture card={card} media={media} />}
         {card.big ? <button type="button" className="bigword tap" lang="en-GB" onClick={() => { const m = aud(media, card.audio); if (m) play(m, card.cue); }}><b>{card.big}</b>{card.sub && <span>{card.sub}</span>}</button>
           : card.bubbles && <div className="bubbles" lang="en-GB">{card.bubbles.map((b, i) => <button type="button" key={i} className="bubble tap playing" onClick={() => { const m = aud(media, card.audio); if (m) play(m, card.cue); }}>{b.s && <span className="who">{b.s}</span>}{b.t}</button>)}</div>}
-        <div className={`repeatcue ${reveal ? 'on' : ''}`} aria-live="polite"><span aria-hidden>🗣</span> Repeat</div>
+        <div className={`repeatcue ${reveal ? 'on' : ''}`} aria-live="polite">Repeat</div>
+        {reveal && <Mic model={card.big ?? card.bubbles?.[0]?.t ?? ''} onStart={() => { micUsed.current = true; setMicOn(true); }}
+          onModel={async () => { const m = aud(media, card.audio); if (m) await capped(play(m, card.cue), 7000); }} compact />}
+        {micOn ? <ContinueBtn onClick={() => finish({})} /> : reveal && hold > 0 && <Timeline ms={hold} ok />}
       </div>
     );
   }
 
+  // ---------- lista para marcar (I can…) ----------
   if (card.kind === 'checklist') {
     return (
       <div className="cardbody">
-        <div className="grid two">
-          {card.image && <Picture card={card} media={media} />}
-          <div className="stack">
-            {card.timer && <div className="row"><button className="btn" onClick={() => setLeft(card.timer!)} disabled={left !== null && left > 0}>⏱ {card.timer} s</button>{left !== null && <b className="timer">{left > 0 ? `${left} s` : 'Time!'}</b>}</div>}
-            {card.items!.map((it, i) => (
-              <button key={it} className={`opt tick ${ticks[i] ? 'right' : ''}`} aria-pressed={ticks[i]} lang="en-GB" onClick={() => { setTicks(ticks.map((t, j) => (j === i ? !t : t))); if (!ticks[i]) say(it, it); }}>{ticks[i] ? '✓ ' : ''}{it}</button>
-            ))}
+        <div className={card.image ? 'split' : 'solo'}>
+          {card.image && <div className="media"><Picture card={card} media={media} /></div>}
+          <div className="qa">
+            {card.timer && <div className="row"><button className="btn ghost" onClick={() => setLeft(card.timer!)} disabled={left !== null && left > 0}>⏱ {card.timer} s</button>{left !== null && <b className="timer">{left > 0 ? `${left} s` : 'Time!'}</b>}</div>}
+            <div className="opts">
+              {card.items!.map((it, i) => (
+                <button key={it} className={`opt tick ${ticks[i] ? 'right' : ''}`} aria-pressed={ticks[i]} lang="en-GB" onClick={() => { setTicks(ticks.map((t, j) => (j === i ? !t : t))); if (!ticks[i]) say(it, it); }}>
+                  <span className={`mark ${ticks[i] ? 'on' : ''}`} aria-hidden>{ticks[i] && <Sticker name="tick" size={22} tone="line" />}</span>{it}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
         <ContinueBtn onClick={() => finish({ given: ticks })} />
@@ -227,101 +245,132 @@ export default function CardView({ card, media, check, onDone }: Props) {
     );
   }
 
+  // ---------- apresentação (informação, gramática, modelo) ----------
   if (card.kind === 'info' || card.kind === 'prompt') {
+    const side = !!(card.image || card.card) && !!(card.bubbles || card.rows || card.goals || card.title || card.big);
     return (
       <div className="cardbody">
-        <div className={card.image && (card.bubbles || card.rows || card.goals) ? 'grid two' : 'stack'}>
-          {(card.image || card.card) && <div className="stack">
+        <div className={side ? 'split' : 'solo'}>
+          {(card.image || card.card) && <div className="media">
             <Picture card={card} media={media} audioCorner={!card.bubbles && !!card.audio} />
             {card.card && <RoleCard c={card.card} />}
           </div>}
-          <div className="stack">
+          <div className="qa">
             {card.title && <h2 className="cardtitle" lang="en-GB">{card.title}</h2>}
             {card.big && <Say text={card.big} media={media} className="bigword"><b>{card.big}</b>{card.sub && <span>{card.sub}</span>}</Say>}
-            {card.goals && <ul className="goals" lang="en-GB">{card.goals.map((g) => <li key={g}><Say text={g} media={media} /></li>)}</ul>}
-            {card.table && <div className="tablewrap"><table className="data big" lang="en-GB"><thead><tr>{card.table.head.map((h) => <th key={h}>{h}</th>)}</tr></thead><tbody>{card.table.rows.map((r, i) => <tr key={i}>{r.map((x, j) => <td key={j}><Say text={x} media={media}>{j === 0 ? <b>{x}</b> : x}</Say></td>)}</tr>)}</tbody></table></div>}
-            {card.rows && <div className="chips" lang="en-GB">{card.rows.map((r) => <Say key={r} text={r} media={media} className="chip" />)}</div>}
+            {card.goals && <ul className="goals" lang="en-GB">{card.goals.map((g) => <li key={g}><Sticker name="check" size={30} /><Say text={g} media={media} /></li>)}</ul>}
+            {card.table && <div className="tablewrap"><table className="data big" lang="en-GB"><thead><tr>{card.table.head.map((h) => <th key={h}>{h}</th>)}</tr></thead><tbody>{card.table.rows.map((r, i) => <tr key={i}>{r.map((x, j) => <td key={j}><Say text={x} media={media}>{j === 0 ? <b>{x}</b> : <Hl t={x} />}</Say></td>)}</tr>)}</tbody></table></div>}
+            {card.rows && <div className="rule" lang="en-GB">{card.rows.map((r) => {
+              const [a, b] = r.split(' → ');
+              return <div key={r} className="rulepair">
+                <Say text={a} media={media} className="ruleline"><Hl t={a} /></Say>
+                {b && <div className={`rulestep ${step ? 'on' : ''}`} aria-hidden={!step}><span className="arrow" aria-hidden>↓</span><Say text={b} media={media} className="ruleline"><Hl t={b} /></Say></div>}
+              </div>;
+            })}</div>}
+            {card.pics && <div className="pics">{card.pics.map((k) => <span key={k} className="pic"><Img m={img(media, k)} alt="" /><b lang="en-GB">it</b></span>)}</div>}
             {card.bubbles && <Bubbles list={card.bubbles} media={media} progressive={card.progressive} onFinished={() => setReady(true)} />}
-            {card.text && <p><Tr en={card.text} pt={card.text_pt} block /></p>}
+            {card.text && <p className="lead"><Tr en={card.text} pt={card.text_pt} block /></p>}
             {card.note && <p className="note" lang="en-GB">{card.note}</p>}
-            {card.kind === 'prompt' && reveal && card.model && <div className="fbbar ok"><b>Model:</b> <span lang="en-GB">{card.model}</span></div>}
+            {card.kind === 'prompt' && card.model && !reveal && <Mic model={card.model} onStart={() => setMicOn(true)} onModel={async () => { await capped(say(card.model!, card.model), 7000); }} />}
+            {card.kind === 'prompt' && reveal && card.model && <p className="answerline ok" lang="en-GB"><Say text={card.model} media={media} /></p>}
           </div>
         </div>
-        <ContinueBtn disabled={!ready} label={card.goals ? 'Start' : 'Continue'}
+        <ContinueBtn disabled={!ready || !step} label={card.goals ? 'Start' : card.kind === 'prompt' && card.model && !micOn && !reveal ? 'I can’t speak now' : 'Continue'}
           onClick={() => { if (card.kind === 'prompt' && card.model && !reveal) { setReveal(true); say(card.model, card.model); finish({}, 3200); } else finish({}); }} />
       </div>
     );
   }
 
+  const side = !!(card.image || card.card || card.passage || card.video);
+  const media_ = side && (
+    <div className="media">
+      {card.video && !card.image ? <div className="videowrap"><VideoPlayer m={media[`video:${card.video}`]} /></div> : <Picture card={card} media={media} audioCorner={!card.bubbles && !!card.audio} />}
+      {card.card && <RoleCard c={card.card} />}
+      {card.passage && <div className="stack">{card.passage.map((p, i) => <div key={i} className="passage row nowrap" lang="en-GB">{p.image && <div style={{ width: 72, flex: '0 0 72px' }}><Img m={img(media, p.image)} alt="" /></div>}<div>{p.lines.map((l) => <div key={l}><Say text={l} media={media} /></div>)}</div></div>)}</div>}
+    </div>
+  );
+  const listenOnly = !card.image && !card.bubbles && card.audio && <div className="center"><AudioFab m={aud(media, card.audio)} cue={card.cue} autoplay={card.autoplay ?? true} /></div>;
+
+  // ---------- escrever ----------
   if (card.kind === 'type') {
     const st = res ? (res.correct ? 'right' : 'wrong') : '';
+    const free = !!res && res.correct && !!res.expected;
     return (
       <div className="cardbody">
-        <div className={card.image || card.card ? 'grid two' : 'stack narrowcol'}>
-          {(card.image || card.card || (!card.bubbles && card.audio)) && <div className="stack">
-            {card.image && <Picture card={card} media={media} audioCorner={!card.bubbles && !!card.audio} />}
-            {!card.image && !card.bubbles && card.audio && <div className="center"><AudioFab m={aud(media, card.audio)} cue={card.cue} autoplay={card.autoplay} /></div>}
-            {card.card && <RoleCard c={card.card} />}
-          </div>}
-          <div className="stack">
+        <div className={side ? 'split' : 'solo'}>
+          {media_}
+          <div className="qa">
+              {listenOnly}
             {card.bubbles && <Bubbles list={card.bubbles} media={media} progressive={card.progressive} onFinished={() => setReady(true)} />}
             {prompt}
             <form onSubmit={(e) => { e.preventDefault(); if (text.trim()) answer(text); }} className="typebox">
-              <label htmlFor={`in-${card.id}`}>{card.input?.label}</label>
-              <div className="row nowrap">
+              {card.input?.label && <label htmlFor={`in-${card.id}`}>{card.input.label}</label>}
+              <div className={`inrow ${st}`}>
                 {card.input?.prefix && <span className="prefix" lang="en-GB">{card.input.prefix}</span>}
                 <input id={`in-${card.id}`} className={`bigin ${st}`} type="text" inputMode={card.input?.kind === 'number' ? 'numeric' : 'text'} autoComplete="off" autoCapitalize="sentences" spellCheck={false}
                   lang="en-GB" placeholder={card.input?.placeholder} value={text} onChange={(e) => setText(e.target.value)} disabled={!!res} autoFocus />
+                {res && !free && <span className={`mark in ${res.correct ? 'ok' : 'bad'}`} aria-label={res.correct ? 'Correct' : 'Wrong'}><Sticker name={res.correct ? 'tick' : 'cross'} size={26} tone={res.correct ? 'ok' : 'bad'} /></span>}
               </div>
               {!res && <button className="btn orange big" disabled={!text.trim() || busy}>{busy ? <span className="loading" aria-hidden /> : 'Check'}</button>}
             </form>
-            {res && (res.correct
-              ? <div className="fbbar ok" role="status"><b>✓ {res.expected ? 'Good!' : 'Correct!'}</b>{res.expected && <div lang="en-GB">Model: {res.expected}</div>}<span className="countdown" style={{ animationDuration: `${hold}ms` }} aria-hidden /></div>
-              : <Feedback ok={false} res={res} ms={hold} />)}
+            {res && (res.correct ? (free && res.expected && <p className="answerline ok" lang="en-GB"><Say text={res.expected} media={media} /></p>)
+              : <p className="answerline ok" lang="en-GB"><Sticker name="tick" size={26} tone="ok" /><Say text={res.fixed ?? res.expected} media={media} /></p>)}
           </div>
         </div>
+        {res && <Timeline ms={hold} ok={res.correct} />}
       </div>
     );
   }
 
-  // choice
-  const side = !!(card.image || card.card || card.passage);
+  // ---------- escolher (tocar responde logo; várias respostas → Check) ----------
+  const many = card.options!.length;
+  const optsCls = card.options!.some((o) => o.image) ? 'imgs' : card.options!.every((o) => o.label.length < 16) && many <= 4 ? 'cols' : 'rows';
   return (
     <div className="cardbody">
-      <div className={side ? 'grid two' : 'stack narrowcol'}>
-        {side && (
-          <div className="stack">
-            <Picture card={card} media={media} audioCorner={!card.bubbles && !!card.audio} />
-            {card.card && <RoleCard c={card.card} />}
-            {card.passage && <div className="stack">{card.passage.map((p, i) => <div key={i} className="passage row nowrap" lang="en-GB">{p.image && <div style={{ width: 72, flex: '0 0 72px' }}><Img m={img(media, p.image)} alt="" /></div>}<div>{p.lines.map((l) => <div key={l}><Say text={l} media={media} /></div>)}</div></div>)}</div>}
-          </div>
-        )}
-        <div className="stack">
-          {!card.image && !card.bubbles && card.audio && <div className="center"><AudioFab m={aud(media, card.audio)} cue={card.cue} autoplay={card.autoplay} /></div>}
+      <div className={side ? 'split' : 'solo'}>
+        {media_}
+        <div className="qa">
+          {listenOnly}
           {card.big && <Say text={card.big} media={media} className="bigword"><b>{card.big}</b>{card.sub && <span>{card.sub}</span>}</Say>}
           {card.bubbles && card.bubbles.length > 0 && <Bubbles list={card.bubbles} media={media} />}
           {card.gap ? (
-            <p className="prompt gapline" lang="en-GB">{card.prompt && <span className="who">{card.prompt}</span>} {card.gap.before} <span className={`slot ${res ? (res.correct ? 'right' : 'wrong') : ''}`}>{res ? (res.correct ? picked[0] : res.expected) : picked[0] ?? ' '}</span> {card.gap.after}</p>
+            <h2 className="prompt gapline" lang="en-GB">{card.prompt && <span className="who">{card.prompt}</span>}
+              {card.gap.before} <span className={`slot ${res ? 'right' : picked[0] ? 'filled' : ''}`}>{res ? res.expected : picked[0] ?? ' '}</span> {card.gap.after}</h2>
           ) : prompt}
-          <div className={`opts ${card.options!.some((o) => o.image) ? 'imgs' : card.options!.every((o) => o.label.length < 14) ? 'cols' : ''}`} role="group" aria-label={card.prompt ?? 'Options'}>
+          <div className={`opts ${optsCls}`} role="group" aria-label={card.prompt ?? 'Options'} style={optsCls === 'cols' && many <= 3 ? { gridTemplateColumns: `repeat(${many}, minmax(0, 1fr))` } : optsCls === 'cols' && many === 4 ? { gridTemplateColumns: 'repeat(2, 1fr)' } : undefined}>
             {card.options!.map((o) => {
               const sel = picked.includes(o.label);
-              const cls = res ? (isRight(o.label) ? 'right' : sel ? 'wrong' : 'dim') : sel ? 'sel' : '';
+              const right = res && isRight(o.label);
+              const cls = res ? (right ? 'right' : sel ? 'wrong' : 'dim') : sel ? 'sel' : '';
               return (
                 <button key={o.label} type="button" className={`opt ${cls}`} disabled={!!res || busy} aria-pressed={sel} lang="en-GB"
-                  onClick={() => { if (card.multi) setPicked(sel ? picked.filter((x) => x !== o.label) : [...picked, o.label]); else { setPicked([o.label]); answer(o.label); } }}>
+                  onClick={() => { if (card.multi) { setPicked(sel ? picked.filter((x) => x !== o.label) : [...picked, o.label]); if (!sel) say(o.label, o.label); } else { setPicked([o.label]); answer(o.label); } }}>
                   {o.image && <span className="optimg"><Img m={img(media, o.image)} alt="" /></span>}
                   <span>{o.label}</span>
+                  {res && (right || sel) && <span className={`mark ${right ? 'ok' : 'bad'}`} aria-label={right ? 'Correct' : 'Wrong'}><Sticker name={right ? 'tick' : 'cross'} size={24} tone={right ? 'ok' : 'bad'} /></span>}
                 </button>
               );
             })}
           </div>
-          {card.multi && !res && <button className="btn orange big" disabled={!picked.length || busy} onClick={() => answer(picked)}>Check</button>}
-          {res && <Feedback ok={res.correct} res={res} extra={pickedReply ?? card.model} ms={hold} />}
+          {card.multi && !res && <div className="cardfoot"><button className="btn orange big" disabled={!picked.length || busy} onClick={() => answer(picked)}>Check</button></div>}
+          {res && pickedReply && <p className="answerline ok" lang="en-GB"><Say text={pickedReply} media={media} /></p>}
         </div>
       </div>
+      {res && <Timeline ms={hold} ok={res.correct} />}
     </div>
   );
+}
+
+/** Destaca o sujeito (a azul) e o verbo (a laranja): «The car is…» → «It’s…» mostra o padrão sem explicação. */
+function Hl({ t }: { t: string }) {
+  const re = /(\b(?:am|are|is|isn’t|aren’t|isn't|aren't)\b|’m not|’m|’re|’s|'m|'re|'s)/;
+  const m = re.exec(t);
+  if (!m) return <>{t}</>;
+  const subj = t.slice(0, m.index).trim();
+  const rest = t.slice(m.index);
+  const parts = rest.split(new RegExp(re.source, 'g'));
+  const lead = t.slice(0, m.index).match(/^\s*/)?.[0] ?? '';
+  return <>{lead}{subj && <mark className="subj">{subj}</mark>}{t.slice(0, m.index).endsWith(' ') ? ' ' : ''}{parts.map((p, i) => (i % 2 ? <mark key={i} className="verb">{p}</mark> : <span key={i}>{p}</span>))}</>;
 }
 
 function RoleCard({ c }: { c: { title: string; lines: string[] } }) {

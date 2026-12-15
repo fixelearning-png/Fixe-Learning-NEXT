@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { requireUser, canManageClass } from '@/lib/authz';
 import { q, q1 } from '@/lib/db';
 import { ActionForm } from '@/components/Forms';
-import { createAssignmentAction, createLiveSessionAction, gradeSubmissionAction, saveAttendanceAction } from '@/app/actions/admin';
+import { createAssignmentAction, createLiveSessionAction, gradeSubmissionAction, saveAttendanceAction, unlockLessonAction } from '@/app/actions/admin';
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Class' };
 const AT: Record<string, string> = { present: 'Present', late: 'Late', absent: 'Absent', excused: 'Excused absence' };
@@ -18,7 +18,8 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
       (SELECT max(at) FROM learning_events e WHERE e.user_id=u.id) last_seen,
       (SELECT json_object_agg(l.id, json_build_object('done', (SELECT count(*) FROM activity_progress p JOIN activities a ON a.id=p.activity_id WHERE a.lesson_id=l.id AND a.required AND p.user_id=u.id AND p.status='completed'),
                                                   'total', (SELECT count(*) FROM activities a WHERE a.lesson_id=l.id AND a.required AND a.status='published'),
-                                                  'score', (SELECT round(100.0*sum(p.score)/nullif(sum(p.max_score),0)) FROM activity_progress p JOIN activities a ON a.id=p.activity_id WHERE a.lesson_id=l.id AND a.scored AND p.user_id=u.id)))
+                                                  'score', (SELECT round(100.0*sum(p.score)/nullif(sum(p.max_score),0)) FROM activity_progress p JOIN activities a ON a.id=p.activity_id WHERE a.lesson_id=l.id AND a.scored AND p.user_id=u.id),
+                                                  'unlocked', EXISTS (SELECT 1 FROM lesson_unlocks x WHERE x.lesson_id=l.id AND x.user_id=u.id)))
          FROM lessons l JOIN units un ON un.id=l.unit_id WHERE un.course_id=$2) prog
     FROM class_members m JOIN users u ON u.id=m.user_id WHERE m.class_id=$1 ORDER BY u.name`, [id, k.course_id]);
   const sessions = await q<any>('SELECT * FROM live_sessions WHERE class_id=$1 ORDER BY starts_at', [id]);
@@ -37,7 +38,10 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
             const late = !s.last_seen || Date.now() - new Date(s.last_seen).getTime() > 7 * 864e5;
             return (
               <tr key={s.id}><td><b>{s.name}</b><br /><span className="small muted">{s.email}</span></td>
-                {lessons.map((l) => { const p = s.prog?.[l.id]; return <td key={l.id}>{p ? `${p.done}/${p.total}` : '—'}{p?.score != null && <><br /><span className="small muted">{p.score}% ex.</span></>}</td>; })}
+                {lessons.map((l, i) => { const p = s.prog?.[l.id]; return <td key={l.id}>{p ? `${p.done}/${p.total}` : '—'}{p?.score != null && <><br /><span className="small muted">{p.score}% ex.</span></>}
+                  {p?.done > 0 && <><br /><a className="small" href={`/api/aula/${l.id}/relatorio?student=${s.id}`} download>PDF report</a></>}
+                  {i > 0 && (p?.unlocked ? <><br /><span className="tag ok small">Unlocked</span></> : <form action={unlockLessonAction}><input type="hidden" name="student" value={s.id} /><input type="hidden" name="lesson" value={l.id} /><input type="hidden" name="back" value={`/professor/turma/${id}`} /><button className="linkbtn small">Unlock</button></form>)}
+                </td>; })}
                 <td>{s.last_seen ? new Date(s.last_seen).toLocaleString('en-GB', { timeZone: u.timezone }) : '—'} {late && <span className="tag bad">at risk</span>}</td></tr>
             );
           })}

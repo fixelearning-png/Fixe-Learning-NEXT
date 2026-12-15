@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import PDFDocument from 'pdfkit';
 import { getCurrentUser } from '@/lib/auth';
-import { canAccessLesson } from '@/lib/authz';
+import { canAccessLesson, teacherHasStudent } from '@/lib/authz';
 import { lessonReport, type LessonReport } from '@/lib/report';
 
 // Relatório da sessão do próprio aluno: JSON (lista de erros) ou PDF no formato Fixe Learning.
@@ -11,7 +11,16 @@ export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }
   const u = await getCurrentUser();
   if (!u) return new Response('Sign-in required', { status: 401 });
   if (!/^[0-9a-f-]{36}$/.test(id) || !(await canAccessLesson(u, id))) return new Response('Not found', { status: 404 });
-  const r = await lessonReport(u.id, id);
+  // Professor (só alunos das suas turmas) e coordenação podem descarregar o relatório de um aluno.
+  const sid = new URL(req.url).searchParams.get('student');
+  let who = u.id;
+  if (sid && sid !== u.id) {
+    if (!/^[0-9a-f-]{36}$/.test(sid)) return new Response('Not found', { status: 404 });
+    const ok = u.role === 'admin' || u.role === 'coordinator' || (u.role === 'teacher' && (await teacherHasStudent(u.id, sid)));
+    if (!ok) return new Response('Not found', { status: 404 });
+    who = sid;
+  }
+  const r = await lessonReport(who, id);
   if (!r) return new Response('Not found', { status: 404 });
   if (new URL(req.url).searchParams.get('format') === 'json') return Response.json(r, { headers: { 'cache-control': 'no-store' } });
   const pdf = await renderPdf(r, u.timezone);

@@ -1,57 +1,93 @@
 'use client';
-// Barra de ferramentas por baixo da aula: os meus erros, dicionário da unidade e PDF da aula.
+// Barra de estudo por baixo da aula, em azul-marinho (faz moldura ao cartão): os meus erros, palavras, frases,
+// gramática da aula, ajuda e tradução. Cada botão abre um painel por cima da barra.
 import { useEffect, useState } from 'react';
 import { GLOSSARY } from '@/lib/glossary';
-import { Tr } from '@/components/i18n';
+import { Tr, useLang } from '@/components/i18n';
+import Sticker, { TASKS, type StickerName } from '@/components/Sticker';
+import { hasPhrase } from '@/lib/phrases';
 import { useAudio } from './media';
 
 type Mistake = { question: string; given: string; expected: string; act: string };
+export type GrammarNote = { title?: string; rows: string[] };
+type Tab = 'mistakes' | 'words' | 'phrases' | 'grammar' | 'help';
 
-export default function Toolbar({ lessonId, refreshKey }: { lessonId: string; refreshKey: number }) {
-  const [tab, setTab] = useState<'mistakes' | 'dict' | null>(null);
+const isPhrase = (en: string) => !en.includes(' = ') && (/[.?!…]$/.test(en.trim()) || (/^(I|You|He|She|It|What|Where|Who|How|Are|Is|Can|Come|Thank|Yes|No|Nice|My|This)\b/.test(en) && en.split(' ').length > 2));
+const WORDS = GLOSSARY.filter(([en]) => !isPhrase(en));
+const PHRASES = GLOSSARY.filter(([en]) => isPhrase(en));
+
+function Hear({ t, children }: { t: string; children: React.ReactNode }) {
+  const { say, playing } = useAudio();
+  if (!hasPhrase(t)) return <span className="hear off">{children}</span>;
+  return <button type="button" className={`hear ${playing === `tts:${t}` ? 'on' : ''}`} lang="en-GB" onClick={() => say(t, t)}>{children}<Sticker name="audio" size={26} tone="line" /></button>;
+}
+
+export default function Toolbar({ lessonId, refreshKey, grammar }: { lessonId: string; refreshKey: number; grammar: GrammarNote[] }) {
+  const [tab, setTab] = useState<Tab | null>(null);
   const [mistakes, setMistakes] = useState<Mistake[] | null>(null);
   const [qy, setQy] = useState('');
-  const { say } = useAudio();
+  const { support, on, toggle } = useLang();
 
   useEffect(() => {
-    if (tab !== 'mistakes') return;
-    setMistakes(null);
     fetch(`/api/aula/${lessonId}/relatorio?format=json`).then((r) => r.json()).then((r) => {
       setMistakes(r.activities.flatMap((a: any) => a.items.filter((i: any) => i.correct === false).map((i: any) => ({ ...i, act: a.title }))));
     }).catch(() => setMistakes([]));
-  }, [tab, lessonId, refreshKey]);
+  }, [lessonId, refreshKey]);
+  useEffect(() => { setQy(''); }, [tab]);
 
   const n = qy.trim().toLowerCase();
-  const words = n ? GLOSSARY.filter(([en, pt]) => en.toLowerCase().includes(n) || pt.toLowerCase().includes(n)) : GLOSSARY;
+  const filter = (l: [string, string][]) => (n ? l.filter(([en, pt]) => en.toLowerCase().includes(n) || pt.toLowerCase().includes(n)) : l);
+  const btn = (k: Tab, icon: StickerName, label: string, badge?: number) => (
+    <button type="button" className={`lbtn ${tab === k ? 'on' : ''}`} aria-expanded={tab === k} onClick={() => setTab(tab === k ? null : k)}>
+      <Sticker name={icon} size={36} tone={tab === k ? 'orange' : 'light'} />
+      <span>{label}</span>
+      {!!badge && <b className="lbadge">{badge}</b>}
+    </button>
+  );
 
   return (
-    <section className="toolbar" aria-label="Learning tools">
-      <div className="toolbar-tabs" role="tablist">
-        <button role="tab" aria-selected={tab === 'mistakes'} className={tab === 'mistakes' ? 'on' : ''} onClick={() => setTab(tab === 'mistakes' ? null : 'mistakes')}><span aria-hidden>🔁</span> My mistakes</button>
-        <button role="tab" aria-selected={tab === 'dict'} className={tab === 'dict' ? 'on' : ''} onClick={() => setTab(tab === 'dict' ? null : 'dict')}><span aria-hidden>📖</span> Dictionary</button>
-        <a className="toolbtn" href={`/api/aula/${lessonId}/relatorio`} download><span aria-hidden>📄</span> My lesson (PDF)</a>
-      </div>
-      {tab === 'mistakes' && (
-        <div className="toolbar-panel">
-          {mistakes === null ? <span className="loading" aria-hidden /> : mistakes.length === 0
-            ? <p className="muted"><Tr en="No mistakes yet. Keep going!" /></p>
-            : <ul className="mistakes">{mistakes.map((m, i) => (
-              <li key={i}>
-                <div className="small muted">{m.act} · {m.question}</div>
-                <button className="say big" lang="en-GB" onClick={() => say(m.expected, m.expected)}>{m.expected} <span className="saydot" aria-hidden>🔈</span></button>
-                <div className="small"><Tr en="You answered:" /> <s lang="en-GB">{m.given}</s></div>
-              </li>))}</ul>}
-        </div>
+    <>
+      {tab && <div className="sheet-scrim" onClick={() => setTab(null)} aria-hidden />}
+      {tab && (
+        <section className="sheet" aria-label={tab}>
+          <div className="sheet-head">
+            <h2>{{ mistakes: 'My mistakes', words: 'Words', phrases: 'Phrases', grammar: 'Grammar', help: 'Help' }[tab]}</h2>
+            <button type="button" className="sheet-close" onClick={() => setTab(null)} aria-label="Close"><Sticker name="cross" size={34} tone="line" /></button>
+          </div>
+          <div className="sheet-body">
+            {(tab === 'words' || tab === 'phrases') && <input type="search" placeholder="Search…" aria-label="Search" value={qy} onChange={(e) => setQy(e.target.value)} />}
+            {tab === 'mistakes' && (mistakes === null ? <span className="loading" aria-hidden /> : mistakes.length === 0
+              ? <p className="muted"><Tr en="No mistakes yet. Keep going!" pt="Ainda não há erros. Continua!" /></p>
+              : <ul className="mlist">{mistakes.map((m, i) => (
+                <li key={i}>
+                  <div className="small muted">{m.act} · {m.question}</div>
+                  <div className="mrow"><span className="mwrong"><Sticker name="cross" size={22} tone="bad" /><s lang="en-GB">{m.given}</s></span>
+                    <span className="mright"><Sticker name="tick" size={22} tone="ok" /><Hear t={m.expected}><b>{m.expected}</b></Hear></span></div>
+                </li>))}</ul>)}
+            {tab === 'words' && <ul className="wlist">{filter(WORDS).map(([en, pt]) => <li key={en}><Hear t={en.replace(/ = .*/, '')}><b>{en}</b></Hear><span lang="pt-PT">{pt}</span></li>)}</ul>}
+            {tab === 'phrases' && <ul className="plist">{filter(PHRASES).map(([en, pt]) => <li key={en}><Hear t={en}><b>{en}</b></Hear><span lang="pt-PT">{pt}</span></li>)}</ul>}
+            {tab === 'grammar' && (grammar.length ? grammar.map((g, i) => (
+              <div key={i} className="gnote">{g.title && <h3 lang="en-GB">{g.title}</h3>}{g.rows.map((r) => <div key={r} className="gline" lang="en-GB">{r}</div>)}</div>))
+              : <p className="muted"><Tr en="No grammar in this lesson." pt="Esta aula não tem gramática." /></p>)}
+            {tab === 'help' && (
+              <div className="help" lang="pt-PT">
+                <p><b>Como funciona a aula</b></p>
+                <p>Cada ecrã tem uma só tarefa. Toca na resposta: fica <b className="ok-text">verde</b> se está certa e <b style={{ color: 'var(--bad)' }}>vermelha</b> se está errada (a certa aparece a verde). Ouves sempre a frase completa e certa.</p>
+                <p>Toca em qualquer frase sublinhada para a ouvir outra vez.</p>
+                <ul className="legend">{Object.entries(TASKS).filter(([k]) => ['listen', 'look', 'repeat', 'write', 'watch', 'complete'].includes(k)).map(([k, t]) => <li key={k}><Sticker name={t.icon} size={34} /><span><b lang="en-GB">{t.en}</b> {t.pt}</span></li>)}</ul>
+              </div>)}
+          </div>
+        </section>
       )}
-      {tab === 'dict' && (
-        <div className="toolbar-panel">
-          <input type="search" placeholder="Search a word…" aria-label="Search a word" value={qy} onChange={(e) => setQy(e.target.value)} />
-          <ul className="dict">{words.map(([en, pt]) => (
-            <li key={en}><button className="say" lang="en-GB" onClick={() => say(en.replace(/ = .*/, ''), en)}><b>{en}</b> <span className="saydot" aria-hidden>🔈</span></button><span className="muted" lang="pt-PT">{pt}</span></li>
-          ))}</ul>
-          {!words.length && <p className="muted"><Tr en="Not in this unit’s dictionary yet." /></p>}
-        </div>
-      )}
-    </section>
+      <nav className="lessonbar" aria-label="Study tools">
+        {btn('mistakes', 'mistakes', 'My mistakes', mistakes?.length)}
+        {btn('words', 'words', 'Words')}
+        {btn('phrases', 'phrases', 'Phrases')}
+        {btn('grammar', 'grammar', 'Grammar')}
+        {btn('help', 'help', 'Help')}
+        {support && <button type="button" className={`lbtn ${on ? 'on' : ''}`} aria-pressed={on} onClick={toggle}>
+          <Sticker name="translate" size={36} tone={on ? 'orange' : 'light'} /><span>{support.toUpperCase()}</span></button>}
+      </nav>
+    </>
   );
 }

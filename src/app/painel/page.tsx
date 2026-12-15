@@ -2,7 +2,8 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { requireUser } from '@/lib/authz';
 import { q, q1 } from '@/lib/db';
-import { courseOutline } from '@/lib/content';
+import { courseOutline, resolveMedia, PASS_MARK } from '@/lib/content';
+import Sticker from '@/components/Sticker';
 import { ActionForm } from '@/components/Forms';
 import { Tr } from '@/components/i18n';
 import { submitAssignmentAction } from '@/app/actions/student';
@@ -24,49 +25,58 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ s
     `SELECT a.*, s.status AS sub_status, s.grade, s.comment FROM assignments a JOIN class_members m ON m.class_id=a.class_id AND m.user_id=$1
        LEFT JOIN submissions s ON s.assignment_id=a.id AND s.user_id=$1 ORDER BY a.due_at`, [u.id]);
   const outlines = await Promise.all(enrols.filter((e) => ['active', 'completed'].includes(e.status)).map((e) => courseOutline(u, e.slug)));
+  const covers = await resolveMedia(outlines.flatMap((o) => (o ? o.lessons.map((l: any) => `img:${l.code}/cover`) : [])), u.id, !!u.prefs?.lowData);
   const fmt = (d: string, o: Intl.DateTimeFormatOptions = { dateStyle: 'medium', timeStyle: 'short' }) => new Date(d).toLocaleString('en-GB', { timeZone: u.timezone, ...o });
   return (
     <div className="stack">
       {sp.senha && <div className="alert ok"><Tr en="Password changed. Sessions on other devices have been signed out." block /></div>}
-      <h1>Hello, {u.name.split(' ')[0]}!</h1>
-      {last && !last.completed_at && (
-        <div className="card spread" style={{ borderLeft: '6px solid var(--orange)' }}>
-          <div><span className="small muted"><Tr en="Continue where you left off" /></span><br /><b lang="en-GB">{last.title}</b>{last.act_title && <> · {last.act_title}</>}<br />
-            <span className="small muted">{fmt(last.updated_at)}</span></div>
-          <Link className="btn orange" href={`/aula/${last.lesson_id}${last.slug ? `?a=${last.slug}` : ''}`}>Continue →</Link>
-        </div>
-      )}
+      <h1 className="hello">Hello, {u.name.split(' ')[0]}!</h1>
       {!enrols.length && <div className="card"><p><Tr en="You are not enrolled in a course yet." block /></p><Link className="btn" href="/cursos">Choose a course</Link></div>}
       {enrols.filter((e) => !['active', 'completed'].includes(e.status)).map((e) => (
         <div className="alert warn" key={e.id}>{e.title} {e.level}: <Tr en={e.status === 'pending_payment' ? 'proof of payment not sent yet.' : 'proof of payment being checked.'} /> <Link href={`/inscricao/${e.slug}`}>View enrolment</Link></div>
       ))}
-      {outlines.map((o) => o && (
-        <section className="card" key={o.course.id}>
-          <h2>{o.course.title} · {o.course.level} — Unit 1</h2>
-          <div className="grid three">
-            {o.lessons.map((l: any) => {
-              const pct = Math.round((l.required_done / Math.max(1, l.required_total)) * 100);
-              const done = !!l.completed_at || (l.required_total > 0 && l.required_done >= l.required_total);
-              return (
-                <div className={`item lesson-card ${done ? 'done' : ''}`} key={l.id}>
-                  <div className="row">
-                    <span className="tag">{l.kind === 'social_club' ? 'Social Club' : 'Lesson'}</span>
-                    {done ? <span className="tag ok">✓ <Tr en="Completed" /></span> : l.status === 'review' && <span className="tag warn"><Tr en="Test version" /></span>}
-                  </div>
-                  <h3 style={{ marginTop: 8 }} lang="en-GB">{l.title}</h3>
-                  {l.summary_en && <p className="small muted"><Tr en={l.summary_en} pt={l.summary_pt} block /></p>}
-                  <div className="progress" aria-label={`${pct}% complete`}><span style={{ width: `${pct}%` }} /></div>
-                  <p className="small muted">{l.required_done} / {l.required_total}{l.score != null && <> · <b className={l.score >= 80 ? 'ok-text' : ''}>{l.score}%</b></>}</p>
-                  <div className="row">
-                    <Link className={`btn small ${done ? 'ghost' : ''}`} href={`/aula/${l.id}`}>{done ? 'Review' : l.required_done ? 'Continue' : 'Start'}</Link>
-                    {l.required_done > 0 && <a className="linkbtn small" href={`/api/aula/${l.id}/relatorio`} download>📄 PDF</a>}
-                  </div>
+      {outlines.map((o) => {
+        if (!o) return null;
+        const cur = o.lessons.find((l: any) => !l.locked && !l.passed) ?? null;
+        const pct = (l: any) => Math.round((l.required_done / Math.max(1, l.required_total)) * 100);
+        const cover = (l: any) => covers[`img:${l.code}/cover`]?.url;
+        return (
+          <section key={o.course.id} className="stack">
+            {cur && (
+              <Link className="hero-next" href={`/aula/${cur.id}${last?.lesson_id === cur.id && last.slug ? `?a=${last.slug}` : ''}`}>
+                {cover(cur) && <img src={cover(cur)} alt="" />}
+                <div className="hero-next-body">
+                  <span className="kicker">{cur.required_done ? 'Continue' : cur.kind === 'social_club' ? 'Next · Social Club' : 'Next lesson'}</span>
+                  <b lang="en-GB">{cur.title}</b>
+                  <div className="thinbar" aria-label={`${pct(cur)}% complete`}><span style={{ width: `${pct(cur)}%` }} /></div>
+                  <span className="btn orange big">{cur.required_done ? 'Continue' : 'Start'} <Sticker name="next" size={28} tone="orange" /></span>
                 </div>
-              );
-            })}
-          </div>
-        </section>
-      ))}
+              </Link>
+            )}
+            <h2 className="pathtitle">{o.course.title} · {o.course.level} <span className="muted">· Unit 1</span></h2>
+            <ol className="path">
+              {o.lessons.map((l: any, i: number) => {
+                const state = l.passed ? 'done' : l.locked ? 'locked' : l.complete ? 'retry' : l.required_done ? 'going' : 'open';
+                const body = (
+                  <>
+                    <span className="pathnum" aria-hidden>{state === 'done' ? <Sticker name="tick" size={30} tone="ok" /> : state === 'locked' ? <Sticker name="lock" size={30} tone="line" /> : i + 1}</span>
+                    <span className="pathimg">{cover(l) && <img src={cover(l)} alt="" />}</span>
+                    <span className="pathtext">
+                      <span className="small muted">{l.kind === 'social_club' ? 'Social Club' : 'Lesson'}</span>
+                      <b lang="en-GB">{l.title}</b>
+                      {state === 'done' && <span className="chip ok">{l.unlock_score ?? 100}%</span>}
+                      {state === 'retry' && <span className="chip warn">{l.unlock_score}% · <Tr en={`${PASS_MARK}% needed`} pt={`precisa de ${PASS_MARK}%`} /></span>}
+                      {state === 'going' && <span className="thinbar"><span style={{ width: `${pct(l)}%` }} /></span>}
+                      {state === 'locked' && <span className="small muted"><Tr en="Locked" pt="Bloqueada" /></span>}
+                    </span>
+                  </>
+                );
+                return <li key={l.id} className={`pathitem ${state}`}>{state === 'locked' ? <div className="pathcard" aria-disabled>{body}</div> : <Link className="pathcard" href={state === 'retry' ? `/aula/${l.id}?a=__fim` : `/aula/${l.id}`}>{body}</Link>}</li>;
+              })}
+            </ol>
+          </section>
+        );
+      })}
       <div className="grid two">
         <section className="card">
           <h2>Live classes</h2>

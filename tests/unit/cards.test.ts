@@ -39,5 +39,5 @@ test('correcção automática da frase do aluno', () => {
 
 test('as chaves das actividades pontuadas coincidem com a correcção final', () => {
   const v = buildCards(lesson01.activities.find((x) => x.slug === 'video-lugares') as any, {});
-  assert.deepEqual(v.filter((c) => c.key).map((c) => c.key), ['door', 'reception', 'corridor']);
+  assert.deepEqual(v.filter((c) => c.key).map((c) => c.key), ['reception', 'corridor', 'door']);
 });

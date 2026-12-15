@@ -29,7 +29,7 @@ export const socialClub01: LessonSeed = {
     {
       slug: 'missao', title: 'Could You Spell That?', stage: 'objectives', slides: '1',
       instructions_en: 'Your mission: sign up for a conversation café in Luanda, check how your surname is spelt and introduce another guest.', instructions_pt: 'A tua missão: inscrever-te num café de conversação em Luanda, confirmar a grafia do apelido e apresentar outro convidado.',
-      content: {
+      content: { block: 'Welcome',
         type: 'intro', image: 'SC01/cover', heading: 'Could You Spell That?',
         text_en: 'Social Club 1 · conversation practice. Listen, spell, fill in a form and introduce a guest.', text_pt: 'Social Club 1 · prática de conversação. Ouve, soletra, preenche uma ficha e apresenta um convidado.',
         mission_en: 'Sign up for a conversation café in Luanda, check the spelling of your surname and introduce another guest.', mission_pt: 'Inscrever-te num café de conversação em Luanda, confirmar a grafia do apelido e apresentar outro convidado.',
@@ -39,7 +39,7 @@ export const socialClub01: LessonSeed = {
     {
       slug: 'say-hello', title: 'Say hello', stage: 'context', slides: '2',
       instructions_en: 'Answer Mia.', instructions_pt: 'Responde à Mia.',
-      content: {
+      content: { block: 'Welcome',
         type: 'speak', image: 'SC01/terrace',
         steps: [
           { speaker: 'Mia', prompt: 'Hi! What’s your first name?', model: 'I’m ___.', you: 'I’m ___.', label: 'Your name' },
@@ -50,19 +50,19 @@ export const socialClub01: LessonSeed = {
     {
       slug: 'paises', title: 'Oral quiz', stage: 'comprehension', slides: '3–5 (transcrições 55–56)',
       instructions_en: 'Listen and choose.', instructions_pt: 'Ouve e escolhe.',
-      content: {
+      content: { block: 'Welcome',
         type: 'choice', transcriptAfter: true,
         items: [
           { id: 'flag', prompt: 'What country is it?', image: 'SC01/flag_angola', options: ['Angola', 'Mozambique', 'Brazil'], answer: 'Angola', explain: 'It’s Angola. · I’m from Angola. / He’s from Angola.' },
-          { id: 'joana', prompt: 'Where is she from? (Joana)', image: 'SC01/joana', audio: 'SC01_Joana', options: ['She’s from Mozambique.', 'She’s from Cape Verde.', 'He’s from Mozambique.'], answer: 'She’s from Mozambique.', explain: 'Joana is Mozambican.' },
-          { id: 'paulo', prompt: 'Where is he from? (Paulo)', image: 'SC01/paulo', audio: 'SC01_Paulo', options: ['He’s from Portugal.', 'He’s from Brazil.', 'He’s from Cape Verde.'], answer: 'He’s from Brazil.', explain: 'Paulo is Brazilian.' },
+          { id: 'joana', prompt: 'Where is Joana from?', task: 'listen', image: 'SC01/joana', audio: 'SC01_Joana', options: ['She’s from Mozambique.', 'She’s from Cape Verde.', 'He’s from Mozambique.'], answer: 'She’s from Mozambique.', explain: 'Joana is Mozambican.' },
+          { id: 'paulo', prompt: 'Where is Paulo from?', task: 'listen', image: 'SC01/paulo', audio: 'SC01_Paulo', options: ['He’s from Portugal.', 'He’s from Brazil.', 'He’s from Cape Verde.'], answer: 'He’s from Brazil.', explain: 'Paulo is Brazilian.' },
         ],
       },
     },
     {
       slug: 'letras', title: 'Say the letters', stage: 'model', slides: '6',
       instructions_en: 'Say the letters.', instructions_pt: 'Diz as letras.',
-      content: {
+      content: { block: 'Spelling',
         type: 'review', groups: [
           { title: 'Alphabet', items: ['A B C', 'D E F', 'G H I', 'J K L', 'M N O', 'P Q R', 'S T U', 'V W X', 'Y Z'] },
           { title: 'Careful!', items: ['A /eɪ/ · E /iː/ · I /aɪ/', 'G /dʒiː/ · J /dʒeɪ/', 'Z = “zed”'] },
@@ -72,7 +72,7 @@ export const socialClub01: LessonSeed = {
     {
       slug: 'lima-lema', title: 'Listen and choose', stage: 'comprehension', slides: '7 (transcrição 57)',
       instructions_en: 'Listen. LIMA or LEMA?', instructions_pt: 'Ouve. LIMA ou LEMA?',
-      content: {
+      content: { block: 'Spelling',
         type: 'choice', image: 'SC01/spelling', transcriptAfter: true,
         items: [{ id: 'surname', prompt: 'What’s Alex’s surname?', audio: 'SC01_Lima', options: ['LIMA', 'LEMA'], answer: 'LIMA', explain: 'L – I – M – A (I, not E).', explain_pt: 'L – I – M – A (I, não E).' }],
       },
@@ -80,7 +80,7 @@ export const socialClub01: LessonSeed = {
     {
       slug: 'quem-soletra', title: 'Who spells?', stage: 'context', slides: '8',
       instructions_en: 'Look and choose.', instructions_pt: 'Observa e escolhe.',
-      content: {
+      content: { block: 'Spelling',
         type: 'choice', image: 'SC01/sara_card', feedbackOnly: true,
         items: [
           { id: 'card', prompt: 'Who has the card?', options: ['Student A', 'Student B'], answer: 'Student B' },
@@ -91,7 +91,7 @@ export const socialClub01: LessonSeed = {
     {
       slug: 'soletrar-apelido', title: 'Spell your surname', stage: 'practice', slides: '9–13',
       instructions_en: 'Spell the surname.', instructions_pt: 'Soletra o apelido.',
-      content: {
+      content: { block: 'Spelling',
         type: 'spell_cards',
         model: [
           { s: 'A', t: 'How do you spell your surname?' }, { s: 'B', t: 'D – I – A – S.' },
@@ -106,7 +106,7 @@ export const socialClub01: LessonSeed = {
     {
       slug: 'ouvir-apelido', title: 'Listen for the surname', stage: 'comprehension', slides: '14',
       instructions_en: 'Listen and write the surname.', instructions_pt: 'Ouve e escreve o apelido.',
-      content: {
+      content: { block: 'Spelling',
         type: 'typed', image: 'SC01/registration', audio: REG,
         items: [{ id: 'surname', prompt: 'What’s his surname?', audio: REG, answer: ['Lima'], kind: 'comprehension' }],
       },
@@ -114,12 +114,12 @@ export const socialClub01: LessonSeed = {
     {
       slug: 'confirmar-soletracao', title: 'Check the spelling', stage: 'model', slides: '15 (transcrição 58)',
       instructions_en: 'Listen. Then choose each line.', instructions_pt: 'Ouve. Depois escolhe cada fala.',
-      content: { type: 'dialogue', audio: REG, image: 'SC01/registration', roleplay: true, roles: ['Mia', 'Alex'] },
+      content: { block: 'Spelling', type: 'dialogue', audio: REG, image: 'SC01/registration', roleplay: true, roles: ['Mia', 'Alex'] },
     },
     {
       slug: 'no-cafe', title: 'At the café', stage: 'context', slides: '16',
       instructions_en: 'Look and choose.', instructions_pt: 'Observa e escolhe.',
-      content: {
+      content: { block: 'Register a guest',
         type: 'choice', image: 'SC01/mia_form', feedbackOnly: true,
         items: [
           { id: 'asks', prompt: 'Who asks the questions?', options: ['Mia – the host', 'Alex – the guest'], answer: 'Mia – the host' },
@@ -130,7 +130,7 @@ export const socialClub01: LessonSeed = {
     {
       slug: 'registar-convidado', title: 'Register a guest', stage: 'practice', slides: '17–21',
       instructions_en: 'You are Mia. Listen and fill in the form.', instructions_pt: 'És a Mia. Ouve e preenche a ficha.',
-      content: {
+      content: { block: 'Register a guest',
         type: 'form', image: 'SC01/mia_interviews_alex', title: 'GUEST FORM', host: 'Mia', guest: 'Alex',
         steps: [
           { ask: { s: 'Mia', t: 'Hi! What’s your first name?', audio: REG, cue: 0 }, reply: { s: 'Alex', t: 'Alex.', audio: REG, cue: 1 }, field: { key: 'first', label: 'First name', answer: ['Alex'], kind: 'comprehension' } },
@@ -153,12 +153,12 @@ export const socialClub01: LessonSeed = {
     {
       slug: 'apresentar-alguem', title: 'Introduce someone', stage: 'model', slides: '22 (transcrição 59)',
       instructions_en: 'Listen. Then choose each line.', instructions_pt: 'Ouve. Depois escolhe cada fala.',
-      content: { type: 'dialogue', audio: 'SC01_Introduce', image: 'SC01/trio', roleplay: true, roles: ['Mia', 'Alex'] },
+      content: { block: 'Introduce someone', type: 'dialogue', audio: 'SC01_Introduce', image: 'SC01/trio', roleplay: true, roles: ['Mia', 'Alex'] },
     },
     {
       slug: 'quem-apresenta', title: 'Who introduces?', stage: 'context', slides: '23',
       instructions_en: 'Look and choose.', instructions_pt: 'Observa e escolhe.',
-      content: {
+      content: { block: 'Introduce someone',
         type: 'choice', image: 'SC01/alex_mia_joana', feedbackOnly: true,
         items: [
           { id: 'introduces', prompt: 'Who introduces Joana?', options: ['Mia', 'Alex', 'Joana'], answer: 'Mia' },
@@ -169,7 +169,7 @@ export const socialClub01: LessonSeed = {
     {
       slug: 'apresentar-convidado', title: 'Introduce your guest', stage: 'practice', slides: '24–25',
       instructions_en: 'Introduce your guest.', instructions_pt: 'Apresenta o teu convidado.',
-      content: {
+      content: { block: 'Introduce someone',
         type: 'write', image: 'SC01/cafe',
         fields: [
           { label: 'Introduce', prefix: 'This is', placeholder: 'Alex' },
@@ -183,7 +183,7 @@ export const socialClub01: LessonSeed = {
     {
       slug: 'desafio-final', title: 'Final challenge', stage: 'review', slides: '26',
       instructions_en: '60 seconds: register Inês Costa.', instructions_pt: '60 segundos: inscreve a Inês Costa.',
-      content: {
+      content: { block: 'Final challenge',
         type: 'checklist', image: 'SC01/card_ines_costa', timer_s: 60,
         items: ['Ask the surname.', 'Spell it.', 'Ask: Can you say that again, please?', 'Check: C – O – S – T – A. Is that right?'],
       },
@@ -205,7 +205,7 @@ export const socialClub01: LessonSeed = {
       content: {
         type: 'choice', image: 'SC01/card_alex_lima',
         items: [
-          { id: 'mistake', prompt: 'Form: Alex · LEMA · Angola. What’s the mistake?', options: ['The first name', 'The surname', 'The country'], answer: 'The surname' },
+          { id: 'mistake', prompt: 'Alex · LEMA · Angola. What’s the mistake?', options: ['The first name', 'The surname', 'The country'], answer: 'The surname' },
           { id: 'correct', prompt: 'L – E – M – A. Is that right?', options: ['Yes, that’s right.', 'No, it’s L – I – M – A.'], answer: 'No, it’s L – I – M – A.' },
         ],
       },
@@ -240,7 +240,7 @@ export const socialClub01: LessonSeed = {
       content: {
         type: 'choice', image: 'SC01/sara_card',
         items: [
-          { id: 'which', prompt: 'Where is Sara from? — Find Sara from Cape Verde.', options: ['Sara Dias', 'Sara Costa'], answer: 'Sara Dias' },
+          { id: 'which', prompt: 'Which Sara is from Cape Verde?', options: ['Sara Dias', 'Sara Costa'], answer: 'Sara Dias' },
           { id: 'spell', prompt: 'What’s her surname? How do you spell it?', options: ['D – I – A – S', 'C – O – S – T – A', 'D – I – A – Z'], answer: 'D – I – A – S' },
         ],
       },

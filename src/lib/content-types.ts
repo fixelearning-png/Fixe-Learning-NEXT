@@ -1,3 +1,4 @@
+import type { TaskName } from '@/components/Sticker';
 // Tipos do conteúdo das actividades (guardado em activities.content, JSONB).
 // Referências de media: imagem "L01/alex" (→ img:L01/alex), áudio "L01_Dialogue_B", vídeo "L01_Video_Silent".
 
@@ -14,11 +15,14 @@ export type Line = { s: string; t: string };
 
 export type ChoiceItem = {
   id: string;
-  prompt: string;
+  prompt?: string;
   image?: string;
   audio?: string;
   cue?: number; // reproduzir só esta fala do áudio
   options: string[];
+  task?: TaskName; // instrução-padrão com sticker
+  optionImages?: Record<string, string>; // imagem (ex.: bandeira) ao lado de cada opção
+  model?: string; // frase completa que se ouve depois de responder
   answer: string | string[]; // removido antes de enviar ao cliente
   multi?: boolean;
   explain?: string; // explicação mostrada depois da resposta (EN)
@@ -37,8 +41,9 @@ export type GapItem = {
 };
 
 export type TypedItem = {
+  card?: { title: string; lines: string[] };
   id: string;
-  prompt: string;
+  prompt?: string;
   image?: string;
   audio?: string;
   cue?: number;
@@ -55,7 +60,8 @@ export type FormStep = {
 
 export type GuestCard = { key: string; image: string; first: string; surname: string; country: string };
 
-export type ActivityContent =
+/** block: bloco/objectivo da aula (os parabéns aparecem no fim de cada bloco). */
+export type ActivityContent = { block?: string } & (
   | { type: 'intro'; image?: string; heading: string; text_en: string; text_pt: string; objectives_en?: string[]; mission_en?: string; mission_pt?: string }
   | { type: 'reveal'; steps: { image?: string; question: string; answer: string; model?: string; audio?: string; cue?: number }[] }
   | {
@@ -87,7 +93,7 @@ export type ActivityContent =
       roleplay?: boolean;
       roles?: string[];
     }
-  | { type: 'grammar'; table?: { head: string[]; rows: string[][] }; panels?: { title: string; rows: string[]; note?: string }[]; example?: Line[]; rule?: string }
+  | { type: 'grammar'; table?: { head: string[]; rows: string[][] }; panels?: { title: string; rows: string[]; note?: string; image?: string; pics?: string[] }[]; example?: Line[]; rule?: string }
   | { type: 'flashcards'; audio?: string; cards: { image?: string; flag?: string; front: string; back: string; cue?: number; label?: string }[] }
   | { type: 'form'; image?: string; title: string; host: string; guest: string; steps: FormStep[]; swap?: { card: GuestCard; questions: { t: string; audio?: string; cue?: number; model: string }[] } }
   | { type: 'spell_cards'; model: Line[]; cards: GuestCard[]; hostTask?: { audio: string; cue: number; answer: string[]; prompt: string; prompt_pt?: string }; askAudio?: { audio: string; cues: number[] } }
@@ -95,7 +101,7 @@ export type ActivityContent =
   | { type: 'checklist'; image?: string; items: string[]; timer_s?: number }
   | { type: 'review'; groups: { title: string; items: string[] }[] }
   | { type: 'guess'; character: string; image: string; question_en: string; question_pt: string; options: { label: string; image: string; nationality: string; country: string }[]; secret: string }
-  | { type: 'write'; image?: string; fields: { label: string; prefix: string; placeholder: string }[]; model: string[]; note_en?: string; note_pt?: string };
+  | { type: 'write'; image?: string; fields: { label: string; prefix: string; placeholder: string }[]; model: string[]; note_en?: string; note_pt?: string });
 
 export type ActivityType = ActivityContent['type'];
 

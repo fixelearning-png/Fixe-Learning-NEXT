@@ -1,0 +1,2510 @@
+[
+ {
+  "key": "alex",
+  "text": "Alex",
+  "voice": "F",
+  "where": [
+   "L01/dialogos-b-a",
+   "SC01/registar-convidado",
+   "SC01/quem-apresenta",
+   "SC01/extra-d3"
+  ]
+ },
+ {
+  "key": "alex, where are you from",
+  "text": "Alex, where are you from?",
+  "voice": "F",
+  "where": [
+   "SC01/extra-d2"
+  ]
+ },
+ {
+  "key": "american",
+  "text": "American",
+  "voice": "F",
+  "where": [
+   "L02/extra-mais-paises"
+  ]
+ },
+ {
+  "key": "and what's your surname",
+  "text": "And what’s your surname?",
+  "voice": "F",
+  "where": [
+   "SC01/extra-d3"
+  ]
+ },
+ {
+  "key": "and you",
+  "text": "And you?",
+  "voice": "F",
+  "where": [
+   "dictionary"
+  ]
+ },
+ {
+  "key": "angola",
+  "text": "Angola",
+  "voice": "F",
+  "where": [
+   "L02/video-paises",
+   "L02/paises",
+   "L02/associar-imagens",
+   "L02/pronuncia",
+   "L02/silaba-tonica",
+   "SC01/paises",
+   "SC01/registar-convidado"
+  ]
+ },
+ {
+  "key": "angolan",
+  "text": "Angolan",
+  "voice": "F",
+  "where": [
+   "L02/paises"
+  ]
+ },
+ {
+  "key": "are you a student",
+  "text": "Are you a student?",
+  "voice": "F",
+  "where": [
+   "SC01/extra-cartoes-conversa"
+  ]
+ },
+ {
+  "key": "are you alex",
+  "text": "Are you Alex?",
+  "voice": "F",
+  "where": [
+   "L01/sim-ou-nao"
+  ]
+ },
+ {
+  "key": "are you angolan",
+  "text": "Are you Angolan?",
+  "voice": "F",
+  "where": [
+   "SC01/extra-cartoes-conversa"
+  ]
+ },
+ {
+  "key": "are you at home now",
+  "text": "Are you at home now?",
+  "voice": "F",
+  "where": [
+   "SC01/extra-cartoes-conversa"
+  ]
+ },
+ {
+  "key": "are you at home or at work",
+  "text": "Are you at home or at work?",
+  "voice": "F",
+  "where": [
+   "SC01/extra-cartoes-conversa"
+  ]
+ },
+ {
+  "key": "are you at work now",
+  "text": "Are you at work now?",
+  "voice": "F",
+  "where": [
+   "SC01/extra-cartoes-conversa"
+  ]
+ },
+ {
+  "key": "are you beatriz",
+  "text": "Are you Beatriz?",
+  "voice": "F",
+  "where": [
+   "L01/im-not"
+  ]
+ },
+ {
+  "key": "are you brazilian",
+  "text": "Are you Brazilian?",
+  "voice": "F",
+  "where": [
+   "L02/pais-nacionalidade",
+   "SC01/extra-cartoes-conversa"
+  ]
+ },
+ {
+  "key": "are you cape verdean",
+  "text": "Are you Cape Verdean?",
+  "voice": "F",
+  "where": [
+   "SC01/extra-cartoes-conversa"
+  ]
+ },
+ {
+  "key": "are you from mozambique",
+  "text": "Are you from Mozambique?",
+  "voice": "F",
+  "where": [
+   "SC01/extra-cartoes-conversa"
+  ]
+ },
+ {
+  "key": "are you in class one, alex",
+  "text": "Are you in Class One, Alex?",
+  "voice": "F",
+  "where": [
+   "L01/negativa-perguntas"
+  ]
+ },
+ {
+  "key": "are you in class one",
+  "text": "Are you in Class One?",
+  "voice": "F",
+  "where": [
+   "L01/sim-ou-nao"
+  ]
+ },
+ {
+  "key": "are you in class two",
+  "text": "Are you in Class Two?",
+  "voice": "F",
+  "where": [
+   "L01/gramatica-im",
+   "L01/completar",
+   "L01/encontra-turma",
+   "L01/balcao-boas-vindas",
+   "L01/revisao",
+   "dictionary"
+  ]
+ },
+ {
+  "key": "are you mia",
+  "text": "Are you Mia?",
+  "voice": "F",
+  "where": [
+   "L01/sim-ou-nao"
+  ]
+ },
+ {
+  "key": "are you portuguese",
+  "text": "Are you Portuguese?",
+  "voice": "F",
+  "where": [
+   "L02/adivinha",
+   "SC01/extra-cartoes-conversa"
+  ]
+ },
+ {
+  "key": "are you the receptionist",
+  "text": "Are you the receptionist?",
+  "voice": "F",
+  "where": [
+   "L01/sim-ou-nao"
+  ]
+ },
+ {
+  "key": "argentina",
+  "text": "Argentina",
+  "voice": "F",
+  "where": [
+   "L02/extra-mais-paises"
+  ]
+ },
+ {
+  "key": "argentinian",
+  "text": "Argentinian",
+  "voice": "F",
+  "where": [
+   "L02/extra-mais-paises"
+  ]
+ },
+ {
+  "key": "australia",
+  "text": "Australia",
+  "voice": "F",
+  "where": [
+   "L02/extra-mais-paises"
+  ]
+ },
+ {
+  "key": "australian",
+  "text": "Australian",
+  "voice": "F",
+  "where": [
+   "L02/extra-mais-paises"
+  ]
+ },
+ {
+  "key": "brazil",
+  "text": "Brazil",
+  "voice": "F",
+  "where": [
+   "L02/paises",
+   "L02/associar-imagens",
+   "L02/pronuncia",
+   "L02/silaba-tonica",
+   "L02/quatro-pessoas"
+  ]
+ },
+ {
+  "key": "brazilian",
+  "text": "Brazilian",
+  "voice": "F",
+  "where": [
+   "L02/paises",
+   "L02/associar-imagens"
+  ]
+ },
+ {
+  "key": "british",
+  "text": "British",
+  "voice": "F",
+  "where": [
+   "L02/extra-mais-paises"
+  ]
+ },
+ {
+  "key": "bye",
+  "text": "Bye!",
+  "voice": "F",
+  "where": [
+   "L01/revisao",
+   "dictionary"
+  ]
+ },
+ {
+  "key": "café",
+  "text": "café",
+  "voice": "F",
+  "where": [
+   "dictionary"
+  ]
+ },
+ {
+  "key": "can you say that again, please",
+  "text": "Can you say that again, please?",
+  "voice": "F",
+  "where": [
+   "L01/revisao",
+   "SC01/soletrar-apelido",
+   "SC01/extra-d3",
+   "SC01/extra-cartoes-conversa",
+   "dictionary"
+  ]
+ },
+ {
+  "key": "canada",
+  "text": "Canada",
+  "voice": "F",
+  "where": [
+   "L02/extra-mais-paises"
+  ]
+ },
+ {
+  "key": "canadian",
+  "text": "Canadian",
+  "voice": "F",
+  "where": [
+   "L02/extra-mais-paises"
+  ]
+ },
+ {
+  "key": "cape verde",
+  "text": "Cape Verde",
+  "voice": "F",
+  "where": [
+   "L02/paises",
+   "L02/associar-imagens",
+   "L02/quatro-pessoas"
+  ]
+ },
+ {
+  "key": "cape verdean",
+  "text": "Cape Verdean",
+  "voice": "F",
+  "where": [
+   "L02/paises"
+  ]
+ },
+ {
+  "key": "car",
+  "text": "car",
+  "voice": "F",
+  "where": [
+   "dictionary"
+  ]
+ },
+ {
+  "key": "card",
+  "text": "card",
+  "voice": "F",
+  "where": [
+   "dictionary"
+  ]
+ },
+ {
+  "key": "china",
+  "text": "China",
+  "voice": "F",
+  "where": [
+   "L02/video-paises",
+   "L02/extra-mais-paises"
+  ]
+ },
+ {
+  "key": "chinese",
+  "text": "Chinese",
+  "voice": "F",
+  "where": [
+   "L02/extra-mais-paises"
+  ]
+ },
+ {
+  "key": "city",
+  "text": "city",
+  "voice": "F",
+  "where": [
+   "dictionary"
+  ]
+ },
+ {
+  "key": "class",
+  "text": "Class?",
+  "voice": "F",
+  "where": [
+   "L01/dialogos-b-a",
+   "L01/revisao",
+   "dictionary"
+  ]
+ },
+ {
+  "key": "classmate",
+  "text": "classmate",
+  "voice": "F",
+  "where": [
+   "dictionary"
+  ]
+ },
+ {
+  "key": "classroom",
+  "text": "classroom",
+  "voice": "F",
+  "where": [
+   "L01/video-lugares",
+   "L01/revisao",
+   "L02/video-onde",
+   "dictionary"
+  ]
+ },
+ {
+  "key": "corridor",
+  "text": "corridor",
+  "voice": "F",
+  "where": [
+   "L01/video-lugares",
+   "L01/revisao",
+   "dictionary"
+  ]
+ },
+ {
+  "key": "could you say that again, please",
+  "text": "Could you say that again, please?",
+  "voice": "F",
+  "where": [
+   "SC01/extra-cartoes-conversa"
+  ]
+ },
+ {
+  "key": "could you spell it again, please",
+  "text": "Could you spell it again, please?",
+  "voice": "F",
+  "where": [
+   "SC01/extra-cartoes-conversa"
+  ]
+ },
+ {
+  "key": "could you spell your surname, please",
+  "text": "Could you spell your surname, please?",
+  "voice": "F",
+  "where": [
+   "SC01/extra-cartoes-conversa"
+  ]
+ },
+ {
+  "key": "country",
+  "text": "country",
+  "voice": "F",
+  "where": [
+   "dictionary"
+  ]
+ },
+ {
+  "key": "daniel",
+  "text": "Daniel",
+  "voice": "F",
+  "where": [
+   "L02/quatro-pessoas"
+  ]
+ },
+ {
+  "key": "first name",
+  "text": "first name",
+  "voice": "F",
+  "where": [
+   "L01/revisao",
+   "dictionary"
+  ]
+ },
+ {
+  "key": "flag",
+  "text": "flag",
+  "voice": "F",
+  "where": [
+   "dictionary"
+  ]
+ },
+ {
+  "key": "form",
+  "text": "form",
+  "voice": "F",
+  "where": [
+   "dictionary"
+  ]
+ },
+ {
+  "key": "from angola",
+  "text": "from Angola.",
+  "voice": "F",
+  "where": [
+   "SC01/extra-cartoes-conversa"
+  ]
+ },
+ {
+  "key": "good morning",
+  "text": "Good morning.",
+  "voice": "F",
+  "where": [
+   "L01/revisao",
+   "dictionary"
+  ]
+ },
+ {
+  "key": "goodbye",
+  "text": "goodbye",
+  "voice": "F",
+  "where": [
+   "dictionary"
+  ]
+ },
+ {
+  "key": "great. where are you from",
+  "text": "Great. Where are you from?",
+  "voice": "F",
+  "where": [
+   "SC01/extra-d3"
+  ]
+ },
+ {
+  "key": "guest",
+  "text": "guest",
+  "voice": "F",
+  "where": [
+   "dictionary"
+  ]
+ },
+ {
+  "key": "he",
+  "text": "he",
+  "voice": "F",
+  "where": [
+   "dictionary"
+  ]
+ },
+ {
+  "key": "he's",
+  "text": "He’s",
+  "voice": "F",
+  "where": [
+   "SC01/extra-cartoes-conversa",
+   "dictionary"
+  ]
+ },
+ {
+  "key": "hello",
+  "text": "hello",
+  "voice": "F",
+  "where": [
+   "dictionary"
+  ]
+ },
+ {
+  "key": "hello! i'm carlos. what's your name",
+  "text": "Hello! I’m Carlos. What’s your name?",
+  "voice": "F",
+  "where": [
+   "L01/hello"
+  ]
+ },
+ {
+  "key": "hello! what's your name",
+  "text": "Hello! What’s your name?",
+  "voice": "F",
+  "where": [
+   "L01/balcao-boas-vindas"
+  ]
+ },
+ {
+  "key": "hi",
+  "text": "Hi!",
+  "voice": "F",
+  "where": [
+   "L01/revisao",
+   "dictionary"
+  ]
+ },
+ {
+  "key": "hi! i'm alex. what's your name",
+  "text": "Hi! I’m Alex. What’s your name?",
+  "voice": "F",
+  "where": [
+   "SC01/extra-d1"
+  ]
+ },
+ {
+  "key": "hi! what's your first name",
+  "text": "Hi! What’s your first name?",
+  "voice": "F",
+  "where": [
+   "SC01/say-hello",
+   "SC01/extra-d3"
+  ]
+ },
+ {
+  "key": "hi! what's your name",
+  "text": "Hi! What’s your name?",
+  "voice": "F",
+  "where": [
+   "L01/encontra-turma"
+  ]
+ },
+ {
+  "key": "hi! where are you from",
+  "text": "Hi! Where are you from?",
+  "voice": "F",
+  "where": [
+   "L02/encontra-par"
+  ]
+ },
+ {
+  "key": "host",
+  "text": "host",
+  "voice": "F",
+  "where": [
+   "dictionary"
+  ]
+ },
+ {
+  "key": "how are you today",
+  "text": "How are you today?",
+  "voice": "F",
+  "where": [
+   "SC01/extra-cartoes-conversa"
+  ]
+ },
+ {
+  "key": "how do you spell her surname",
+  "text": "How do you spell her surname?",
+  "voice": "F",
+  "where": [
+   "SC01/extra-4-meu-convidado"
+  ]
+ },
+ {
+  "key": "how do you spell it",
+  "text": "How do you spell it?",
+  "voice": "F",
+  "where": [
+   "SC01/extra-d3"
+  ]
+ },
+ {
+  "key": "how do you spell your first name",
+  "text": "How do you spell your first name?",
+  "voice": "F",
+  "where": [
+   "SC01/extra-cartoes-conversa"
+  ]
+ },
+ {
+  "key": "how do you spell your surname",
+  "text": "How do you spell your surname?",
+  "voice": "F",
+  "where": [
+   "SC01/soletrar-apelido",
+   "SC01/extra-1-mistery",
+   "SC01/extra-cartoes-conversa",
+   "dictionary"
+  ]
+ },
+ {
+  "key": "i",
+  "text": "I",
+  "voice": "F",
+  "where": [
+   "dictionary"
+  ]
+ },
+ {
+  "key": "i'm",
+  "text": "I’m",
+  "voice": "F",
+  "where": [
+   "dictionary"
+  ]
+ },
+ {
+  "key": "i'm angolan",
+  "text": "I’m Angolan.",
+  "voice": "F",
+  "where": [
+   "L02/dois-perfis"
+  ]
+ },
+ {
+  "key": "i'm carla",
+  "text": "I’m Carla.",
+  "voice": "F",
+  "where": [
+   "SC01/extra-cartoes-conversa"
+  ]
+ },
+ {
+  "key": "i'm from angola. and you",
+  "text": "I’m from Angola. And you?",
+  "voice": "F",
+  "where": [
+   "L02/encontra-par",
+   "SC01/extra-d2"
+  ]
+ },
+ {
+  "key": "i'm mateus",
+  "text": "I’m Mateus.",
+  "voice": "F",
+  "where": [
+   "L01/balcao-boas-vindas"
+  ]
+ },
+ {
+  "key": "i'm not",
+  "text": "I’m not",
+  "voice": "F",
+  "where": [
+   "dictionary"
+  ]
+ },
+ {
+  "key": "i'm portuguese",
+  "text": "I’m Portuguese.",
+  "voice": "F",
+  "where": [
+   "L02/dois-perfis"
+  ]
+ },
+ {
+  "key": "i'm sara",
+  "text": "I’m Sara.",
+  "voice": "F",
+  "where": [
+   "L01/nome-secreto"
+  ]
+ },
+ {
+  "key": "is alex from angola",
+  "text": "Is Alex from Angola?",
+  "voice": "F",
+  "where": [
+   "L02/sim-ou-nao"
+  ]
+ },
+ {
+  "key": "is alex from brazil",
+  "text": "Is Alex from Brazil?",
+  "voice": "F",
+  "where": [
+   "L02/negativa-perguntas"
+  ]
+ },
+ {
+  "key": "is mia from brazil",
+  "text": "Is Mia from Brazil?",
+  "voice": "F",
+  "where": [
+   "L02/sim-ou-nao"
+  ]
+ },
+ {
+  "key": "is mia portuguese",
+  "text": "Is Mia Portuguese?",
+  "voice": "F",
+  "where": [
+   "L02/dois-perfis"
+  ]
+ },
+ {
+  "key": "is that joana",
+  "text": "Is that Joana?",
+  "voice": "F",
+  "where": [
+   "SC01/extra-d2"
+  ]
+ },
+ {
+  "key": "is that right",
+  "text": "Is that right?",
+  "voice": "F",
+  "where": [
+   "dictionary"
+  ]
+ },
+ {
+  "key": "is the car from japan",
+  "text": "Is the car from Japan?",
+  "voice": "F",
+  "where": [
+   "L02/sim-ou-nao"
+  ]
+ },
+ {
+  "key": "is the flag from portugal",
+  "text": "Is the flag from Portugal?",
+  "voice": "F",
+  "where": [
+   "L02/sim-ou-nao"
+  ]
+ },
+ {
+  "key": "is your best friend from your city",
+  "text": "Is your best friend from your city?",
+  "voice": "F",
+  "where": [
+   "SC01/extra-cartoes-conversa"
+  ]
+ },
+ {
+  "key": "is your car from china",
+  "text": "Is your car from China?",
+  "voice": "F",
+  "where": [
+   "SC01/extra-cartoes-conversa"
+  ]
+ },
+ {
+  "key": "is your father from angola",
+  "text": "Is your father from Angola?",
+  "voice": "F",
+  "where": [
+   "SC01/extra-cartoes-conversa"
+  ]
+ },
+ {
+  "key": "is your mother mozambican",
+  "text": "Is your mother Mozambican?",
+  "voice": "F",
+  "where": [
+   "SC01/extra-cartoes-conversa"
+  ]
+ },
+ {
+  "key": "is your phone from china",
+  "text": "Is your phone from China?",
+  "voice": "F",
+  "where": [
+   "SC01/extra-cartoes-conversa"
+  ]
+ },
+ {
+  "key": "isn't",
+  "text": "isn’t",
+  "voice": "F",
+  "where": [
+   "dictionary"
+  ]
+ },
+ {
+  "key": "it",
+  "text": "it",
+  "voice": "F",
+  "where": [
+   "dictionary"
+  ]
+ },
+ {
+  "key": "it's",
+  "text": "it’s",
+  "voice": "F",
+  "where": [
+   "dictionary"
+  ]
+ },
+ {
+  "key": "japan",
+  "text": "Japan",
+  "voice": "F",
+  "where": [
+   "L02/extra-mais-paises"
+  ]
+ },
+ {
+  "key": "japanese",
+  "text": "Japanese",
+  "voice": "F",
+  "where": [
+   "L02/extra-mais-paises"
+  ]
+ },
+ {
+  "key": "joana",
+  "text": "Joana",
+  "voice": "F",
+  "where": [
+   "L02/quatro-pessoas",
+   "SC01/registar-convidado"
+  ]
+ },
+ {
+  "key": "l–i–m–a",
+  "text": "L–I–M–A.",
+  "voice": "F",
+  "where": [
+   "SC01/extra-d3"
+  ]
+ },
+ {
+  "key": "l–i–m–a. is that right",
+  "text": "L–I–M–A. Is that right?",
+  "voice": "F",
+  "where": [
+   "SC01/extra-d3"
+  ]
+ },
+ {
+  "key": "lima",
+  "text": "LIMA",
+  "voice": "F",
+  "where": [
+   "SC01/lima-lema",
+   "SC01/ouvir-apelido",
+   "SC01/extra-d3"
+  ]
+ },
+ {
+  "key": "mateus",
+  "text": "Mateus",
+  "voice": "F",
+  "where": [
+   "L01/balcao-boas-vindas"
+  ]
+ },
+ {
+  "key": "mexico",
+  "text": "Mexico",
+  "voice": "F",
+  "where": [
+   "L02/video-paises"
+  ]
+ },
+ {
+  "key": "mia",
+  "text": "Mia",
+  "voice": "F",
+  "where": [
+   "L01/cracha-mia",
+   "SC01/quem-apresenta"
+  ]
+ },
+ {
+  "key": "mota",
+  "text": "Mota.",
+  "voice": "F",
+  "where": [
+   "SC01/registar-convidado"
+  ]
+ },
+ {
+  "key": "mozambican",
+  "text": "Mozambican",
+  "voice": "F",
+  "where": [
+   "L02/paises",
+   "L02/associar-imagens"
+  ]
+ },
+ {
+  "key": "mozambique",
+  "text": "Mozambique",
+  "voice": "F",
+  "where": [
+   "L02/paises",
+   "L02/associar-imagens",
+   "L02/quatro-pessoas"
+  ]
+ },
+ {
+  "key": "name badge",
+  "text": "name badge",
+  "voice": "F",
+  "where": [
+   "L01/revisao",
+   "dictionary"
+  ]
+ },
+ {
+  "key": "name",
+  "text": "Name?",
+  "voice": "F",
+  "where": [
+   "L01/dialogos-b-a",
+   "L01/revisao",
+   "dictionary"
+  ]
+ },
+ {
+  "key": "nationality",
+  "text": "nationality",
+  "voice": "F",
+  "where": [
+   "dictionary"
+  ]
+ },
+ {
+  "key": "nia",
+  "text": "Nia",
+  "voice": "F",
+  "where": [
+   "L01/dialogos-b-a"
+  ]
+ },
+ {
+  "key": "nice to meet you, too. are you in class two",
+  "text": "Nice to meet you, too. Are you in Class Two?",
+  "voice": "F",
+  "where": [
+   "SC01/extra-d1"
+  ]
+ },
+ {
+  "key": "nigeria",
+  "text": "Nigeria",
+  "voice": "F",
+  "where": [
+   "L02/extra-mais-paises"
+  ]
+ },
+ {
+  "key": "nigerian",
+  "text": "Nigerian",
+  "voice": "F",
+  "where": [
+   "L02/extra-mais-paises"
+  ]
+ },
+ {
+  "key": "no, he",
+  "text": "No, he",
+  "voice": "F",
+  "where": [
+   "SC01/extra-cartoes-conversa"
+  ]
+ },
+ {
+  "key": "paulo",
+  "text": "Paulo",
+  "voice": "F",
+  "where": [
+   "L02/quatro-pessoas"
+  ]
+ },
+ {
+  "key": "please",
+  "text": "please",
+  "voice": "F",
+  "where": [
+   "dictionary"
+  ]
+ },
+ {
+  "key": "portugal",
+  "text": "Portugal",
+  "voice": "F",
+  "where": [
+   "L02/video-paises",
+   "L02/paises",
+   "L02/associar-imagens",
+   "L02/quatro-pessoas",
+   "SC01/extra-bonus"
+  ]
+ },
+ {
+  "key": "portuguese",
+  "text": "Portuguese",
+  "voice": "F",
+  "where": [
+   "L02/paises",
+   "L02/associar-imagens",
+   "L02/pronuncia",
+   "L02/silaba-tonica"
+  ]
+ },
+ {
+  "key": "reception",
+  "text": "reception",
+  "voice": "F",
+  "where": [
+   "L01/video-lugares",
+   "L01/revisao",
+   "dictionary"
+  ]
+ },
+ {
+  "key": "receptionist",
+  "text": "receptionist",
+  "voice": "F",
+  "where": [
+   "dictionary"
+  ]
+ },
+ {
+  "key": "sara",
+  "text": "Sara",
+  "voice": "F",
+  "where": [
+   "L02/quatro-pessoas"
+  ]
+ },
+ {
+  "key": "sara dias",
+  "text": "Sara Dias",
+  "voice": "F",
+  "where": [
+   "SC01/extra-5-sara"
+  ]
+ },
+ {
+  "key": "see you",
+  "text": "See you!",
+  "voice": "F",
+  "where": [
+   "L01/revisao",
+   "SC01/extra-d1",
+   "dictionary"
+  ]
+ },
+ {
+  "key": "she",
+  "text": "she",
+  "voice": "F",
+  "where": [
+   "dictionary"
+  ]
+ },
+ {
+  "key": "she is",
+  "text": "she is.",
+  "voice": "F",
+  "where": [
+   "SC01/extra-cartoes-conversa"
+  ]
+ },
+ {
+  "key": "she isn't",
+  "text": "she isn’t.",
+  "voice": "F",
+  "where": [
+   "SC01/extra-cartoes-conversa"
+  ]
+ },
+ {
+  "key": "she's",
+  "text": "she’s",
+  "voice": "F",
+  "where": [
+   "dictionary"
+  ]
+ },
+ {
+  "key": "south africa",
+  "text": "South Africa",
+  "voice": "F",
+  "where": [
+   "L02/extra-mais-paises"
+  ]
+ },
+ {
+  "key": "south african",
+  "text": "South African",
+  "voice": "F",
+  "where": [
+   "L02/extra-mais-paises"
+  ]
+ },
+ {
+  "key": "spain",
+  "text": "Spain",
+  "voice": "F",
+  "where": [
+   "L02/extra-mais-paises"
+  ]
+ },
+ {
+  "key": "spanish",
+  "text": "Spanish",
+  "voice": "F",
+  "where": [
+   "L02/extra-mais-paises"
+  ]
+ },
+ {
+  "key": "spell it",
+  "text": "Spell it.",
+  "voice": "F",
+  "where": [
+   "SC01/desafio-final"
+  ]
+ },
+ {
+  "key": "student",
+  "text": "student",
+  "voice": "F",
+  "where": [
+   "dictionary"
+  ]
+ },
+ {
+  "key": "surname",
+  "text": "surname",
+  "voice": "F",
+  "where": [
+   "dictionary"
+  ]
+ },
+ {
+  "key": "teacher",
+  "text": "teacher",
+  "voice": "F",
+  "where": [
+   "dictionary"
+  ]
+ },
+ {
+  "key": "thank you",
+  "text": "Thank you.",
+  "voice": "F",
+  "where": [
+   "dictionary"
+  ]
+ },
+ {
+  "key": "the surname",
+  "text": "The surname",
+  "voice": "F",
+  "where": [
+   "SC01/extra-2-ficha"
+  ]
+ },
+ {
+  "key": "the uk",
+  "text": "the UK",
+  "voice": "F",
+  "where": [
+   "L02/extra-mais-paises"
+  ]
+ },
+ {
+  "key": "the usa",
+  "text": "the USA",
+  "voice": "F",
+  "where": [
+   "L02/extra-mais-paises"
+  ]
+ },
+ {
+  "key": "too",
+  "text": "too",
+  "voice": "F",
+  "where": [
+   "dictionary"
+  ]
+ },
+ {
+  "key": "what city are you from",
+  "text": "What city are you from?",
+  "voice": "F",
+  "where": [
+   "SC01/extra-cartoes-conversa"
+  ]
+ },
+ {
+  "key": "what country is it",
+  "text": "What country is it?",
+  "voice": "F",
+  "where": [
+   "SC01/paises",
+   "SC01/extra-bonus"
+  ]
+ },
+ {
+  "key": "what's alex's surname",
+  "text": "What’s Alex’s surname?",
+  "voice": "F",
+  "where": [
+   "SC01/lima-lema"
+  ]
+ },
+ {
+  "key": "what's her first name",
+  "text": "What’s her first name?",
+  "voice": "F",
+  "where": [
+   "L01/cracha-mia"
+  ]
+ },
+ {
+  "key": "what's her surname? how do you spell it",
+  "text": "What’s her surname? How do you spell it?",
+  "voice": "F",
+  "where": [
+   "SC01/extra-5-sara"
+  ]
+ },
+ {
+  "key": "what's his surname",
+  "text": "What’s his surname?",
+  "voice": "F",
+  "where": [
+   "SC01/ouvir-apelido"
+  ]
+ },
+ {
+  "key": "what's your father's name",
+  "text": "What’s your father’s name?",
+  "voice": "F",
+  "where": [
+   "SC01/extra-cartoes-conversa"
+  ]
+ },
+ {
+  "key": "what's your first name",
+  "text": "What’s your first name?",
+  "voice": "F",
+  "where": [
+   "SC01/extra-cartoes-conversa"
+  ]
+ },
+ {
+  "key": "what's your full name",
+  "text": "What’s your full name?",
+  "voice": "F",
+  "where": [
+   "SC01/extra-cartoes-conversa"
+  ]
+ },
+ {
+  "key": "what's your mother's name",
+  "text": "What’s your mother’s name?",
+  "voice": "F",
+  "where": [
+   "SC01/extra-cartoes-conversa"
+  ]
+ },
+ {
+  "key": "what's your name",
+  "text": "What’s your name?",
+  "voice": "F",
+  "where": [
+   "L01/nome-secreto",
+   "L01/completar",
+   "L01/revisao",
+   "dictionary"
+  ]
+ },
+ {
+  "key": "what's your name? where are you from",
+  "text": "What’s your name? Where are you from?",
+  "voice": "F",
+  "where": [
+   "L02/extra-x3"
+  ]
+ },
+ {
+  "key": "what's your surname",
+  "text": "What’s your surname?",
+  "voice": "F",
+  "where": [
+   "SC01/extra-cartoes-conversa"
+  ]
+ },
+ {
+  "key": "where are alex and mia",
+  "text": "Where are Alex and Mia?",
+  "voice": "F",
+  "where": [
+   "L02/video-onde"
+  ]
+ },
+ {
+  "key": "where are you from",
+  "text": "Where are you from?",
+  "voice": "F",
+  "where": [
+   "L02/classroom-two",
+   "L02/he-she-it",
+   "L02/he-she-it-pratica",
+   "SC01/say-hello",
+   "SC01/registar-convidado",
+   "SC01/extra-cartoes-conversa",
+   "dictionary"
+  ]
+ },
+ {
+  "key": "where is alex from",
+  "text": "Where is Alex from?",
+  "voice": "F",
+  "where": [
+   "L02/dois-perfis"
+  ]
+ },
+ {
+  "key": "where is daniel from",
+  "text": "Where is Daniel from?",
+  "voice": "F",
+  "where": [
+   "L02/he-or-she"
+  ]
+ },
+ {
+  "key": "where is he from",
+  "text": "Where is he from?",
+  "voice": "F",
+  "where": [
+   "L02/fotos"
+  ]
+ },
+ {
+  "key": "where is it from",
+  "text": "Where is it from?",
+  "voice": "F",
+  "where": [
+   "L02/fotos"
+  ]
+ },
+ {
+  "key": "where is joana from",
+  "text": "Where is Joana from?",
+  "voice": "F",
+  "where": [
+   "L02/he-or-she",
+   "SC01/paises"
+  ]
+ },
+ {
+  "key": "where is paulo from",
+  "text": "Where is Paulo from?",
+  "voice": "F",
+  "where": [
+   "L02/he-or-she",
+   "SC01/paises"
+  ]
+ },
+ {
+  "key": "where is sara from",
+  "text": "Where is Sara from?",
+  "voice": "F",
+  "where": [
+   "L02/he-or-she"
+  ]
+ },
+ {
+  "key": "where is she from",
+  "text": "Where is she from?",
+  "voice": "F",
+  "where": [
+   "L02/he-she-it",
+   "L02/fotos",
+   "SC01/extra-d2"
+  ]
+ },
+ {
+  "key": "where is your best friend from",
+  "text": "Where is your best friend from?",
+  "voice": "F",
+  "where": [
+   "SC01/extra-cartoes-conversa"
+  ]
+ },
+ {
+  "key": "where is your english teacher from",
+  "text": "Where is your English teacher from?",
+  "voice": "F",
+  "where": [
+   "SC01/extra-cartoes-conversa"
+  ]
+ },
+ {
+  "key": "where is your father from",
+  "text": "Where is your father from?",
+  "voice": "F",
+  "where": [
+   "SC01/extra-cartoes-conversa"
+  ]
+ },
+ {
+  "key": "where is your mother from",
+  "text": "Where is your mother from?",
+  "voice": "F",
+  "where": [
+   "SC01/extra-cartoes-conversa"
+  ]
+ },
+ {
+  "key": "where is your phone from",
+  "text": "Where is your phone from?",
+  "voice": "F",
+  "where": [
+   "SC01/extra-cartoes-conversa"
+  ]
+ },
+ {
+  "key": "which class",
+  "text": "Which class?",
+  "voice": "F",
+  "where": [
+   "L01/cracha-mia"
+  ]
+ },
+ {
+  "key": "which sara is from cape verde",
+  "text": "Which Sara is from Cape Verde?",
+  "voice": "F",
+  "where": [
+   "SC01/extra-5-sara"
+  ]
+ },
+ {
+  "key": "who asks and checks",
+  "text": "Who asks and checks?",
+  "voice": "F",
+  "where": [
+   "SC01/quem-soletra"
+  ]
+ },
+ {
+  "key": "who asks the questions",
+  "text": "Who asks the questions?",
+  "voice": "F",
+  "where": [
+   "SC01/no-cafe"
+  ]
+ },
+ {
+  "key": "who asks the spelling",
+  "text": "Who asks the spelling?",
+  "voice": "F",
+  "where": [
+   "SC01/quem-apresenta"
+  ]
+ },
+ {
+  "key": "who has the card",
+  "text": "Who has the card?",
+  "voice": "F",
+  "where": [
+   "SC01/quem-soletra"
+  ]
+ },
+ {
+  "key": "who introduces joana",
+  "text": "Who introduces Joana?",
+  "voice": "F",
+  "where": [
+   "SC01/quem-apresenta"
+  ]
+ },
+ {
+  "key": "who is the receptionist",
+  "text": "Who is the receptionist?",
+  "voice": "F",
+  "where": [
+   "L01/dialogos-b-a"
+  ]
+ },
+ {
+  "key": "who is this",
+  "text": "Who is this?",
+  "voice": "F",
+  "where": [
+   "L01/quem-e",
+   "L01/video-quem",
+   "L01/quem-e-nia",
+   "L01/beatriz-mateus",
+   "dictionary"
+  ]
+ },
+ {
+  "key": "who writes the answers",
+  "text": "Who writes the answers?",
+  "voice": "F",
+  "where": [
+   "SC01/no-cafe"
+  ]
+ },
+ {
+  "key": "y z",
+  "text": "Y Z",
+  "voice": "F",
+  "where": [
+   "SC01/letras"
+  ]
+ },
+ {
+  "key": "yes, he",
+  "text": "Yes, he",
+  "voice": "F",
+  "where": [
+   "SC01/extra-cartoes-conversa"
+  ]
+ },
+ {
+  "key": "yes, i am. are you in class two, too",
+  "text": "Yes, I am. Are you in Class Two, too?",
+  "voice": "F",
+  "where": [
+   "SC01/extra-d1"
+  ]
+ },
+ {
+  "key": "you",
+  "text": "you",
+  "voice": "F",
+  "where": [
+   "dictionary"
+  ]
+ },
+ {
+  "key": "you aren't",
+  "text": "you aren’t",
+  "voice": "F",
+  "where": [
+   "dictionary"
+  ]
+ },
+ {
+  "key": "you're",
+  "text": "you’re",
+  "voice": "F",
+  "where": [
+   "dictionary"
+  ]
+ },
+ {
+  "key": "a b c",
+  "text": "A B C",
+  "voice": "M",
+  "where": [
+   "SC01/letras"
+  ]
+ },
+ {
+  "key": "alex is from angola",
+  "text": "Alex is from Angola.",
+  "voice": "M",
+  "where": [
+   "L02/he-she-it"
+  ]
+ },
+ {
+  "key": "alex isn't from brazil. he's from angola",
+  "text": "Alex isn’t from Brazil. He’s from Angola.",
+  "voice": "M",
+  "where": [
+   "L02/negativas"
+  ]
+ },
+ {
+  "key": "byd is a chinese car brand",
+  "text": "BYD is a Chinese car brand.",
+  "voice": "M",
+  "where": [
+   "L02/fotos"
+  ]
+ },
+ {
+  "key": "come in, please",
+  "text": "Come in, please.",
+  "voice": "M",
+  "where": [
+   "dictionary"
+  ]
+ },
+ {
+  "key": "d e f",
+  "text": "D E F",
+  "voice": "M",
+  "where": [
+   "SC01/letras"
+  ]
+ },
+ {
+  "key": "g h i",
+  "text": "G H I",
+  "voice": "M",
+  "where": [
+   "SC01/letras"
+  ]
+ },
+ {
+  "key": "he is from mozambique",
+  "text": "He is from Mozambique.",
+  "voice": "M",
+  "where": [
+   "L02/he-she-it-pratica"
+  ]
+ },
+ {
+  "key": "he's from angola",
+  "text": "He’s from Angola.",
+  "voice": "M",
+  "where": [
+   "L02/he-she-it",
+   "L02/encontra-par",
+   "L02/dois-perfis",
+   "L02/pessoas-coisas"
+  ]
+ },
+ {
+  "key": "he's from angola. he's angolan",
+  "text": "He’s from Angola. He’s Angolan.",
+  "voice": "M",
+  "where": [
+   "L02/fotos"
+  ]
+ },
+ {
+  "key": "he's from brazil",
+  "text": "He’s from Brazil.",
+  "voice": "M",
+  "where": [
+   "L02/he-or-she",
+   "SC01/paises"
+  ]
+ },
+ {
+  "key": "he's from portugal",
+  "text": "He’s from Portugal.",
+  "voice": "M",
+  "where": [
+   "L02/he-or-she"
+  ]
+ },
+ {
+  "key": "hi, i'm alex. i'm in class two",
+  "text": "Hi, I’m Alex. I’m in Class Two.",
+  "voice": "M",
+  "where": [
+   "L01/depois-aula"
+  ]
+ },
+ {
+  "key": "hi! i'm alex",
+  "text": "Hi! I’m Alex.",
+  "voice": "M",
+  "where": [
+   "L01/gramatica-im",
+   "L01/completar",
+   "L02/dois-perfis"
+  ]
+ },
+ {
+  "key": "hi! i'm beatriz",
+  "text": "Hi! I’m Beatriz.",
+  "voice": "M",
+  "where": [
+   "L01/hello"
+  ]
+ },
+ {
+  "key": "hi! i'm mia",
+  "text": "Hi! I’m Mia.",
+  "voice": "M",
+  "where": [
+   "L02/dois-perfis"
+  ]
+ },
+ {
+  "key": "i am from angola",
+  "text": "I am from Angola.",
+  "voice": "M",
+  "where": [
+   "L02/he-she-it"
+  ]
+ },
+ {
+  "key": "i am from portugal",
+  "text": "I am from Portugal.",
+  "voice": "M",
+  "where": [
+   "L02/he-she-it-pratica"
+  ]
+ },
+ {
+  "key": "i can ask a name",
+  "text": "I can ask a name.",
+  "voice": "M",
+  "where": [
+   "L01/objectivos",
+   "L01/i-can"
+  ]
+ },
+ {
+  "key": "i can ask and answer about a thing",
+  "text": "I can ask and answer about a thing.",
+  "voice": "M",
+  "where": [
+   "L02/objectivos",
+   "L02/i-can"
+  ]
+ },
+ {
+  "key": "i can ask and spell a surname",
+  "text": "I can ask and spell a surname.",
+  "voice": "M",
+  "where": [
+   "SC01/missao"
+  ]
+ },
+ {
+  "key": "i can ask someone to repeat",
+  "text": "I can ask someone to repeat.",
+  "voice": "M",
+  "where": [
+   "SC01/missao"
+  ]
+ },
+ {
+  "key": "i can ask where a person is from",
+  "text": "I can ask where a person is from.",
+  "voice": "M",
+  "where": [
+   "L02/objectivos",
+   "L02/i-can"
+  ]
+ },
+ {
+  "key": "i can check my class",
+  "text": "I can check my class.",
+  "voice": "M",
+  "where": [
+   "L01/objectivos",
+   "L01/i-can"
+  ]
+ },
+ {
+  "key": "i can check the spelling",
+  "text": "I can check the spelling.",
+  "voice": "M",
+  "where": [
+   "SC01/missao"
+  ]
+ },
+ {
+  "key": "i can register and introduce a guest",
+  "text": "I can register and introduce a guest.",
+  "voice": "M",
+  "where": [
+   "SC01/missao"
+  ]
+ },
+ {
+  "key": "i can say hello",
+  "text": "I can say hello.",
+  "voice": "M",
+  "where": [
+   "L01/objectivos",
+   "L01/i-can"
+  ]
+ },
+ {
+  "key": "i can say my name",
+  "text": "I can say my name.",
+  "voice": "M",
+  "where": [
+   "L01/objectivos",
+   "L01/i-can"
+  ]
+ },
+ {
+  "key": "i can say where a person is from",
+  "text": "I can say where a person is from.",
+  "voice": "M",
+  "where": [
+   "L02/objectivos",
+   "L02/i-can"
+  ]
+ },
+ {
+  "key": "i can talk about where i'm from",
+  "text": "I can talk about where I’m from.",
+  "voice": "M",
+  "where": [
+   "L02/objectivos",
+   "L02/i-can"
+  ]
+ },
+ {
+  "key": "i'm at home",
+  "text": "I’m at home.",
+  "voice": "M",
+  "where": [
+   "SC01/extra-cartoes-conversa"
+  ]
+ },
+ {
+  "key": "i'm at work",
+  "text": "I’m at work.",
+  "voice": "M",
+  "where": [
+   "SC01/extra-cartoes-conversa"
+  ]
+ },
+ {
+  "key": "i'm carla. my surname is sousa: s – o – u – s – a. i'm from angola",
+  "text": "I’m Carla. My surname is Sousa: S – O – U – S – A. I’m from Angola.",
+  "voice": "M",
+  "where": [
+   "SC01/extra-3-novo"
+  ]
+ },
+ {
+  "key": "i'm fine, thanks",
+  "text": "I’m fine, thanks.",
+  "voice": "M",
+  "where": [
+   "SC01/extra-cartoes-conversa"
+  ]
+ },
+ {
+  "key": "i'm from angola, too",
+  "text": "I’m from Angola, too!",
+  "voice": "M",
+  "where": [
+   "L02/encontra-par"
+  ]
+ },
+ {
+  "key": "i'm from angola",
+  "text": "I’m from Angola.",
+  "voice": "M",
+  "where": [
+   "L02/pais-nacionalidade",
+   "L02/dois-perfis",
+   "SC01/extra-d3",
+   "dictionary"
+  ]
+ },
+ {
+  "key": "i'm from luanda",
+  "text": "I’m from Luanda",
+  "voice": "M",
+  "where": [
+   "SC01/extra-cartoes-conversa"
+  ]
+ },
+ {
+  "key": "i'm from mozambique",
+  "text": "I’m from Mozambique.",
+  "voice": "M",
+  "where": [
+   "SC01/registar-convidado"
+  ]
+ },
+ {
+  "key": "i'm from portugal",
+  "text": "I’m from Portugal.",
+  "voice": "M",
+  "where": [
+   "L02/dois-perfis",
+   "SC01/extra-d2"
+  ]
+ },
+ {
+  "key": "i'm mateus. nice to meet you",
+  "text": "I’m Mateus. Nice to meet you.",
+  "voice": "M",
+  "where": [
+   "L01/encontra-turma"
+  ]
+ },
+ {
+  "key": "i'm mia. nice to meet you",
+  "text": "I’m Mia. Nice to meet you.",
+  "voice": "M",
+  "where": [
+   "SC01/extra-d1"
+  ]
+ },
+ {
+  "key": "i'm not alex. i'm mateus",
+  "text": "I’m not Alex. I’m Mateus.",
+  "voice": "M",
+  "where": [
+   "L01/im-not"
+  ]
+ },
+ {
+  "key": "i'm not from brazil",
+  "text": "I’m not from Brazil.",
+  "voice": "M",
+  "where": [
+   "L02/negativas"
+  ]
+ },
+ {
+  "key": "i'm not in class one. i'm in class two",
+  "text": "I’m not in Class One. I’m in Class Two.",
+  "voice": "M",
+  "where": [
+   "L01/im-not"
+  ]
+ },
+ {
+  "key": "i'm rita. i'm from portugal",
+  "text": "I’m Rita. I’m from Portugal.",
+  "voice": "M",
+  "where": [
+   "L02/extra-x3"
+  ]
+ },
+ {
+  "key": "it is from china",
+  "text": "It is from China.",
+  "voice": "M",
+  "where": [
+   "L02/he-she-it-pratica"
+  ]
+ },
+ {
+  "key": "it's from china",
+  "text": "It’s from China.",
+  "voice": "M",
+  "where": [
+   "L02/he-she-it",
+   "L02/pessoas-coisas",
+   "SC01/extra-bonus"
+  ]
+ },
+ {
+  "key": "it's from portugal",
+  "text": "It’s from Portugal.",
+  "voice": "M",
+  "where": [
+   "L02/pessoas-coisas"
+  ]
+ },
+ {
+  "key": "j k l",
+  "text": "J K L",
+  "voice": "M",
+  "where": [
+   "SC01/letras"
+  ]
+ },
+ {
+  "key": "m n o",
+  "text": "M N O",
+  "voice": "M",
+  "where": [
+   "SC01/letras"
+  ]
+ },
+ {
+  "key": "mia – the host",
+  "text": "Mia – the host",
+  "voice": "M",
+  "where": [
+   "SC01/no-cafe"
+  ]
+ },
+ {
+  "key": "mia is from portugal",
+  "text": "Mia is from Portugal.",
+  "voice": "M",
+  "where": [
+   "L02/he-she-it"
+  ]
+ },
+ {
+  "key": "mia is portuguese",
+  "text": "Mia is Portuguese.",
+  "voice": "M",
+  "where": [
+   "L02/pais-nacionalidade"
+  ]
+ },
+ {
+  "key": "mia isn't from angola. she's from portugal",
+  "text": "Mia isn’t from Angola. She’s from Portugal.",
+  "voice": "M",
+  "where": [
+   "L02/negativas"
+  ]
+ },
+ {
+  "key": "my first name is carla",
+  "text": "My first name is Carla.",
+  "voice": "M",
+  "where": [
+   "SC01/extra-cartoes-conversa"
+  ]
+ },
+ {
+  "key": "my name's alex",
+  "text": "My name’s Alex.",
+  "voice": "M",
+  "where": [
+   "L01/gramatica-im"
+  ]
+ },
+ {
+  "key": "nice to meet you, too",
+  "text": "Nice to meet you, too.",
+  "voice": "M",
+  "where": [
+   "L01/revisao",
+   "dictionary"
+  ]
+ },
+ {
+  "key": "nice to meet you",
+  "text": "Nice to meet you.",
+  "voice": "M",
+  "where": [
+   "L01/revisao",
+   "L02/encontra-par",
+   "dictionary"
+  ]
+ },
+ {
+  "key": "no, he isn't. he's from angola",
+  "text": "No, he isn’t. He’s from Angola.",
+  "voice": "M",
+  "where": [
+   "L02/negativa-perguntas"
+  ]
+ },
+ {
+  "key": "no, i'm not",
+  "text": "No, I’m not.",
+  "voice": "M",
+  "where": [
+   "L01/sim-ou-nao",
+   "SC01/extra-cartoes-conversa",
+   "dictionary"
+  ]
+ },
+ {
+  "key": "no, i'm not. i'm at home",
+  "text": "No, I’m not. I’m at home.",
+  "voice": "M",
+  "where": [
+   "SC01/extra-cartoes-conversa"
+  ]
+ },
+ {
+  "key": "no, i'm not. i'm at work",
+  "text": "No, I’m not. I’m at work.",
+  "voice": "M",
+  "where": [
+   "SC01/extra-cartoes-conversa"
+  ]
+ },
+ {
+  "key": "no, i'm not. i'm from portugal",
+  "text": "No, I’m not. I’m from Portugal.",
+  "voice": "M",
+  "where": [
+   "L02/adivinha"
+  ]
+ },
+ {
+  "key": "no, i'm not. i'm in class two",
+  "text": "No, I’m not. I’m in Class Two.",
+  "voice": "M",
+  "where": [
+   "L01/negativa-perguntas"
+  ]
+ },
+ {
+  "key": "no, it isn't",
+  "text": "No, it isn’t.",
+  "voice": "M",
+  "where": [
+   "L02/sim-ou-nao"
+  ]
+ },
+ {
+  "key": "no, it isn't. it's from korea",
+  "text": "No, it isn’t. It’s from Korea.",
+  "voice": "M",
+  "where": [
+   "SC01/extra-cartoes-conversa"
+  ]
+ },
+ {
+  "key": "no, it's l – i – m – a",
+  "text": "No, it’s L – I – M – A.",
+  "voice": "M",
+  "where": [
+   "SC01/extra-2-ficha"
+  ]
+ },
+ {
+  "key": "no, she isn't",
+  "text": "No, she isn’t.",
+  "voice": "M",
+  "where": [
+   "L02/sim-ou-nao"
+  ]
+ },
+ {
+  "key": "p q r",
+  "text": "P Q R",
+  "voice": "M",
+  "where": [
+   "SC01/letras"
+  ]
+ },
+ {
+  "key": "s t u",
+  "text": "S T U",
+  "voice": "M",
+  "where": [
+   "SC01/letras"
+  ]
+ },
+ {
+  "key": "she is from brazil",
+  "text": "She is from Brazil.",
+  "voice": "M",
+  "where": [
+   "L02/he-she-it-pratica"
+  ]
+ },
+ {
+  "key": "she's from cape verde",
+  "text": "She’s from Cape Verde.",
+  "voice": "M",
+  "where": [
+   "L02/he-or-she"
+  ]
+ },
+ {
+  "key": "she's from luanda",
+  "text": "She’s from Luanda",
+  "voice": "M",
+  "where": [
+   "SC01/extra-cartoes-conversa"
+  ]
+ },
+ {
+  "key": "she's from mozambique",
+  "text": "She’s from Mozambique.",
+  "voice": "M",
+  "where": [
+   "L02/he-or-she",
+   "SC01/paises",
+   "SC01/extra-d2"
+  ]
+ },
+ {
+  "key": "she's from portugal",
+  "text": "She’s from Portugal.",
+  "voice": "M",
+  "where": [
+   "L02/he-she-it",
+   "L02/pessoas-coisas"
+  ]
+ },
+ {
+  "key": "she's from portugal. she's portuguese",
+  "text": "She’s from Portugal. She’s Portuguese.",
+  "voice": "M",
+  "where": [
+   "L02/fotos"
+  ]
+ },
+ {
+  "key": "six, seven, eight, nine, ten",
+  "text": "six, seven, eight, nine, ten",
+  "voice": "M",
+  "where": [
+   "dictionary"
+  ]
+ },
+ {
+  "key": "the car is from china",
+  "text": "The car is from China.",
+  "voice": "M",
+  "where": [
+   "L02/he-she-it"
+  ]
+ },
+ {
+  "key": "the car isn't from japan. it's from china",
+  "text": "The car isn’t from Japan. It’s from China.",
+  "voice": "M",
+  "where": [
+   "L02/negativas"
+  ]
+ },
+ {
+  "key": "the flag is from portugal",
+  "text": "The flag is from Portugal.",
+  "voice": "M",
+  "where": [
+   "L02/he-she-it-pratica"
+  ]
+ },
+ {
+  "key": "this is alex",
+  "text": "This is Alex.",
+  "voice": "M",
+  "where": [
+   "L01/quem-e",
+   "L01/video-quem"
+  ]
+ },
+ {
+  "key": "this is alex. he's from angola. how do you spell his surname? — l – i – m – a. thank you",
+  "text": "This is Alex. He’s from Angola. How do you spell his surname? — L – I – M – A. Thank you!",
+  "voice": "M",
+  "where": [
+   "SC01/apresentar-convidado"
+  ]
+ },
+ {
+  "key": "this is ana. she's from brazil",
+  "text": "This is Ana. She’s from Brazil.",
+  "voice": "M",
+  "where": [
+   "L02/novos-colegas"
+  ]
+ },
+ {
+  "key": "this is beatriz",
+  "text": "This is Beatriz.",
+  "voice": "M",
+  "where": [
+   "L01/beatriz-mateus"
+  ]
+ },
+ {
+  "key": "this is beatriz. she's from cape verde",
+  "text": "This is Beatriz. She’s from Cape Verde.",
+  "voice": "M",
+  "where": [
+   "L02/novos-colegas"
+  ]
+ },
+ {
+  "key": "this is joana. she's from mozambique",
+  "text": "This is Joana. She’s from Mozambique.",
+  "voice": "M",
+  "where": [
+   "SC01/extra-4-meu-convidado"
+  ]
+ },
+ {
+  "key": "this is mateus",
+  "text": "This is Mateus.",
+  "voice": "M",
+  "where": [
+   "L01/beatriz-mateus"
+  ]
+ },
+ {
+  "key": "this is mateus. he's from mozambique",
+  "text": "This is Mateus. He’s from Mozambique.",
+  "voice": "M",
+  "where": [
+   "L02/novos-colegas"
+  ]
+ },
+ {
+  "key": "this is mia",
+  "text": "This is Mia.",
+  "voice": "M",
+  "where": [
+   "L01/quem-e",
+   "L01/video-quem"
+  ]
+ },
+ {
+  "key": "this is nia",
+  "text": "This is Nia.",
+  "voice": "M",
+  "where": [
+   "L01/quem-e-nia"
+  ]
+ },
+ {
+  "key": "this is rita. she's from portugal",
+  "text": "This is Rita. She’s from Portugal.",
+  "voice": "M",
+  "where": [
+   "L02/extra-x3"
+  ]
+ },
+ {
+  "key": "this is teacher carlos",
+  "text": "This is Teacher Carlos.",
+  "voice": "M",
+  "where": [
+   "L01/quem-e"
+  ]
+ },
+ {
+  "key": "this is the flag",
+  "text": "This is the flag.",
+  "voice": "M",
+  "where": [
+   "L02/fotos"
+  ]
+ },
+ {
+  "key": "v w x",
+  "text": "V W X",
+  "voice": "M",
+  "where": [
+   "SC01/letras"
+  ]
+ },
+ {
+  "key": "where is it from? (the car)",
+  "text": "Where is it from? (the car)",
+  "voice": "M",
+  "where": [
+   "SC01/extra-bonus"
+  ]
+ },
+ {
+  "key": "yes, he is",
+  "text": "Yes, he is.",
+  "voice": "M",
+  "where": [
+   "L02/sim-ou-nao",
+   "SC01/extra-cartoes-conversa"
+  ]
+ },
+ {
+  "key": "yes, i am",
+  "text": "Yes, I am.",
+  "voice": "M",
+  "where": [
+   "L01/gramatica-im",
+   "L01/completar",
+   "L01/im-not",
+   "L01/sim-ou-nao",
+   "L01/encontra-turma",
+   "L01/balcao-boas-vindas",
+   "L01/revisao",
+   "L02/pais-nacionalidade",
+   "L02/adivinha",
+   "SC01/extra-cartoes-conversa",
+   "dictionary"
+  ]
+ },
+ {
+  "key": "yes, i am. see you in class",
+  "text": "Yes, I am. See you in class!",
+  "voice": "M",
+  "where": [
+   "SC01/extra-d1"
+  ]
+ },
+ {
+  "key": "yes, it is",
+  "text": "Yes, it is.",
+  "voice": "M",
+  "where": [
+   "L02/sim-ou-nao",
+   "SC01/extra-d2",
+   "SC01/extra-cartoes-conversa"
+  ]
+ },
+ {
+  "key": "yes, she is",
+  "text": "Yes, she is.",
+  "voice": "M",
+  "where": [
+   "L02/dois-perfis",
+   "SC01/extra-cartoes-conversa"
+  ]
+ },
+ {
+  "key": "yes, that's right",
+  "text": "Yes, that’s right.",
+  "voice": "M",
+  "where": [
+   "SC01/soletrar-apelido",
+   "SC01/extra-1-mistery",
+   "SC01/extra-d3",
+   "dictionary"
+  ]
+ },
+ {
+  "key": "you are from portugal",
+  "text": "You are from Portugal.",
+  "voice": "M",
+  "where": [
+   "L02/he-she-it"
+  ]
+ },
+ {
+  "key": "you aren't from angola, mia",
+  "text": "You aren’t from Angola, Mia.",
+  "voice": "M",
+  "where": [
+   "L02/negativas"
+  ]
+ },
+ {
+  "key": "you aren't in class one, alex",
+  "text": "You aren’t in Class One, Alex.",
+  "voice": "M",
+  "where": [
+   "L01/im-not"
+  ]
+ },
+ {
+  "key": "you're in class one",
+  "text": "You’re in Class One.",
+  "voice": "M",
+  "where": [
+   "L01/gramatica-im",
+   "L01/completar"
+  ]
+ },
+ {
+  "key": "z = \"zed",
+  "text": "Z = “zed",
+  "voice": "M",
+  "where": [
+   "SC01/letras"
+  ]
+ },
+ {
+  "key": "zero, one, two, three, four, five",
+  "text": "zero, one, two, three, four, five",
+  "voice": "M",
+  "where": [
+   "dictionary"
+  ]
+ }
+]

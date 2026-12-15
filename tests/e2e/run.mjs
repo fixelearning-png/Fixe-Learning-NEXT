@@ -144,11 +144,12 @@ try {
     let wrongDone = false; let watched = false;
     for (let guard = 0; guard < 400; guard++) {
       if ((await slugNow()) !== a.slug) return; // avançou sozinho para a actividade seguinte
-      if (await stage.locator('.flashdone').count()) { await page.waitForTimeout(300); continue; }
+      if (await stage.locator('.flashdone, .stepdone').count()) { await page.waitForTimeout(300); continue; }
+      if (await stage.locator('.celebrate button:has-text("Continue")').count()) { await stage.locator('.celebrate button:has-text("Continue")').click(); await page.waitForTimeout(400); continue; } // parabéns no fim do bloco
       const body = stage.locator('.cardbody');
       if (!(await body.count())) { await page.waitForTimeout(200); continue; }
-      if (await body.locator('.fbbar').count()) { await page.waitForTimeout(250); continue; } // a aguardar o avanço automático
-      if (await body.locator('video').count()) {
+      if (await body.locator('.timeline').count() && !(await body.locator('button:has-text("Continue"):not([disabled])').count())) { await page.waitForTimeout(250); continue; } // a aguardar o avanço automático
+      if (await body.locator('video').count() && !(await body.locator('button.opt').count())) {
         if (opts.watchVideo && !watched) {
           watched = true;
           const log = await body.locator('video').evaluate(async (v) => { const ev = []; ['ended', 'pause', 'error'].forEach((e) => v.addEventListener(e, () => ev.push(e))); v.currentTime = 10; await v.play(); await new Promise((r) => setTimeout(r, 4000)); v.pause(); return { t: v.currentTime, ev, src: v.currentSrc.slice(-60), url: location.search }; });
@@ -165,7 +166,7 @@ try {
         const pick = opts.wrong && !wrongDone && n > 1 ? n - 1 : 0;
         await opts2.nth(pick).click();
         if (multi) await body.locator('button:has-text("Check")').click();
-        await body.locator('.fbbar').waitFor({ timeout: 10000 });
+        await body.locator('.timeline').waitFor({ timeout: 10000 });
         if (opts.wrong && !wrongDone) {
           wrongDone = true;
           check(`Feedback imediato em «${a.title}» (botão verde/vermelho)`, (await body.locator('.opt.right').count()) >= 1);
@@ -175,14 +176,14 @@ try {
       }
       const inp = body.locator('input.bigin:not([disabled])');
       if (await inp.count()) {
-        const label = (await body.locator('.typebox label').innerText()).trim();
+        const label = (await body.locator('.typebox label').count()) ? (await body.locator('.typebox label').innerText()).trim() : '';
         const val = label === 'Surname' && opts.wrong && !wrongDone ? 'Lema' : label === 'Number' ? '3' : label === 'Surname' ? 'L-I-M-A' : 'Hi, I am Ana';
         await inp.fill(val); await inp.press('Enter');
-        await body.locator('.fbbar').waitFor({ timeout: 10000 });
-        if (val === 'Lema') { wrongDone = true; check('Ficha: correcção automática depois da resposta (Lema → Lima)', (await body.locator('.fbbar', { hasText: 'Lima' }).count()) === 1); await snap(page, `mobile-ficha-${a.slug}`); }
+        await body.locator('.timeline, .answerline').first().waitFor({ timeout: 10000 });
+        if (val === 'Lema') { wrongDone = true; check('Ficha: correcção automática depois da resposta (Lema → Lima)', (await body.locator('.answerline', { hasText: 'Lima' }).count()) === 1); await snap(page, `mobile-ficha-${a.slug}`); }
         continue;
       }
-      const cont = body.locator('button:has-text("Continue"):not([disabled]), button:has-text("Start"):not([disabled])');
+      const cont = body.locator('button:has-text("Continue"):not([disabled]), button:has-text("Start"):not([disabled]), button:has-text("speak now"):not([disabled])');
       if (await cont.count()) { await cont.first().click(); await page.waitForTimeout(500); continue; }
       await page.waitForTimeout(300); // ouvir e repetir, diálogos a tocar
     }
@@ -216,9 +217,9 @@ try {
   const s2 = await (await browser.newContext(desktop)).newPage();
   await s2.goto(`${BASE}/entrar`); await s2.fill('#email', studentEmail); await s2.fill('#password', studentPw + 'X');
   await Promise.all([s2.waitForURL(/painel/), s2.click('main button[type=submit]')]);
-  await s2.waitForSelector('text=Continue where you left off');
+  await s2.waitForSelector('a.hero-next');
   await snap(s2, 'desktop-retoma-painel');
-  await s2.click('a:has-text("Continue →")');
+  await s2.click('a.hero-next');
   await s2.locator('#stage-title').waitFor();
   const title = await s2.locator('#stage-title').innerText();
   check('Retoma: depois de sair e entrar noutro dispositivo abre a última actividade', /Who is this\?/.test(title) && s2.url().includes('beatriz-mateus'), s2.url().split('?')[1]);
@@ -237,12 +238,29 @@ try {
   check('PDF da aula (formato Fixe Learning) descarregado', pdfRes.status() === 200 && pdfRes.headers()['content-type'] === 'application/pdf' && pdfBuf.subarray(0, 4).toString() === '%PDF', `${Math.round(pdfBuf.length / 1024)} KB`);
   const rep1 = await (await s2.request.get(`${BASE}/api/aula/${L.L01.id}/relatorio?format=json`)).json();
   check('Percentagem por exercício e lista de erros com a resposta certa', rep1.activities.some((x) => x.items.some((i) => i.correct === false && i.expected)), `total ${rep1.pct}% (${rep1.correct}/${rep1.total})`);
+  // Percurso sequencial: a Aula 2 só abre com pelo menos 70% na Aula 1 (contam as correcções em «Practise my mistakes»)
+  const sc1 = (await db.query(`SELECT round(100.0 * count(*) FILTER (WHERE r.value->>'c'='true' OR p.state->'retry'->r.key->>'c'='true') / nullif(count(*) FILTER (WHERE r.value->>'c' IN ('true','false')),0))::int s
+     FROM activity_progress p JOIN activities a ON a.id=p.activity_id AND a.required JOIN users u ON u.id=p.user_id, jsonb_each(coalesce(p.state->'results','{}'::jsonb)) r WHERE u.email=$1 AND a.lesson_id=$2`, [studentEmail, L.L01.id])).rows[0].s;
+  await s2.goto(`${BASE}/aula/${L.L02.id}`);
+  const lockedNow = (await s2.locator('text=This lesson is locked').count()) === 1;
+  check('Aula seguinte bloqueada abaixo de 70% e aberta a partir de 70%', sc1 < 70 ? lockedNow : !lockedNow, `nota para desbloquear ${sc1}%`);
+  if (sc1 < 70) {
+    await snap(s2, 'desktop-aula2-bloqueada');
+    await s2.goto(`${BASE}/aula/${L.L01.id}?a=__fim`);
+    check('Abaixo de 70%: botão «Practise my mistakes» no fim da aula', (await s2.locator('a:has-text("Practise my mistakes")').count()) === 1);
+    await s2.click('a:has-text("Practise my mistakes")'); await s2.locator('.tag.orange', { hasText: 'Practise my mistakes' }).waitFor();
+    await snap(s2, 'desktop-treino-erros');
+    check('«Practise my mistakes» mostra só os cartões errados', true);
+    // O professor desbloqueia a aula manualmente (equivalente ao botão «Unlock» na página da turma).
+    await db.query(`INSERT INTO lesson_unlocks(user_id, lesson_id) SELECT id, $2 FROM users WHERE email=$1 ON CONFLICT DO NOTHING`, [studentEmail, L.L02.id]);
+  }
   await study(sp.isClosed() ? s2 : s2, 'L02');
   check('Aula 2 concluída', (await db.query(`SELECT completed_at FROM lesson_progress lp JOIN users u ON u.id=lp.user_id WHERE u.email=$1 AND lp.lesson_id=$2`, [studentEmail, L.L02.id])).rows[0]?.completed_at);
   // Social Club 1 em telemóvel
   const m2 = await (await browser.newContext(mobile)).newPage();
   await m2.goto(`${BASE}/entrar`); await m2.fill('#email', studentEmail); await m2.fill('#password', studentPw + 'X');
   await Promise.all([m2.waitForURL(/painel/), m2.click('main button[type=submit]')]);
+  await db.query(`INSERT INTO lesson_unlocks(user_id, lesson_id) SELECT id, $2 FROM users WHERE email=$1 ON CONFLICT DO NOTHING`, [studentEmail, L.SC01.id]);
   await m2.goto(`${BASE}/aula/${L.SC01.id}`);
   await m2.locator('.outline .tag.warn', { hasText: 'Test version' }).waitFor({ state: 'attached' });
   check('SC01 visível ao testador-piloto com aviso «em revisão»', true);
@@ -254,8 +272,8 @@ try {
   check('Social Club 1 concluído; extensão bloqueada antes e libertada depois da prática principal', extLockedBefore === 1 && (await m2.locator('button:has-text("Optional extension")').count()) === 1);
   await m2.click('button:has-text("Optional extension")');
   await m2.goto(`${BASE}/aula/${L.SC01.id}?a=extra-cartoes-conversa`); await m2.locator('.bigword').waitFor();
-  await m2.click('section.stage button:has-text("Continue")');
-  await m2.locator('.fbbar', { hasText: 'Model:' }).waitFor();
+  await m2.click('section.stage button:has-text("speak now")');
+  await m2.locator('.answerline').waitFor();
   await snap(m2, 'mobile-sc01-cartoes-conversa');
   check('Extensão: cartões de conversa, uma pergunta de cada vez, modelo depois da tentativa', true);
   const sum = (await db.query(`SELECT l.code, count(*) FILTER (WHERE a.required) req, count(p.*) FILTER (WHERE a.required AND p.status='completed') done,

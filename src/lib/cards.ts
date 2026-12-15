@@ -3,6 +3,7 @@
 // e volta a compilá-los para verificar cada resposta (as respostas nunca saem do servidor antes da tentativa).
 import type { ActivityContent, Line } from './content-types';
 import { norm, normSpelling } from './grading';
+import type { TaskName } from '@/components/Sticker';
 
 type MediaLike = Record<string, { cues?: { start: number; end: number; text: string }[] } | undefined>;
 
@@ -11,13 +12,14 @@ export type Option = { label: string; image?: string; reply?: string };
 export type Card = {
   id: string;
   kind: 'info' | 'choice' | 'type' | 'listen' | 'video' | 'prompt' | 'checklist';
+  task?: TaskName; // instrução-padrão com sticker (Listen and tap, Look and tap…)
   key?: string; // chave da resposta nas actividades pontuadas (para a submissão final)
   title?: string;
   text?: string; text_pt?: string;
   image?: string;
   card?: { title: string; lines: string[] };
   goals?: string[];
-  rows?: string[]; note?: string; table?: { head: string[]; rows: string[][] };
+  rows?: string[]; note?: string; pics?: string[]; table?: { head: string[]; rows: string[][] };
   passage?: { image?: string; lines: string[] }[];
   bubbles?: Bubble[]; // contexto (falas) mostrado por cima da pergunta
   progressive?: boolean; // diálogo: as falas aparecem enquanto o áudio toca
@@ -36,7 +38,8 @@ export type Card = {
   accept?: string[]; spelling?: boolean; pattern?: string; fix?: string; free?: boolean;
   explain?: string; explain_pt?: string;
 };
-export type CheckResult = { correct: boolean; expected: string; explain?: string; explain_pt?: string; fixed?: string };
+/** say: frase completa e certa que se ouve depois de responder (nunca a opção errada). */
+export type CheckResult = { correct: boolean; expected: string; explain?: string; explain_pt?: string; fixed?: string; say?: string };
 
 const NAMES = ['Alex', 'Mia', 'Teacher Carlos', 'Nia', 'Beatriz', 'Mateus'];
 const hash = (s: string) => { let h = 2166136261; for (const ch of s) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return h >>> 0; };
@@ -84,7 +87,7 @@ export function buildCards(act: { slug: string; content: ActivityContent; title?
       c.steps.forEach((s: any, i: number) => {
         const names = c.steps.every((x: any) => NAMES.includes(x.answer));
         const pool = uniq([...c.steps.map((x: any) => x.answer), ...(names ? NAMES : [])]);
-        out.push({ id: id(i), kind: 'choice', image: s.image, prompt: s.question, options: opts(s.answer, pickDistractors(s.answer, pool, 2, id(i)), id(i) + 'o'), answer: s.answer, model: s.model, audio: s.audio, cue: s.cue });
+        out.push({ id: id(i), kind: 'choice', task: s.task, image: s.image, prompt: s.question, options: opts(s.answer, pickDistractors(s.answer, pool, 2, id(i)), id(i) + 'o'), answer: s.answer, model: s.model, audio: s.audio, cue: s.cue });
       });
       break;
     case 'speak':
@@ -101,8 +104,10 @@ export function buildCards(act: { slug: string; content: ActivityContent; title?
     case 'video':
       out.push({ id: id('video'), kind: 'video', video: c.video });
       c.questions.forEach((q: any) => {
-        if (q.multi) out.push({ id: id(q.id), key: q.id, kind: 'choice', multi: true, prompt: q.prompt, prompt_pt: q.prompt_pt, image: q.image, options: q.options.map((label: string) => ({ label })), answer: q.answer, explain: q.explain, explain_pt: q.explain_pt });
-        else out.push({ id: id(q.id), key: q.id, kind: 'choice', prompt: q.prompt, prompt_pt: q.prompt_pt, image: q.image, options: q.options.map((label: string) => ({ label })), answer: q.answer, explain: q.explain, explain_pt: q.explain_pt });
+        // As perguntas aparecem com o vídeo ao lado (sem imagem própria), para o aluno poder rever.
+        const o = (q.options as (string | { label: string; image?: string })[]).map((x) => (typeof x === 'string' ? { label: x } : x));
+        out.push({ id: id(q.id), key: q.id, kind: 'choice', multi: !!q.multi, task: q.task, prompt: q.prompt, prompt_pt: q.prompt_pt, image: q.image, video: q.image ? undefined : c.video,
+          options: o, answer: q.answer, model: q.model, explain: q.explain, explain_pt: q.explain_pt });
       });
       break;
     case 'choice':
@@ -110,7 +115,7 @@ export function buildCards(act: { slug: string; content: ActivityContent; title?
         id: id(it.id), key: c.feedbackOnly ? undefined : it.id, kind: 'choice', multi: it.multi, prompt: it.prompt, prompt_pt: it.prompt_pt,
         image: it.image ?? (i === 0 || c.feedbackOnly ? c.image : undefined) ?? c.image, audio: it.audio ?? c.audio, cue: it.cue,
         passage: c.passage,
-        options: it.options.map((label: string) => ({ label })), answer: it.answer, explain: it.explain, explain_pt: it.explain_pt,
+        options: it.options.map((label: string) => ({ label, image: it.optionImages?.[label] })), answer: it.answer, model: it.model, task: it.task, explain: it.explain, explain_pt: it.explain_pt,
       }));
       break;
     case 'gapfill':
@@ -123,7 +128,7 @@ export function buildCards(act: { slug: string; content: ActivityContent; title?
       break;
     case 'typed':
       c.items.forEach((it: any, i: number) => out.push({
-        id: id(it.id), key: it.id, kind: 'type', image: c.image, prompt: /^[a-e]\.$/.test(it.prompt) ? undefined : it.prompt,
+        id: id(it.id), key: it.id, kind: 'type', card: it.card, image: it.image ?? c.image, prompt: !it.prompt || /^[a-e]\.$/.test(it.prompt) ? undefined : it.prompt,
         audio: it.audio ?? (i === 0 ? c.audio : undefined), cue: it.cue, autoplay: !!it.audio || typeof it.cue === 'number',
         input: { label: it.kind === 'number' ? 'Number' : it.kind === 'spelling' ? 'Spelling' : 'Answer', placeholder: it.placeholder, kind: it.kind === 'number' ? 'number' : 'text' },
         answer: it.answer[0], accept: it.answer, spelling: it.kind === 'spelling',
@@ -139,7 +144,7 @@ export function buildCards(act: { slug: string; content: ActivityContent; title?
     case 'dialogue': {
       const q = cues(c.audio);
       const lines: Bubble[] = q.length ? q.map((x, i) => ({ ...splitLine(x.text), audio: c.audio, cue: i })) : (c.lines ?? []).map((l: Line) => ({ ...l }));
-      if (c.check) out.push({ id: id('check'), kind: 'choice', image: c.image, audio: c.audio, prompt: c.check.prompt, options: c.check.options.map((label: string) => ({ label })), answer: c.check.answer });
+      if (c.check) out.push({ id: id('check'), kind: 'choice', task: c.check.task, image: c.image, audio: c.audio, autoplay: true, prompt: c.check.prompt, options: c.check.options.map((label: string) => ({ label })), answer: c.check.answer });
       out.push({ id: id('listen'), kind: 'info', image: c.image, bubbles: lines, progressive: true, audio: c.audio });
       if (c.roleplay) {
         const texts = lines.map((l) => l.t);
@@ -153,13 +158,13 @@ export function buildCards(act: { slug: string; content: ActivityContent; title?
     }
     case 'grammar':
       if (c.table) out.push({ id: id('table'), kind: 'info', table: c.table });
-      (c.panels ?? []).forEach((p: any, i: number) => out.push({ id: id(`p${i}`), kind: 'info', title: p.title, rows: p.rows, note: p.note }));
+      (c.panels ?? []).forEach((p: any, i: number) => out.push({ id: id(`p${i}`), kind: 'info', title: p.title, rows: p.rows, note: p.note, image: p.image, pics: p.pics }));
       if (c.example) out.push({ id: id('ex'), kind: 'info', bubbles: c.example, note: c.rule });
       else if (c.rule && out.length) out[out.length - 1].note = [out[out.length - 1].note, c.rule].filter(Boolean).join(' · ');
       break;
     case 'flashcards': {
       const backs = c.cards.map((k: any) => k.back);
-      c.cards.forEach((k: any, i: number) => out.push({ id: id(i), kind: 'choice', image: k.image, big: k.front, sub: k.label, prompt: 'Nationality?', options: opts(k.back, pickDistractors(k.back, backs, 2, id(i)), id(`${i}o`)), answer: k.back, after: { audio: c.audio, cue: k.cue } }));
+      c.cards.forEach((k: any, i: number) => out.push({ id: id(i), kind: 'choice', image: k.image, big: k.front, sub: k.label, task: 'nationality', options: opts(k.back, pickDistractors(k.back, backs, 2, id(i)), id(`${i}o`)), answer: k.back, after: { audio: c.audio, cue: k.cue } }));
       break;
     }
     case 'form': {
@@ -209,7 +214,23 @@ export function buildCards(act: { slug: string; content: ActivityContent; title?
         free: true, model: i === c.fields.length - 1 ? c.model.join(' ') : undefined }));
       break;
   }
+  for (const k of out) if (!k.task) k.task = defaultTask(k, c.type);
   return out;
+}
+
+function defaultTask(k: Card, type: string): TaskName | undefined {
+  if (k.kind === 'video') return 'watch';
+  if (k.kind === 'listen') return 'repeat';
+  if (k.kind === 'type') return k.free ? 'write' : (k.audio && !k.image ? 'listen' : 'write');
+  if (k.kind === 'choice') {
+    if (k.multi) return type === 'video' ? 'watchtick' : 'tap';
+    if (k.gap) return 'complete';
+    if (type === 'video') return k.image ? 'look' : 'watchtap';
+    if ((k.audio || k.bubbles?.length) && !k.big) return 'listen';
+    if (k.image) return 'look';
+    return 'tap';
+  }
+  return undefined;
 }
 
 const PRIVATE: (keyof Card)[] = ['answer', 'accept', 'spelling', 'pattern', 'fix', 'free', 'explain', 'explain_pt'];
@@ -217,10 +238,24 @@ const PRIVATE: (keyof Card)[] = ['answer', 'accept', 'spelling', 'pattern', 'fix
 export function publicCard(card: Card): Card {
   const c = { ...card };
   for (const k of PRIVATE) delete c[k];
+  if (c.kind === 'choice' || c.kind === 'type') delete c.model; // o modelo revela a resposta: só vem depois, em CheckResult.say
   return c;
 }
 
+/** Frase completa e certa para ouvir depois de responder. */
+function fullSentence(card: Card, expected: string): string {
+  if (card.gap) return `${card.gap.before ?? ''} ${expected} ${card.gap.after ?? ''}`.replace(/\s+([’'])/g, '$1').replace(/\s+([.,!?])/g, '$1').replace(/\s+/g, ' ').trim();
+  return card.model ?? expected;
+}
+
 export function checkCard(card: Card, given: unknown): CheckResult {
+  const r = checkInner(card, given);
+  if (card.kind === 'choice' && !card.multi) r.say = fullSentence(card, String(Array.isArray(card.answer) ? card.answer[0] : card.answer ?? ''));
+  else if (card.kind === 'type') r.say = card.pattern ? (r.correct ? undefined : r.fixed) : (card.free ? card.model : fullSentence(card, String(card.answer ?? card.model ?? '')));
+  return r;
+}
+
+function checkInner(card: Card, given: unknown): CheckResult {
   const exp = Array.isArray(card.answer) ? card.answer.join(', ') : card.answer ?? card.model ?? '';
   const base = { explain: card.explain, explain_pt: card.explain_pt };
   if (card.kind === 'choice') {

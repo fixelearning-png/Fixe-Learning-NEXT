@@ -16,7 +16,7 @@ export const lesson01: LessonSeed = {
     {
       slug: 'objectivos', title: 'First Day, First Hello', stage: 'objectives', slides: '1',
       instructions_en: 'Read the lesson goals.', instructions_pt: 'Lê os objectivos da aula.',
-      content: {
+      content: { block: 'Meet the characters',
         type: 'intro', image: 'L01/cover', heading: 'First Day, First Hello',
         text_en: 'It’s Alex and Mia’s first day at Fixe Learning. Meet the characters, watch the video, listen to dialogues and practise every line on your own.', text_pt: 'É o primeiro dia do Alex e da Mia na Fixe Learning. Conhece as personagens, vê o vídeo, ouve diálogos e pratica cada fala sozinho.',
         objectives_en: ['I can say hello.', 'I can say my name.', 'I can ask a name.', 'I can check my class.'],
@@ -25,7 +25,7 @@ export const lesson01: LessonSeed = {
     {
       slug: 'quem-e', title: 'Who is this?', stage: 'context', slides: '2–4',
       instructions_en: 'Who is this?', instructions_pt: 'Quem é?',
-      content: {
+      content: { block: 'Meet the characters',
         type: 'reveal', steps: [
           { image: 'L01/alex', question: 'Who is this?', answer: 'Alex', model: 'This is Alex.' },
           { image: 'L01/mia', question: 'Who is this?', answer: 'Mia', model: 'This is Mia.' },
@@ -36,7 +36,7 @@ export const lesson01: LessonSeed = {
     {
       slug: 'hello', title: 'Hello!', stage: 'model', slides: '5',
       instructions_en: 'Answer Teacher Carlos.', instructions_pt: 'Responde ao Teacher Carlos.',
-      content: {
+      content: { block: 'Meet the characters',
         type: 'speak', image: 'L01/hello_circle',
         steps: [
           { speaker: 'Teacher Carlos', prompt: 'Hello! I’m Carlos. What’s your name?', model: 'Hi! I’m Beatriz.', you: 'Hi! I’m ___.', label: 'Your name' },
@@ -46,13 +46,13 @@ export const lesson01: LessonSeed = {
     },
     {
       slug: 'video-lugares', title: 'Places', stage: 'comprehension', slides: '6',
-      instructions_en: 'Watch. Then put the places in order.', instructions_pt: 'Vê. Depois põe os lugares por ordem.',
-      content: {
+      instructions_en: 'Watch. Then look and tap.', instructions_pt: 'Vê. Depois observa e toca.',
+      content: { block: 'Meet the characters',
         type: 'video', video: 'L01_Video_Silent', task_en: 'Watch the whole video and number the places.', task_pt: 'Vê o vídeo completo e numera os lugares.',
         questions: [
-          { id: 'door', prompt: 'classroom door', image: 'L01/scene_door', options: ['1', '2', '3'], answer: '3' },
-          { id: 'reception', prompt: 'reception', image: 'L01/scene_reception', options: ['1', '2', '3'], answer: '1' },
-          { id: 'corridor', prompt: 'corridor', image: 'L01/scene_corridor', options: ['1', '2', '3'], answer: '2' },
+          { id: 'reception', image: 'L01/scene_reception', task: 'look', options: ['reception', 'corridor', 'classroom'], answer: 'reception' },
+          { id: 'corridor', image: 'L01/scene_corridor', task: 'look', options: ['reception', 'corridor', 'classroom'], answer: 'corridor' },
+          { id: 'door', image: 'L01/scene_door', task: 'look', options: ['reception', 'corridor', 'classroom'], answer: 'classroom' },
         ],
         captionsNote_en: 'This video has no sound, so it needs no captions.', captionsNote_pt: 'Este vídeo não tem som; não precisa de legendas.',
       },
@@ -60,11 +60,11 @@ export const lesson01: LessonSeed = {
     {
       slug: 'video-quem', title: 'Who are they?', stage: 'comprehension', slides: '7',
       instructions_en: 'Watch and listen. Who are they?', instructions_pt: 'Vê e ouve. Quem são?',
-      content: {
+      content: { block: 'Meet the characters',
         type: 'video', video: 'L01_Video_Extract', task_en: 'Watch and listen. Who are they?', task_pt: 'Vê e ouve. Quem são?',
         questions: [
-          { id: 'man', prompt: 'The man is…', image: 'L01/alex', options: ['Alex', 'Mateus', 'Carlos'], answer: 'Alex' },
-          { id: 'woman', prompt: 'The woman is…', image: 'L01/mia', options: ['Nia', 'Mia', 'Beatriz'], answer: 'Mia' },
+          { id: 'man', prompt: 'Who is this?', model: 'This is Alex.', image: 'L01/alex', options: ['Alex', 'Mateus', 'Carlos'], answer: 'Alex' },
+          { id: 'woman', prompt: 'Who is this?', model: 'This is Mia.', image: 'L01/mia', options: ['Nia', 'Mia', 'Beatriz'], answer: 'Mia' },
         ],
         captionsNote_en: 'Captions for this video are not approved yet. The task does not depend on the exact words.', captionsNote_pt: 'As legendas deste vídeo ainda não estão aprovadas. A tarefa não depende das palavras exactas.',
       },
@@ -72,41 +72,41 @@ export const lesson01: LessonSeed = {
     {
       slug: 'nome-secreto', title: 'Your secret name', stage: 'practice', slides: '8',
       instructions_en: 'Your secret name is Sara.', instructions_pt: 'O teu nome secreto é Sara.',
-      content: {
+      content: { block: 'Meet the characters',
         type: 'speak', image: 'L01/secret_name', card: { title: 'Secret name', lines: ['Sara'] },
         steps: [
           { speaker: 'Mia', prompt: 'What’s your name?', audio: 'L01_Repeat_01D', cue: 0, model: 'I’m Sara.', options: ['I’m Sara.', 'I’m Mia.', 'You’re Sara.'] },
-          { speaker: 'You', prompt: 'Ask Mia her name.', prompt_pt: 'Pergunta o nome à Mia.', model: 'What’s your name?', options: ['What’s your name?', 'What’s my name?', 'What your name is?'] },
+          { speaker: 'You', prompt: 'Ask Mia.', prompt_pt: 'Pergunta o nome à Mia.', model: 'What’s your name?', options: ['What’s your name?', 'What’s my name?', 'What your name is?'] },
         ],
       },
     },
     {
       slug: 'quem-e-nia', title: 'Who is this?', stage: 'context', slides: '9',
       instructions_en: 'Who is this?', instructions_pt: 'Quem é?',
-      content: { type: 'reveal', steps: [{ image: 'L01/nia', question: 'Who is this?', answer: 'Nia', model: 'This is Nia.' }] },
+      content: { block: 'Meet the characters', type: 'reveal', steps: [{ image: 'L01/nia', question: 'Who is this?', answer: 'Nia', model: 'This is Nia.' }] },
     },
     {
       slug: 'dialogos-b-a', title: 'Dialogues B and A', stage: 'comprehension', slides: '10–14 (transcrições 48–49)',
       instructions_en: 'Listen and choose.', instructions_pt: 'Ouve e escolhe.',
-      content: {
+      content: { block: 'Listening',
         type: 'choice', transcriptAfter: true,
         items: [
-          { id: 'b-name', prompt: 'Dialogue B · Name?', audio: 'L01_Dialogue_B', options: ['Alex', 'Paulo'], answer: 'Alex' },
-          { id: 'b-class', prompt: 'Dialogue B · Class?', audio: 'L01_Dialogue_B', options: ['1', '2'], answer: '2' },
-          { id: 'a-name', prompt: 'Dialogue A · Receptionist?', audio: 'L01_Dialogue_A', options: ['Nia', 'Mia'], answer: 'Nia' },
-          { id: 'a-class', prompt: 'Dialogue A · Class?', audio: 'L01_Dialogue_A', image: 'L01/nia_alex_reception', options: ['1', '2'], answer: '2', explain: 'Nia: “Are you in Class Two?” – Alex: “Yes, I am.”' },
+          { id: 'b-name', task: 'listen', prompt: 'Name?', audio: 'L01_Dialogue_B', options: ['Alex', 'Paulo'], answer: 'Alex' },
+          { id: 'b-class', task: 'listen', prompt: 'Class?', audio: 'L01_Dialogue_B', options: ['1', '2'], answer: '2' },
+          { id: 'a-name', task: 'listen', prompt: 'Who is the receptionist?', audio: 'L01_Dialogue_A', options: ['Nia', 'Mia'], answer: 'Nia' },
+          { id: 'a-class', task: 'listen', prompt: 'Class?', audio: 'L01_Dialogue_A', image: 'L01/nia_alex_reception', options: ['1', '2'], answer: '2', explain: 'Nia: “Are you in Class Two?” – Alex: “Yes, I am.”' },
         ],
       },
     },
     {
       slug: 'ouvir-repetir', title: 'Listen and repeat', stage: 'model', slides: '15 (transcrição 50)',
       instructions_en: 'Listen and repeat.', instructions_pt: 'Ouve e repete.',
-      content: { type: 'listen_repeat', audio: 'L01_Repeat_01D', image: 'L01/alex_mia_corridor', tip_en: 'name’s = name is · “Are you in Class Two?” goes up at the end.', tip_pt: 'name’s = name is · «Are you in Class Two?» sobe no fim.' },
+      content: { block: 'Listening', type: 'listen_repeat', audio: 'L01_Repeat_01D', image: 'L01/alex_mia_corridor', tip_en: 'name’s = name is · “Are you in Class Two?” goes up at the end.', tip_pt: 'name’s = name is · «Are you in Class Two?» sobe no fim.' },
     },
     {
       slug: 'numeros', title: 'Numbers 0–10', stage: 'model', slides: '16 (e 47, revisão opcional)',
       instructions_en: 'Listen and repeat.', instructions_pt: 'Ouve e repete.',
-      content: {
+      content: { block: 'Numbers 0–10',
         type: 'listen_repeat', audio: 'L01_Numbers',
         words: ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'].map((w, i) => ({ label: String(i), sub: w, cue: i })),
       },
@@ -114,7 +114,7 @@ export const lesson01: LessonSeed = {
     {
       slug: 'ditado', title: 'Listen and write', stage: 'practice', slides: '17',
       instructions_en: 'Listen and write the number.', instructions_pt: 'Ouve e escreve o número.',
-      content: {
+      content: { block: 'Numbers 0–10',
         type: 'typed', audio: 'L01_Dictation',
         items: [
           { id: 'a', prompt: 'a.', audio: 'L01_Dictation', cue: 0, answer: ['0', 'zero'], kind: 'number' },
@@ -128,12 +128,12 @@ export const lesson01: LessonSeed = {
     {
       slug: 'cracha', title: 'My first name and my class', stage: 'model', slides: '18',
       instructions_en: 'Listen and repeat.', instructions_pt: 'Ouve e repete.',
-      content: { type: 'listen_repeat', audio: 'L01_Pronunciation_Name', image: 'L01/carlos_badge', tip_en: 'Words: first name · name badge · class. “What’s your NAME?”', tip_pt: 'Palavras: first name · name badge · class. «What’s your NAME?»' },
+      content: { block: 'Grammar: I’m · You’re', type: 'listen_repeat', audio: 'L01_Pronunciation_Name', image: 'L01/carlos_badge', tip_en: 'Words: first name · name badge · class. “What’s your NAME?”', tip_pt: 'Palavras: first name · name badge · class. «What’s your NAME?»' },
     },
     {
       slug: 'gramatica-im', title: 'I’m · You’re · Are you…?', stage: 'model', slides: '19',
       instructions_en: 'I’m · You’re · Are you…?', instructions_pt: 'I’m · You’re · Are you…?',
-      content: {
+      content: { block: 'Grammar: I’m · You’re',
         type: 'grammar', panels: [
           { title: 'I’m', rows: ['Hi! I’m Alex.', 'My name’s Alex.'], note: 'I’m = I am' },
           { title: 'You’re', rows: ['You’re in Class One.'], note: 'You’re = you are' },
@@ -144,7 +144,7 @@ export const lesson01: LessonSeed = {
     {
       slug: 'completar', title: 'Complete and say', stage: 'practice', slides: '20',
       instructions_en: 'Choose the missing word.', instructions_pt: 'Escolhe a palavra que falta.',
-      content: {
+      content: { block: 'Grammar: I’m · You’re',
         type: 'gapfill', bank: ['I’m', 'your', 'Are', 'am', '’re'],
         items: [
           { id: '1', before: 'Hi!', after: 'Alex.', answer: ['I’m'] },
@@ -158,7 +158,7 @@ export const lesson01: LessonSeed = {
     {
       slug: 'negativa-perguntas', title: 'Negative and questions', stage: 'model', slides: '21',
       instructions_en: 'Negative and questions.', instructions_pt: 'Negativa e perguntas.',
-      content: {
+      content: { block: 'Grammar: I’m · You’re',
         type: 'grammar',
         table: { head: ['', 'Positive', 'Negative', 'Question', 'Short answers'], rows: [['I', 'I’m', 'I’m not', 'Am I …?', 'Yes, I am. / No, I’m not.'], ['you', 'You’re', 'You aren’t', 'Are you …?', 'Yes, I am. / No, I’m not.']] },
         example: [{ s: 'Mia', t: 'Are you in Class One, Alex?' }, { s: 'Alex', t: 'No, I’m not. I’m in Class Two.' }],
@@ -168,7 +168,7 @@ export const lesson01: LessonSeed = {
     {
       slug: 'im-not', title: 'I’m not · You aren’t', stage: 'practice', slides: '22',
       instructions_en: 'Choose the missing word.', instructions_pt: 'Escolhe a palavra que falta.',
-      content: {
+      content: { block: 'Grammar: I’m · You’re',
         type: 'gapfill', bank: ['’m not', 'aren’t', 'Are', 'am'],
         items: [
           { id: '1', image: 'L01/alex', speaker: 'Alex', before: 'I', after: 'in Class One. I’m in Class Two.', answer: ['’m not', 'm not', 'am not'] },
@@ -182,7 +182,7 @@ export const lesson01: LessonSeed = {
     {
       slug: 'sim-ou-nao', title: 'Yes or no?', stage: 'practice', slides: '23',
       instructions_en: 'Choose the short answer.', instructions_pt: 'Escolhe a resposta curta.',
-      content: {
+      content: { block: 'Grammar: I’m · You’re',
         type: 'choice',
         items: [
           { id: '1', prompt: 'Are you Mia?', image: 'L01/mia', options: ['Yes, I am.', 'No, I’m not.', 'Yes, I’m.'], answer: 'Yes, I am.' },
@@ -195,7 +195,7 @@ export const lesson01: LessonSeed = {
     {
       slug: 'cracha-mia', title: 'Mia’s badge', stage: 'comprehension', slides: '24',
       instructions_en: 'Look at Mia’s badge.', instructions_pt: 'Olha para o crachá da Mia.',
-      content: {
+      content: { block: 'Speaking',
         type: 'typed', image: 'L01/mia_badge',
         items: [
           { id: 'first', prompt: 'What’s her first name?', answer: ['Mia'], kind: 'comprehension' },
@@ -206,17 +206,17 @@ export const lesson01: LessonSeed = {
     {
       slug: 'porta-sala', title: 'At the classroom door', stage: 'practice', slides: '25 (transcrição 51)',
       instructions_en: 'Listen. Then choose each line.', instructions_pt: 'Ouve. Depois escolhe cada fala.',
-      content: { type: 'dialogue', audio: 'L01_Dialogue_C', image: 'L01/classroom_door', roleplay: true, roles: ['Mia', 'Alex'] },
+      content: { block: 'Speaking', type: 'dialogue', audio: 'L01_Dialogue_C', image: 'L01/classroom_door', roleplay: true, roles: ['Mia', 'Alex'] },
     },
     {
       slug: 'rececao', title: 'At the welcome desk', stage: 'practice', slides: '26 (transcrição 52)',
       instructions_en: 'Listen. Then choose each line.', instructions_pt: 'Ouve. Depois escolhe cada fala.',
-      content: { type: 'dialogue', audio: 'L01_Dialogue_E', image: 'L01/welcome_desk', roleplay: true, roles: ['Nia', 'Alex'] },
+      content: { block: 'Speaking', type: 'dialogue', audio: 'L01_Dialogue_E', image: 'L01/welcome_desk', roleplay: true, roles: ['Nia', 'Alex'] },
     },
     {
       slug: 'beatriz-mateus', title: 'Who is this?', stage: 'context', slides: '27–28',
       instructions_en: 'Who is this?', instructions_pt: 'Quem é?',
-      content: {
+      content: { block: 'Speaking',
         type: 'reveal', steps: [
           { image: 'L01/beatriz', question: 'Who is this?', answer: 'Beatriz', model: 'This is Beatriz.' },
           { image: 'L01/mateus', question: 'Who is this?', answer: 'Mateus', model: 'This is Mateus.' },
@@ -226,7 +226,7 @@ export const lesson01: LessonSeed = {
     {
       slug: 'encontra-turma', title: 'Find your class', stage: 'practice', slides: '29',
       instructions_en: 'Your card: Mateus · Class 2.', instructions_pt: 'O teu cartão: Mateus · Class 2.',
-      content: {
+      content: { block: 'Speaking',
         type: 'speak', image: 'L01/beatriz_mateus', card: { title: 'Role card', lines: ['Name: Mateus', 'Class: 2'] },
         steps: [
           { speaker: 'Partner', prompt: 'Hi! What’s your name?', model: 'I’m Mateus. Nice to meet you.', options: ['I’m Mateus. Nice to meet you.', 'I’m Alex. Nice to meet you.', 'You’re Mateus.'] },
@@ -238,7 +238,7 @@ export const lesson01: LessonSeed = {
     {
       slug: 'balcao-boas-vindas', title: 'Welcome Desk', stage: 'practice', slides: '30–31',
       instructions_en: 'Listen and complete the badge.', instructions_pt: 'Ouve e completa o crachá.',
-      content: {
+      content: { block: 'Speaking',
         type: 'form', image: 'L01/nia_mateus', title: 'NAME BADGE', host: 'Nia', guest: 'Mateus',
         steps: [
           { ask: { s: 'Nia', t: 'Hello! What’s your name?' }, reply: { s: 'Mateus', t: 'I’m Mateus.' }, field: { key: 'first', label: 'FIRST NAME', answer: ['Mateus'], kind: 'comprehension' } },
@@ -255,7 +255,7 @@ export const lesson01: LessonSeed = {
     {
       slug: 'revisao', title: 'Words and useful phrases', stage: 'review', slides: '32–35',
       instructions_en: 'Words and phrases.', instructions_pt: 'Palavras e expressões.',
-      content: {
+      content: { block: 'Review',
         type: 'review', groups: [
           { title: 'Words', items: ['name', 'first name', 'name badge', 'class', 'reception', 'corridor', 'classroom'] },
           { title: 'Hello and names', items: ['Hi! / Good morning.', 'What’s your name?', 'I’m ____. / My name’s ____.', 'Nice to meet you. / Nice to meet you, too.'] },
@@ -267,12 +267,12 @@ export const lesson01: LessonSeed = {
     {
       slug: 'i-can', title: 'I can…', stage: 'review', slides: '36',
       instructions_en: 'What can you do?', instructions_pt: 'O que já consegues fazer?',
-      content: { type: 'checklist', image: 'L01/blank_badge', items: ['I can say hello.', 'I can say my name.', 'I can ask a name.', 'I can check my class.'] },
+      content: { block: 'Review', type: 'checklist', image: 'L01/blank_badge', items: ['I can say hello.', 'I can say my name.', 'I can ask a name.', 'I can check my class.'] },
     },
     {
       slug: 'depois-aula', title: 'After class', stage: 'review', slides: '37',
       instructions_en: 'Make your badge.', instructions_pt: 'Faz o teu crachá.',
-      content: {
+      content: { block: 'Review',
         type: 'write', image: 'L01/after_class',
         fields: [{ label: 'First name', prefix: 'Hi, I’m', placeholder: 'your name' }, { label: 'Class', prefix: 'I’m in Class', placeholder: 'One / Two' }],
         model: ['Hi, I’m Alex. I’m in Class Two.'],

@@ -3,7 +3,7 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
 import { q, q1, tx } from '@/lib/db';
-import { requireUser, canManageClass } from '@/lib/authz';
+import { requireUser, canManageClass, teacherHasStudent } from '@/lib/authz';
 import { audit } from '@/lib/audit';
 import { notify, notifyAndEmail } from '@/lib/notify';
 import { sendTemplate } from '@/lib/email';
@@ -352,4 +352,15 @@ export async function setPilot(fd: FormData) {
   await q("UPDATE users SET prefs = prefs || jsonb_build_object('pilot', $2::boolean), updated_at=now() WHERE id=$1 AND role='student'", [id, on]);
   await audit(u.id, 'user.pilot', 'user', id, { pilot: on });
   revalidatePath('/admin/utilizadores');
+}
+
+/* ---------- Desbloqueio manual de uma aula (professor da turma / coordenação) ---------- */
+export async function unlockLessonAction(fd: FormData) {
+  const u = await requireUser(['teacher', 'admin', 'coordinator']);
+  const student = String(fd.get('student') ?? ''); const lesson = String(fd.get('lesson') ?? ''); const back = String(fd.get('back') ?? '/professor');
+  if (!/^[0-9a-f-]{36}$/.test(student) || !/^[0-9a-f-]{36}$/.test(lesson)) return;
+  if (u.role === 'teacher' && !(await teacherHasStudent(u.id, student))) return;
+  await q('INSERT INTO lesson_unlocks(user_id, lesson_id, unlocked_by) VALUES ($1,$2,$3) ON CONFLICT DO NOTHING', [student, lesson, u.id]);
+  await audit(u.id, 'lesson.unlock', 'lesson', lesson, { student });
+  revalidatePath(back.startsWith('/') ? back : '/professor');
 }

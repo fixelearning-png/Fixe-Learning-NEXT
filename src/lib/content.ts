@@ -26,6 +26,8 @@ export function mediaRefs(content: unknown): string[] {
         if ((k === 'image' || k === 'flag') && typeof v === 'string') out.add(`img:${v}`);
         else if (k === 'audio' && typeof v === 'string') out.add(`audio:${v}`);
         else if (k === 'video' && typeof v === 'string') out.add(`video:${v}`);
+        else if (k === 'pics' && Array.isArray(v)) v.forEach((x) => typeof x === 'string' && out.add(`img:${x}`));
+        else if (k === 'optionImages' && v && typeof v === 'object') Object.values(v).forEach((x) => typeof x === 'string' && out.add(`img:${x}`));
         else walk(v);
       }
     }
@@ -92,6 +94,18 @@ export function clientActivities(acts: ActivityView[], progress: Record<string, 
 }
 
 /** Cursos e unidades com aulas visíveis para o utilizador e respectivo progresso. */
+/** Nota mínima para desbloquear a aula seguinte. */
+export const PASS_MARK = 70;
+
+/** A aula está bloqueada para este aluno? (percurso sequencial com 70%) */
+export async function lessonLocked(user: User, lessonId: string): Promise<boolean> {
+  if (user.role !== 'student') return false;
+  const c = await q1<{ slug: string }>('SELECT c.slug FROM lessons l JOIN units un ON un.id=l.unit_id JOIN courses c ON c.id=un.course_id WHERE l.id=$1', [lessonId]);
+  if (!c) return false;
+  const o = await courseOutline(user, c.slug);
+  return !!o?.lessons.find((l: any) => l.id === lessonId)?.locked;
+}
+
 export async function courseOutline(user: User, courseSlug: string) {
   const course = await q1<any>('SELECT c.*, p.title_en AS programme, p.title_pt AS programme_pt FROM courses c JOIN programmes p ON p.id=c.programme_id WHERE c.slug=$1', [courseSlug]);
   if (!course) return null;
@@ -104,8 +118,21 @@ export async function courseOutline(user: User, courseSlug: string) {
             (SELECT updated_at FROM lesson_progress lp WHERE lp.lesson_id=l.id AND lp.user_id=$2) AS last_seen,
             (SELECT round(100.0 * count(*) FILTER (WHERE r.value->>'c' = 'true') / nullif(count(*) FILTER (WHERE r.value->>'c' IN ('true','false')), 0))
                FROM activity_progress p JOIN activities a ON a.id=p.activity_id AND a.required, jsonb_each(coalesce(p.state->'results','{}'::jsonb)) r
-              WHERE a.lesson_id=l.id AND p.user_id=$2)::int AS score
+              WHERE a.lesson_id=l.id AND p.user_id=$2)::int AS score,
+            (SELECT round(100.0 * count(*) FILTER (WHERE r.value->>'c' = 'true' OR p.state->'retry'->r.key->>'c' = 'true') / nullif(count(*) FILTER (WHERE r.value->>'c' IN ('true','false')), 0))
+               FROM activity_progress p JOIN activities a ON a.id=p.activity_id AND a.required, jsonb_each(coalesce(p.state->'results','{}'::jsonb)) r
+              WHERE a.lesson_id=l.id AND p.user_id=$2)::int AS unlock_score,
+            EXISTS (SELECT 1 FROM lesson_unlocks x WHERE x.lesson_id=l.id AND x.user_id=$2) AS manual_unlock
        FROM lessons l JOIN units un ON un.id=l.unit_id
       WHERE un.course_id=$1 AND l.status = ANY($3::text[]) ORDER BY un.position, l.position`, [course.id, user.id, statuses]);
+  // Percurso sequencial: a aula seguinte abre quando a anterior está concluída com pelo menos PASS_MARK %
+  // (contam as correcções feitas em «Practise my mistakes»), ou quando o professor a desbloqueia.
+  let open = true;
+  for (const l of lessons) {
+    l.complete = l.required_total > 0 && l.required_done >= l.required_total;
+    l.passed = l.complete && (l.unlock_score ?? 100) >= PASS_MARK;
+    l.locked = user.role === 'student' && !open && !l.manual_unlock;
+    open = !!l.passed;
+  }
   return { course, lessons };
 }
