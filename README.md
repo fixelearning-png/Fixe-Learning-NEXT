@@ -81,3 +81,10 @@ Os e-mails (verificação, recuperação, notificações) ficam na tabela `email
 - Conteúdos: cada campo de texto tem `*_en` (mostrado) e `*_pt` (tradução). Instruções das actividades: `instructions_en` + `instructions_pt` (migração 002).
 - Dicionário da interface: `src/lib/i18n/pt.ts`. Para outra língua: acrescentar o código em `src/lib/i18n.ts` e um dicionário.
 - Leitor: actividades concluem-se automaticamente quando o requisito é cumprido; o botão «Next» fica laranja quando a actividade está feita; a lista de actividades recolhe/abre com ☰ / ⟨ (gaveta no telemóvel); letra dos conteúdos maior.
+
+## Leitor estilo Duolingo (cartões)
+- `src/lib/cards.ts` converte cada actividade numa sequência de cartões curtos (uma pergunta por ecrã). As respostas ficam no servidor; cada toque é verificado em `/api/progress` (acção `check`).
+- Escolha: o botão escolhido fica verde (certo) ou vermelho (errado) e o certo fica verde; avança sozinho (≈1,3 s certo, ≈2,8 s errado). No fim da actividade passa à seguinte automaticamente.
+- Escrita: o aluno escreve a frase (ex.: «Hi, I am Carlos»); a aplicação aceita variações e, se estiver errada, mostra a forma certa com o nome do aluno.
+- Diálogos: ouvir (as falas aparecem com o áudio) e depois escolher cada fala da personagem.
+- Ouvir e repetir: toca, pausa para repetir e avança sozinho.

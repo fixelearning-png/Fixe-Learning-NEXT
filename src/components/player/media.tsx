@@ -25,21 +25,25 @@ export function AudioProvider({ children, lowData }: { children: React.ReactNode
     const d = done.current; done.current = null; d?.();
   }, []);
 
-  useEffect(() => {
-    const a = new Audio();
-    a.preload = 'metadata'; // só descarrega quando há src (poupança de dados)
-    ref.current = a;
-    const onTime = () => { if (endAt.current !== null && a.currentTime >= endAt.current) { a.pause(); finish(); } };
-    a.addEventListener('timeupdate', onTime);
-    a.addEventListener('ended', finish);
-    a.addEventListener('error', finish);
-    return () => { a.pause(); a.removeEventListener('timeupdate', onTime); a.removeEventListener('ended', finish); };
+  // O elemento é criado a pedido: os cartões filhos podem pedir áudio antes de este efeito correr.
+  const listeners = useRef(false);
+  const el = useCallback(() => {
+    if (!ref.current) { const a = new Audio(); a.preload = 'metadata'; ref.current = a; }
+    const a = ref.current;
+    if (!listeners.current) {
+      listeners.current = true;
+      a.addEventListener('timeupdate', () => { if (endAt.current !== null && a.currentTime >= endAt.current) { a.pause(); finish(); } });
+      a.addEventListener('ended', finish);
+      a.addEventListener('error', finish);
+    }
+    return a;
   }, [finish]);
+  useEffect(() => () => { ref.current?.pause(); }, []);
 
   const stop = useCallback(() => { ref.current?.pause(); finish(); }, [finish]);
 
   const play = useCallback((m: MediaInfo, cue?: number | { start: number; end: number }) => {
-    const a = ref.current!;
+    const a = el();
     a.pause(); finish();
     const src = lowData && m.low ? m.low : m.url.split('?')[0];
     const seg = typeof cue === 'number' ? m.cues?.[cue] : cue;
@@ -53,7 +57,7 @@ export function AudioProvider({ children, lowData }: { children: React.ReactNode
       if (!a.src.endsWith(src)) { a.src = src; a.addEventListener('loadedmetadata', start, { once: true }); a.load(); }
       else start();
     });
-  }, [finish, lowData]);
+  }, [finish, lowData, el]);
 
   return <AudioCtx.Provider value={{ play, stop, playing, lowData }}>{children}</AudioCtx.Provider>;
 }
@@ -109,7 +113,7 @@ export function VideoPlayer({ m, onEnded }: { m?: MediaInfo; onEnded?: () => voi
           src={lowData && m.low ? m.low : m.url}
           onLoadedMetadata={() => { if (resumeAt && ref.current) ref.current.currentTime = resumeAt; }}
           onPlay={() => { setResumeAt(null); send('start'); }}
-          onPause={() => send('pause')}
+          onPause={() => { if (ref.current) send('pause'); }}
           onEnded={() => { send('end'); onEnded?.(); }}
           onTimeUpdate={() => { const v = ref.current!; if (Math.abs(v.currentTime - last.current) > 5) { last.current = v.currentTime; send('progress'); } }}>
           {m.captions && <track kind="captions" src={m.captions} srcLang="en-GB" label="English" default />}

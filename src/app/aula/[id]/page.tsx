@@ -1,9 +1,10 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { requireUser, canAccessLesson } from '@/lib/authz';
-import { clientActivities, lessonActivities, lessonContext, mediaRefs, progressFor, resolveMedia } from '@/lib/content';
+import { lessonActivities, lessonContext, mediaRefs, progressFor, resolveMedia } from '@/lib/content';
 import { q1 } from '@/lib/db';
 import Player from '@/components/player/Player';
+import { buildCards, publicCard } from '@/lib/cards';
 import { Tr } from '@/components/i18n';
 
 export const dynamic = 'force-dynamic';
@@ -42,7 +43,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   return (
     <Player
       lesson={{ id, code: lesson.code, title: lesson.title, kind: lesson.kind, status: lesson.status, course_title: `${lesson.course_title} ${lesson.level}`, unit_title: lesson.unit_title, review_note: lesson.review_note }}
-      activities={clientActivities(acts, pr.map) as any}
+      activities={acts.map((x) => ({ id: x.id, slug: x.slug, type: x.type, title: x.title, stage: x.stage, instructions_en: x.instructions_en, instructions_pt: x.instructions_pt, required: x.required, scored: x.scored, cards: buildCards(x, media).map(publicCard) }))}
       media={media}
       progress={pr.map}
       startSlug={a ?? lastSlug}

@@ -6,10 +6,14 @@ import { grade } from '@/lib/grading';
 import { jsonError, sameOrigin } from '@/lib/api';
 import { learningEvent } from '@/lib/audit';
 import { notifyAndEmail } from '@/lib/notify';
+import { buildCards, checkCard } from '@/lib/cards';
+import { mediaRefs, resolveMedia } from '@/lib/content';
 
 const body = z.object({
   activityId: z.string().uuid(),
-  action: z.enum(['visit', 'save', 'complete', 'submit']),
+  action: z.enum(['visit', 'save', 'complete', 'submit', 'check']),
+  cardId: z.string().max(120).optional(),
+  answer: z.any().optional(),
   state: z.record(z.any()).optional(),
   answers: z.record(z.any()).optional(),
 });
@@ -20,7 +24,7 @@ export async function POST(req: Request) {
     const u = await apiUser();
     const b = body.parse(await req.json());
     if (b.state && JSON.stringify(b.state).length > 20000) return NextResponse.json({ error: 'State too large' }, { status: 413 });
-    const a = await q1<any>('SELECT id, lesson_id, type, scored, required, content, version FROM activities WHERE id=$1 AND status=\'published\'', [b.activityId]);
+    const a = await q1<any>('SELECT id, slug, lesson_id, type, scored, required, content, version FROM activities WHERE id=$1 AND status=\'published\'', [b.activityId]);
     if (!a) return NextResponse.json({ error: 'Activity not found' }, { status: 404 });
     if (!(await canAccessLesson(u, a.lesson_id))) return NextResponse.json({ error: 'No access to this lesson' }, { status: 403 });
 
@@ -33,6 +37,13 @@ export async function POST(req: Request) {
            updated_at = now()`, [u.id, a.id, status, state ? JSON.stringify(state) : null, a.version]);
 
     let result: any = { ok: true };
+    if (b.action === 'check') {
+      // Verificação de uma resposta (um cartão): a resposta certa só sai do servidor depois da tentativa.
+      const media = await resolveMedia(mediaRefs(a.content), u.id);
+      const card = buildCards(a, media).find((c) => c.id === b.cardId);
+      if (!card) return NextResponse.json({ error: 'Activity not found' }, { status: 404 });
+      return NextResponse.json(checkCard(card, b.answer));
+    }
     if (b.action === 'visit') {
       await upsert(null, null);
       await q(`INSERT INTO lesson_progress(user_id, lesson_id, last_activity_id) VALUES ($1,$2,$3)

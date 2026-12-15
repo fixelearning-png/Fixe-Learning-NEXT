@@ -62,7 +62,7 @@ export type ActivityContent =
       type: 'speak';
       image?: string;
       card?: { title: string; lines: string[]; image?: string };
-      steps: { prompt: string; prompt_pt?: string; speaker?: string; audio?: string; cue?: number; model: string; you?: string }[];
+      steps: { prompt: string; prompt_pt?: string; options?: string[]; info?: boolean; label?: string; speaker?: string; audio?: string; cue?: number; model: string; you?: string }[];
       note_en?: string; note_pt?: string;
     }
   | { type: 'video'; video: string; task_en: string; task_pt: string; questions: ChoiceItem[]; captionsNote_en?: string; captionsNote_pt?: string }

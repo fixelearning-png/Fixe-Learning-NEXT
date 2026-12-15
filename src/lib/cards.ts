@@ -1,0 +1,251 @@
+// Motor de «cartões»: cada actividade é dividida em ecrãs curtos, um de cada vez (estilo Duolingo).
+// Puro e determinístico: o servidor compila os cartões, retira as respostas antes de os enviar ao navegador
+// e volta a compilá-los para verificar cada resposta (as respostas nunca saem do servidor antes da tentativa).
+import type { ActivityContent, Line } from './content-types';
+import { norm, normSpelling } from './grading';
+
+type MediaLike = Record<string, { cues?: { start: number; end: number; text: string }[] } | undefined>;
+
+export type Bubble = { s?: string; t: string; t_pt?: string; audio?: string; cue?: number; you?: boolean };
+export type Option = { label: string; image?: string; reply?: string };
+export type Card = {
+  id: string;
+  kind: 'info' | 'choice' | 'type' | 'listen' | 'video' | 'prompt' | 'checklist';
+  key?: string; // chave da resposta nas actividades pontuadas (para a submissão final)
+  title?: string;
+  text?: string; text_pt?: string;
+  image?: string;
+  card?: { title: string; lines: string[] };
+  goals?: string[];
+  rows?: string[]; note?: string; table?: { head: string[]; rows: string[][] };
+  passage?: { image?: string; lines: string[] }[];
+  bubbles?: Bubble[]; // contexto (falas) mostrado por cima da pergunta
+  progressive?: boolean; // diálogo: as falas aparecem enquanto o áudio toca
+  prompt?: string; prompt_pt?: string;
+  gap?: { before: string; after: string };
+  big?: string; sub?: string; // palavra grande (números, países)
+  audio?: string; cue?: number; autoplay?: boolean;
+  video?: string;
+  options?: Option[]; multi?: boolean;
+  input?: { label: string; placeholder?: string; prefix?: string; kind?: 'number' | 'spelling' | 'text' };
+  items?: string[]; timer?: number;
+  model?: string; // forma-modelo mostrada depois (cartões de produção / prompt)
+  after?: { audio?: string; cue?: number }; // áudio do modelo depois de responder
+  // --- só no servidor (retirado antes de enviar) ---
+  answer?: string | string[];
+  accept?: string[]; spelling?: boolean; pattern?: string; fix?: string; free?: boolean;
+  explain?: string; explain_pt?: string;
+};
+export type CheckResult = { correct: boolean; expected: string; explain?: string; explain_pt?: string; fixed?: string };
+
+const NAMES = ['Alex', 'Mia', 'Teacher Carlos', 'Nia', 'Beatriz', 'Mateus'];
+const hash = (s: string) => { let h = 2166136261; for (const ch of s) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return h >>> 0; };
+/** Baralha de forma estável (igual no servidor e no cliente). */
+export function shuffle<T>(arr: T[], seed: string): T[] {
+  const a = [...arr]; let h = hash(seed);
+  for (let i = a.length - 1; i > 0; i--) { h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; const j = h % (i + 1); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+const uniq = (a: string[]) => [...new Set(a)];
+function pickDistractors(answer: string, pool: string[], n: number, seed: string) {
+  return shuffle(uniq(pool.filter((p) => norm(p) !== norm(answer))), seed).slice(0, n);
+}
+const opts = (answer: string, distractors: string[], seed: string): Option[] => shuffle([answer, ...distractors], seed).map((label) => ({ label }));
+const splitLine = (t: string): Line => { const i = t.indexOf(': '); return i > 0 ? { s: t.slice(0, i), t: t.slice(i + 2) } : { s: '', t }; };
+
+/** Soletração errada plausível: troca duas letras ou uma vogal. */
+function misspell(word: string, k: number): string {
+  const w = word.toUpperCase().split('');
+  if (k === 0 && w.length > 2) { const i = 1 + (hash(word) % (w.length - 2)); [w[i], w[i + 1]] = [w[i + 1], w[i]]; }
+  else { const V = 'AEIOU'; const i = w.findIndex((c, j) => j > 0 && V.includes(c)); if (i > 0) w[i] = V[(V.indexOf(w[i]) + 1 + k) % 5]; else w.push(w[w.length - 1]); }
+  return w.join(' – ');
+}
+const spelled = (word: string) => word.toUpperCase().split('').join(' – ');
+
+/** Converte o modelo «Hi! I’m ___.» numa expressão que aceita qualquer nome, com «I am» = «I’m». */
+function templatePattern(tpl: string) {
+  const core = norm(tpl).replace(/[!.?,]/g, ' ').replace(/\s+/g, ' ').trim().replace(/^(hi|hello) /, '');
+  const esc = core.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/_+/g, '([a-zà-ÿ\'-]+( [a-zà-ÿ\'-]+)?)').replace(/i'm/g, "(i'm|i am|im)").replace(/ /g, '[ ,]*');
+  const greet = '((hi|hello|good morning)[ ,]*)?';
+  return `^${greet}${esc}( and you)?$`;
+}
+const cap = (s: string) => s.replace(/(^|\s)([a-zà-ÿ])/g, (_, a, b) => a + b.toUpperCase());
+
+export function buildCards(act: { slug: string; content: ActivityContent; title?: string }, media: MediaLike): Card[] {
+  const c = act.content as any;
+  const id = (x: string | number) => `${act.slug}:${x}`;
+  const cues = (a?: string) => (a ? media[`audio:${a}`]?.cues ?? [] : []);
+  const out: Card[] = [];
+  switch (c.type) {
+    case 'intro':
+      out.push({ id: id('intro'), kind: 'info', image: c.image, title: c.heading, goals: c.objectives_en });
+      break;
+    case 'reveal':
+      c.steps.forEach((s: any, i: number) => {
+        const names = c.steps.every((x: any) => NAMES.includes(x.answer));
+        const pool = uniq([...c.steps.map((x: any) => x.answer), ...(names ? NAMES : [])]);
+        out.push({ id: id(i), kind: 'choice', image: s.image, prompt: s.question, options: opts(s.answer, pickDistractors(s.answer, pool, 2, id(i)), id(i) + 'o'), answer: s.answer, model: s.model, audio: s.audio, cue: s.cue });
+      });
+      break;
+    case 'speak':
+      c.steps.forEach((s: any, i: number) => {
+        const bubble: Bubble = { s: s.speaker, t: s.prompt, t_pt: s.prompt_pt, audio: s.audio, cue: s.cue };
+        const ctx = s.speaker === 'You' || s.speaker === 'Report' ? [] : [bubble];
+        const base = { id: id(i), image: i === 0 ? c.image : c.image, card: c.card };
+        if (s.info) out.push({ ...base, kind: 'info', bubbles: [bubble] });
+        else if (s.options) out.push({ ...base, kind: 'choice', bubbles: ctx, prompt: ctx.length ? undefined : s.prompt, prompt_pt: s.prompt_pt, options: shuffle(s.options as string[], id(i)).map((label) => ({ label })), answer: s.options[0], audio: ctx.length ? undefined : s.audio });
+        else if (s.you) out.push({ ...base, kind: 'type', bubbles: ctx, input: { label: s.label ?? 'Your name', placeholder: s.you.replace(/_+\.?/g, '…') }, pattern: templatePattern(s.you), fix: s.you, model: s.model });
+        else out.push({ ...base, kind: 'prompt', bubbles: [bubble], model: s.model });
+      });
+      break;
+    case 'video':
+      out.push({ id: id('video'), kind: 'video', video: c.video });
+      c.questions.forEach((q: any) => {
+        if (q.multi) out.push({ id: id(q.id), key: q.id, kind: 'choice', multi: true, prompt: q.prompt, prompt_pt: q.prompt_pt, image: q.image, options: q.options.map((label: string) => ({ label })), answer: q.answer, explain: q.explain, explain_pt: q.explain_pt });
+        else out.push({ id: id(q.id), key: q.id, kind: 'choice', prompt: q.prompt, prompt_pt: q.prompt_pt, image: q.image, options: q.options.map((label: string) => ({ label })), answer: q.answer, explain: q.explain, explain_pt: q.explain_pt });
+      });
+      break;
+    case 'choice':
+      c.items.forEach((it: any, i: number) => out.push({
+        id: id(it.id), key: c.feedbackOnly ? undefined : it.id, kind: 'choice', multi: it.multi, prompt: it.prompt, prompt_pt: it.prompt_pt,
+        image: it.image ?? (i === 0 || c.feedbackOnly ? c.image : undefined) ?? c.image, audio: it.audio ?? c.audio, cue: it.cue,
+        passage: c.passage,
+        options: it.options.map((label: string) => ({ label })), answer: it.answer, explain: it.explain, explain_pt: it.explain_pt,
+      }));
+      break;
+    case 'gapfill':
+      c.items.forEach((it: any) => {
+        const pool: string[] = it.options ?? c.bank ?? [];
+        out.push({ id: id(it.id), key: it.id, kind: pool.length ? 'choice' : 'type', image: it.image, bubbles: it.speaker ? undefined : undefined, prompt: it.speaker,
+          gap: { before: it.before, after: it.after }, options: pool.length ? shuffle(pool, id(it.id)).map((label) => ({ label })) : undefined,
+          input: pool.length ? undefined : { label: 'Answer' }, answer: it.answer[0], accept: it.answer });
+      });
+      break;
+    case 'typed':
+      c.items.forEach((it: any, i: number) => out.push({
+        id: id(it.id), key: it.id, kind: 'type', image: c.image, prompt: /^[a-e]\.$/.test(it.prompt) ? undefined : it.prompt,
+        audio: it.audio ?? (i === 0 ? c.audio : undefined), cue: it.cue, autoplay: !!it.audio || typeof it.cue === 'number',
+        input: { label: it.kind === 'number' ? 'Number' : it.kind === 'spelling' ? 'Spelling' : 'Answer', placeholder: it.placeholder, kind: it.kind === 'number' ? 'number' : 'text' },
+        answer: it.answer[0], accept: it.answer, spelling: it.kind === 'spelling',
+      }));
+      break;
+    case 'listen_repeat': {
+      const q = cues(c.audio);
+      if (c.words) c.words.forEach((w: any) => out.push({ id: id(`w${w.cue}`), kind: 'listen', big: w.label, sub: w.sub, audio: c.audio, cue: w.cue, autoplay: true }));
+      else if (q.length) q.forEach((x, i) => { const l = splitLine(x.text); out.push({ id: id(i), kind: 'listen', image: c.image, bubbles: [{ s: l.s, t: l.t, audio: c.audio, cue: i }], audio: c.audio, cue: i, autoplay: true }); });
+      else out.push({ id: id('l'), kind: 'info', image: c.image, audio: c.audio, text: c.tip_en, text_pt: c.tip_pt });
+      break;
+    }
+    case 'dialogue': {
+      const q = cues(c.audio);
+      const lines: Bubble[] = q.length ? q.map((x, i) => ({ ...splitLine(x.text), audio: c.audio, cue: i })) : (c.lines ?? []).map((l: Line) => ({ ...l }));
+      if (c.check) out.push({ id: id('check'), kind: 'choice', image: c.image, audio: c.audio, prompt: c.check.prompt, options: c.check.options.map((label: string) => ({ label })), answer: c.check.answer });
+      out.push({ id: id('listen'), kind: 'info', image: c.image, bubbles: lines, progressive: true, audio: c.audio });
+      if (c.roleplay) {
+        const texts = lines.map((l) => l.t);
+        lines.forEach((l, i) => {
+          if (!l.s) return;
+          const prev = i > 0 ? [lines[i - 1]] : [];
+          out.push({ id: id(`r${i}`), kind: 'choice', image: c.image, bubbles: prev, prompt: `${l.s}:`, options: opts(l.t, pickDistractors(l.t, texts, 2, id(`r${i}`)), id(`r${i}o`)), answer: l.t, after: { audio: l.audio, cue: l.cue } });
+        });
+      }
+      break;
+    }
+    case 'grammar':
+      if (c.table) out.push({ id: id('table'), kind: 'info', table: c.table });
+      (c.panels ?? []).forEach((p: any, i: number) => out.push({ id: id(`p${i}`), kind: 'info', title: p.title, rows: p.rows, note: p.note }));
+      if (c.example) out.push({ id: id('ex'), kind: 'info', bubbles: c.example, note: c.rule });
+      else if (c.rule && out.length) out[out.length - 1].note = [out[out.length - 1].note, c.rule].filter(Boolean).join(' · ');
+      break;
+    case 'flashcards': {
+      const backs = c.cards.map((k: any) => k.back);
+      c.cards.forEach((k: any, i: number) => out.push({ id: id(i), kind: 'choice', image: k.image, big: k.front, sub: k.label, prompt: 'Nationality?', options: opts(k.back, pickDistractors(k.back, backs, 2, id(i)), id(`${i}o`)), answer: k.back, after: { audio: c.audio, cue: k.cue } }));
+      break;
+    }
+    case 'form': {
+      let pending: Bubble[] = [];
+      c.steps.forEach((s: any, i: number) => {
+        const b: Bubble[] = [...pending, { ...s.ask }, { ...s.reply }];
+        if (!s.field) { pending = b; return; }
+        pending = [];
+        out.push({ id: id(s.field.key), key: s.field.key, kind: 'type', image: i === 0 ? c.image : undefined, bubbles: b, progressive: true,
+          input: { label: cap(s.field.label.toLowerCase()), kind: s.field.kind === 'spelling' ? 'spelling' : 'text' }, card: undefined,
+          answer: s.field.answer[0], accept: s.field.answer, spelling: s.field.kind === 'spelling' });
+      });
+      if (c.swap && c.swap.questions.length > 1) {
+        const models = c.swap.questions.map((x: any) => x.model);
+        c.swap.questions.forEach((x: any, i: number) => out.push({ id: id(`swap${i}`), kind: 'choice', image: i === 0 ? c.swap.card.image : undefined,
+          card: i === 0 ? undefined : undefined, bubbles: [{ s: c.host, t: x.t, audio: x.audio, cue: x.cue }], prompt: 'You:',
+          options: opts(x.model, pickDistractors(x.model, models, 2, id(`swap${i}`)), id(`swap${i}o`)), answer: x.model }));
+      }
+      break;
+    }
+    case 'spell_cards':
+      out.push({ id: id('model'), kind: 'info', bubbles: c.model.map((l: Line) => ({ s: `Student ${l.s}`, t: l.t })) });
+      c.cards.forEach((k: any, i: number) => {
+        const right = spelled(k.surname);
+        out.push({ id: id(`c${i}`), kind: 'choice', image: k.image, bubbles: [{ s: 'Host', t: 'How do you spell your surname?', audio: c.askAudio?.audio, cue: c.askAudio?.cues?.[0] }],
+          prompt: 'You:', options: opts(right, [misspell(k.surname, 0), misspell(k.surname, 1)], id(`c${i}o`)), answer: right });
+      });
+      if (c.hostTask) out.push({ id: id('host'), key: 'host', kind: 'type', prompt: c.hostTask.prompt, prompt_pt: c.hostTask.prompt_pt, audio: c.hostTask.audio, cue: c.hostTask.cue, autoplay: true,
+        input: { label: 'Surname', kind: 'spelling' }, answer: c.hostTask.answer[0], accept: c.hostTask.answer, spelling: true });
+      break;
+    case 'speaking_cards':
+      c.cards.forEach((k: any, i: number) => k.questions.forEach((qq: string, j: number) => out.push({ id: id(`${i}-${j}`), kind: 'prompt', big: qq, sub: `${k.heading} · ${k.student}`, model: k.models[j] })));
+      break;
+    case 'checklist':
+      out.push({ id: id('check'), kind: 'checklist', image: c.image, items: c.items, timer: c.timer_s });
+      break;
+    case 'review':
+      c.groups.forEach((g: any, i: number) => out.push({ id: id(i), kind: 'info', title: g.title, rows: g.items }));
+      break;
+    case 'guess':
+      out.push({ id: id('guess'), kind: 'choice', image: c.image, prompt: `Ask ${c.character}: Are you …?`, prompt_pt: c.question_pt,
+        options: c.options.map((o: any) => ({ label: `Are you ${o.label}?`, image: o.image, reply: o.label === c.secret ? 'Yes, I am.' : `No, I’m not. I’m from ${c.options.find((x: any) => x.label === c.secret)?.country}.` })),
+        answer: `Are you ${c.secret}?` });
+      break;
+    case 'write':
+      c.fields.forEach((f: any, i: number) => out.push({ id: id(i), kind: 'type', image: i === 0 ? c.image : undefined, input: { label: f.label, placeholder: f.placeholder, prefix: f.prefix },
+        free: true, model: i === c.fields.length - 1 ? c.model.join(' ') : undefined }));
+      break;
+  }
+  return out;
+}
+
+const PRIVATE: (keyof Card)[] = ['answer', 'accept', 'spelling', 'pattern', 'fix', 'free', 'explain', 'explain_pt'];
+/** Cartão sem respostas, para o navegador. */
+export function publicCard(card: Card): Card {
+  const c = { ...card };
+  for (const k of PRIVATE) delete c[k];
+  return c;
+}
+
+export function checkCard(card: Card, given: unknown): CheckResult {
+  const exp = Array.isArray(card.answer) ? card.answer.join(', ') : card.answer ?? card.model ?? '';
+  const base = { explain: card.explain, explain_pt: card.explain_pt };
+  if (card.kind === 'choice') {
+    if (card.multi) {
+      const a = (Array.isArray(card.answer) ? card.answer : [card.answer]).map(norm).sort();
+      const g = (Array.isArray(given) ? given : []).map(norm).sort();
+      return { correct: JSON.stringify(a) === JSON.stringify(g), expected: exp, ...base };
+    }
+    return { correct: norm(given) === norm(card.answer), expected: exp, ...base };
+  }
+  if (card.kind === 'type') {
+    const g = String(given ?? '').trim();
+    if (card.free) return { correct: g.length > 0, expected: card.model ?? '' };
+    if (card.pattern) {
+      const n = norm(g).replace(/[!.?,]/g, ' ').replace(/\s+/g, ' ').trim();
+      if (new RegExp(card.pattern).test(n)) return { correct: true, expected: '' };
+      // Correcção automática: usa a palavra que o aluno escreveu (o nome) no modelo certo.
+      const words = g.replace(/[!.?,]/g, ' ').trim().split(/\s+/);
+      const k = words.findIndex((w) => /^(am|i['’]m|im|is|from)$/i.test(w));
+      const name = cap(words.slice(k >= 0 ? k + 1 : Math.max(0, words.length - 2)).filter((w) => !/^(hi|hello|my|name|i)$/i.test(w)).join(' ').toLowerCase()) || '…';
+      return { correct: false, expected: (card.fix ?? '').replace(/_+/g, name), fixed: (card.fix ?? '').replace(/_+/g, name) };
+    }
+    const acc = card.accept ?? [String(card.answer ?? '')];
+    const ok = card.spelling ? acc.some((a) => normSpelling(a) === normSpelling(g)) : acc.some((a) => norm(a).replace(/[.!?,]/g, '') === norm(g).replace(/[.!?,]/g, ''));
+    return { correct: ok, expected: String(card.answer ?? ''), ...base };
+  }
+  return { correct: true, expected: '' };
+}

@@ -25,7 +25,7 @@ export const lesson02: LessonSeed = {
     },
     {
       slug: 'classroom-two', title: 'Classroom Two', stage: 'context', slides: '2 (transcrição 49)',
-      instructions_en: 'Look and listen. Answer the question, then read and repeat.', instructions_pt: 'Observa e ouve. Responde à pergunta e depois lê e repete.',
+      instructions_en: 'Listen and choose.', instructions_pt: 'Ouve e escolhe.',
       content: {
         type: 'dialogue', audio: 'L02_A02A', image: 'L02/classroom_two', roleplay: false,
         check: { id: 'last', prompt: 'What is Teacher Carlos’s last question?', options: ['What’s your name?', 'Where are you from?', 'Are you in Class Two?'], answer: 'Where are you from?' },
@@ -33,18 +33,18 @@ export const lesson02: LessonSeed = {
     },
     {
       slug: 'hello-again', title: 'Hello again', stage: 'practice', slides: '3',
-      instructions_en: 'Review “I am / you are”. Answer Teacher Carlos.', instructions_pt: 'Revisão de «I am / you are». Responde ao Teacher Carlos.',
+      instructions_en: 'Answer Teacher Carlos.', instructions_pt: 'Responde ao Teacher Carlos.',
       content: {
         type: 'speak', image: 'L02/alex_mia_scene',
         steps: [
-          { speaker: 'Teacher Carlos', prompt: 'Good morning! Come in, please. What’s your name?', audio: 'L02_A02A', cue: 0, model: 'Hi! I’m ____. Nice to meet you!', you: 'I’m ___.' },
-          { speaker: 'Teacher Carlos', prompt: 'Nice to meet you. I’m Carlos. Where are you from?', audio: 'L02_A02A', cue: 3, model: 'Where are you from? — é a pergunta de hoje. Vê o vídeo para descobrir a resposta.' },
+          { speaker: 'Teacher Carlos', prompt: 'Good morning! Come in, please. What’s your name?', audio: 'L02_A02A', cue: 0, model: 'Hi! I’m ____. Nice to meet you!', you: 'I’m ___.', label: 'Your name' },
+          { speaker: 'Teacher Carlos', prompt: 'Nice to meet you. I’m Carlos. Where are you from?', audio: 'L02_A02A', cue: 3, model: 'Where are you from?', info: true },
         ],
       },
     },
     {
       slug: 'video-onde', title: 'Where are they?', stage: 'comprehension', slides: '4',
-      instructions_en: 'Watch the video. Where are they?', instructions_pt: 'Vê o vídeo. Onde estão?',
+      instructions_en: 'Watch. Where are they?', instructions_pt: 'Vê. Onde estão?',
       content: {
         type: 'video', video: 'L02_Where_Are_You_From', task_en: 'First viewing: the place.', task_pt: 'Primeira visualização: o lugar.',
         questions: [{ id: 'place', prompt: 'Where are they?', options: ['reception', 'classroom'], answer: 'classroom', explain: 'Classroom Two — the board says “Where are you from?”.', explain_pt: 'Classroom Two — o quadro diz «Where are you from?».' }],
@@ -53,7 +53,7 @@ export const lesson02: LessonSeed = {
     },
     {
       slug: 'video-paises', title: 'Countries in the video', stage: 'comprehension', slides: '5',
-      instructions_en: 'Watch again. Choose ALL the countries in the video.', instructions_pt: 'Vê outra vez. Escolhe TODOS os países do vídeo.',
+      instructions_en: 'Watch again. Choose all the countries.', instructions_pt: 'Vê outra vez. Escolhe todos os países.',
       content: {
         type: 'video', video: 'L02_Where_Are_You_From', task_en: 'Second viewing: the countries.', task_pt: 'Segunda visualização: os países.',
         questions: [{ id: 'countries', prompt: 'Tick the countries you see.', options: ['Angola', 'Portugal', 'China', 'Mexico'], answer: ['Angola', 'Portugal', 'China'], multi: true, explain: 'Angola 0:08 · Portugal 0:21 · China 0:43. Mexico is not in the video.', explain_pt: 'Angola 0:08 · Portugal 0:21 · China 0:43. O México não aparece.' }],
@@ -61,7 +61,7 @@ export const lesson02: LessonSeed = {
     },
     {
       slug: 'paises', title: 'Countries and nationalities', stage: 'model', slides: '6–10',
-      instructions_en: 'Say the country, flip the card and say the nationality.', instructions_pt: 'Diz o país, vira o cartão e diz a nacionalidade.',
+      instructions_en: 'Country → nationality.', instructions_pt: 'País → nacionalidade.',
       content: {
         type: 'flashcards', audio: 'L02_A02C',
         cards: [
@@ -75,7 +75,7 @@ export const lesson02: LessonSeed = {
     },
     {
       slug: 'associar-imagens', title: 'Picture match', stage: 'practice', slides: '11 (transcrição 50)',
-      instructions_en: 'Which country is it? Choose the country and the nationality.', instructions_pt: 'Que país é? Escolhe o país e a nacionalidade.',
+      instructions_en: 'Which country is it?', instructions_pt: 'Que país é?',
       content: {
         type: 'choice', audio: 'L02_A02C', transcriptAfter: true,
         items: [
@@ -89,7 +89,7 @@ export const lesson02: LessonSeed = {
     },
     {
       slug: 'pronuncia', title: 'Pronunciation', stage: 'model', slides: '12 (transcrição 51)',
-      instructions_en: 'Listen and repeat each word in the pause.', instructions_pt: 'Ouve e repete cada palavra na pausa.',
+      instructions_en: 'Listen and repeat.', instructions_pt: 'Ouve e repete.',
       content: {
         type: 'listen_repeat', audio: 'L02_A02D_Words',
         words: [{ label: 'Angola', cue: 0 }, { label: 'Portuguese', cue: 1 }, { label: 'Brazil', cue: 2 }],
@@ -98,7 +98,7 @@ export const lesson02: LessonSeed = {
     },
     {
       slug: 'silaba-tonica', title: 'Strong syllable', stage: 'practice', slides: '13',
-      instructions_en: 'Listen again and choose the strong syllable.', instructions_pt: 'Ouve outra vez e escolhe a sílaba forte.',
+      instructions_en: 'Choose the strong syllable.', instructions_pt: 'Escolhe a sílaba forte.',
       content: {
         type: 'choice', audio: 'L02_A02D_Words',
         items: [
@@ -110,12 +110,12 @@ export const lesson02: LessonSeed = {
     },
     {
       slug: 'alex-mia', title: 'Alex and Mia', stage: 'practice', slides: '14 (transcrição 52)',
-      instructions_en: 'Listen to Alex and Mia, then role-play both parts.', instructions_pt: 'Ouve o Alex e a Mia e depois faz o role-play nos dois papéis.',
+      instructions_en: 'Listen. Then choose each line.', instructions_pt: 'Ouve. Depois escolhe cada fala.',
       content: { type: 'dialogue', audio: 'L02_A02D_Dialogue', image: 'L02/alex_mia_crop', roleplay: true, roles: ['Mia', 'Alex'] },
     },
     {
       slug: 'pais-nacionalidade', title: 'Country or nationality?', stage: 'practice', slides: '15',
-      instructions_en: 'Choose the correct word: from + country · I’m / She’s + nationality.', instructions_pt: 'Escolhe a palavra certa: from + país · I’m / She’s + nacionalidade.',
+      instructions_en: 'Choose the missing word.', instructions_pt: 'Escolhe a palavra que falta.',
       content: {
         type: 'gapfill',
         items: [
@@ -129,7 +129,7 @@ export const lesson02: LessonSeed = {
     },
     {
       slug: 'adivinha', title: 'Are you Portuguese?', stage: 'practice', slides: '16',
-      instructions_en: 'Mia has a secret nationality. Ask “Are you …?” and find it.', instructions_pt: 'A Mia tem uma nacionalidade secreta. Pergunta «Are you …?» e descobre-a.',
+      instructions_en: 'Mia’s secret nationality.', instructions_pt: 'A nacionalidade secreta da Mia.',
       content: {
         type: 'guess', character: 'Mia', image: 'L02/portrait_mia', question_en: 'Ask the question out loud before you tap: “Are you Angolan?”', question_pt: 'Faz a pergunta em voz alta antes de tocar: «Are you Angolan?»', secret: 'Portuguese',
         options: [
@@ -143,7 +143,7 @@ export const lesson02: LessonSeed = {
     },
     {
       slug: 'he-she-it', title: 'He, she, it', stage: 'model', slides: '17',
-      instructions_en: 'Look at the verb: I → am · you → are · he / she / it → is.', instructions_pt: 'Repara no verbo: I → am · you → are · he / she / it → is.',
+      instructions_en: 'he / she / it → is', instructions_pt: 'he / she / it → is',
       content: {
         type: 'grammar',
         panels: [
@@ -157,7 +157,7 @@ export const lesson02: LessonSeed = {
     },
     {
       slug: 'he-she-it-pratica', title: 'He, she or it?', stage: 'practice', slides: '18',
-      instructions_en: 'Look at the picture and choose the missing word.', instructions_pt: 'Olha para a imagem e escolhe a palavra que falta.',
+      instructions_en: 'Choose the missing word.', instructions_pt: 'Escolhe a palavra que falta.',
       content: {
         type: 'gapfill',
         items: [
@@ -172,19 +172,19 @@ export const lesson02: LessonSeed = {
     },
     {
       slug: 'fotos', title: 'Photo practice', stage: 'practice', slides: '19–22',
-      instructions_en: 'The flag is the clue. Ask, answer with the country and nationality, then check.', instructions_pt: 'A bandeira é a pista. Pergunta, responde com o país e a nacionalidade e depois confirma.',
+      instructions_en: 'Where is it from?', instructions_pt: 'De onde é?',
       content: {
         type: 'reveal', steps: [
           { image: 'L02/frame_alex', question: 'Where is he from?', answer: 'He’s from Angola. He’s Angolan.' },
           { image: 'L02/frame_mia', question: 'Where is she from?', answer: 'She’s from Portugal. She’s Portuguese.' },
-          { image: 'L02/car', question: 'Where is it from?', answer: 'It’s from China. It’s Chinese.', model: 'A marca do carro (BYD) é chinesa.' },
+          { image: 'L02/car', question: 'Where is it from?', answer: 'It’s from China. It’s Chinese.', model: 'BYD is a Chinese car brand.' },
           { image: flag('portugal'), question: 'Where is it from?', answer: 'It’s from Portugal. It’s Portuguese.', model: 'This is the flag.' },
         ],
       },
     },
     {
       slug: 'negativa-perguntas', title: 'Negative and questions', stage: 'model', slides: '23',
-      instructions_en: 'Study the table. Questions start with the verb. Short answer: “Yes, he is.”', instructions_pt: 'Estuda a tabela. As perguntas começam pelo verbo. Resposta curta: «Yes, he is.»',
+      instructions_en: 'Negative and questions.', instructions_pt: 'Negativa e perguntas.',
       content: {
         type: 'grammar',
         table: {
@@ -200,7 +200,7 @@ export const lesson02: LessonSeed = {
     },
     {
       slug: 'negativas', title: 'Isn’t, aren’t, ’m not', stage: 'practice', slides: '24',
-      instructions_en: 'Complete the negative sentences.', instructions_pt: 'Completa as frases negativas.',
+      instructions_en: 'Choose the missing word.', instructions_pt: 'Escolhe a palavra que falta.',
       content: {
         type: 'gapfill', bank: ['isn’t', '’m not', 'aren’t'],
         items: [
@@ -214,7 +214,7 @@ export const lesson02: LessonSeed = {
     },
     {
       slug: 'sim-ou-nao', title: 'Yes or no?', stage: 'practice', slides: '25',
-      instructions_en: 'Choose the correct short answer.', instructions_pt: 'Escolhe a resposta curta correcta.',
+      instructions_en: 'Choose the short answer.', instructions_pt: 'Escolhe a resposta curta.',
       content: {
         type: 'choice',
         items: [
@@ -227,7 +227,7 @@ export const lesson02: LessonSeed = {
     },
     {
       slug: 'quatro-pessoas', title: 'Four people', stage: 'comprehension', slides: '26 (transcrição 53)',
-      instructions_en: 'Listen twice. Where is each person from?', instructions_pt: 'Ouve duas vezes. De onde é cada pessoa?',
+      instructions_en: 'Listen. Where is each person from?', instructions_pt: 'Ouve. De onde é cada pessoa?',
       content: {
         type: 'choice', audio: 'L02_A02F', transcriptAfter: true,
         items: [
@@ -240,7 +240,7 @@ export const lesson02: LessonSeed = {
     },
     {
       slug: 'he-or-she', title: 'He or she?', stage: 'practice', slides: '27',
-      instructions_en: 'Listen, answer out loud, then choose.', instructions_pt: 'Ouve, responde em voz alta e depois escolhe.',
+      instructions_en: 'Listen and choose.', instructions_pt: 'Ouve e escolhe.',
       content: {
         type: 'choice', audio: 'L02_A02F_a',
         items: [
@@ -253,19 +253,19 @@ export const lesson02: LessonSeed = {
     },
     {
       slug: 'encontra-par', title: 'Find your match', stage: 'practice', slides: '28–29',
-      instructions_en: 'Your private card: Ana · Angola. Answer, then introduce your partner.', instructions_pt: 'O teu cartão privado: Ana · Angola. Responde e depois apresenta o teu par.',
+      instructions_en: 'Your card: Ana · Angola.', instructions_pt: 'O teu cartão: Ana · Angola.',
       content: {
         type: 'speak', image: 'L02/group', card: { title: 'Private card', lines: ['Ana', 'Angola'] },
         steps: [
-          { speaker: 'Samuel', prompt: 'Hi! Where are you from?', model: 'I’m from Angola. And you?' },
-          { speaker: 'Samuel', prompt: 'I’m from Angola, too!', model: 'Nice to meet you!' },
-          { speaker: 'Report', prompt: 'Tell the class: where is Samuel from?', prompt_pt: 'Diz à turma: de onde é o Samuel?', model: 'Samuel is from Angola. → He’s from Angola.' },
+          { speaker: 'Samuel', prompt: 'Hi! Where are you from?', model: 'I’m from Angola. And you?', options: ['I’m from Angola. And you?', 'I’m Angola. And you?', 'I’m from Angolan. And you?'] },
+          { speaker: 'Samuel', prompt: 'I’m from Angola, too!', model: 'Nice to meet you!', options: ['Nice to meet you!', 'Yes, I am.', 'I’m from Portugal.'] },
+          { speaker: 'Report', prompt: 'Tell the class: where is Samuel from?', prompt_pt: 'Diz à turma: de onde é o Samuel?', model: 'He’s from Angola.', options: ['He’s from Angola.', 'She’s from Angola.', 'He’s Angola.'] },
         ],
       },
     },
     {
       slug: 'dois-perfis', title: 'Two profiles', stage: 'comprehension', slides: '30',
-      instructions_en: 'Read Alex and Mia’s profiles and answer.', instructions_pt: 'Lê os perfis do Alex e da Mia e responde.',
+      instructions_en: 'Read and choose.', instructions_pt: 'Lê e escolhe.',
       content: {
         type: 'choice',
         passage: [
@@ -280,7 +280,7 @@ export const lesson02: LessonSeed = {
     },
     {
       slug: 'novos-colegas', title: 'Meet the new classmates', stage: 'practice', slides: '31–32',
-      instructions_en: 'Write one sentence for each new classmate: “This is … He’s / She’s from …”.', instructions_pt: 'Escreve uma frase para cada colega novo: «This is … He’s / She’s from …».',
+      instructions_en: 'Introduce your new classmates.', instructions_pt: 'Apresenta os novos colegas.',
       content: {
         type: 'typed',
         items: [
@@ -292,7 +292,7 @@ export const lesson02: LessonSeed = {
     },
     {
       slug: 'pessoas-coisas', title: 'People and things', stage: 'practice', slides: '33',
-      instructions_en: 'You are Partner A. Your partner says: “Mia is from Portugal. The car is from China.” Complete the answers.', instructions_pt: 'És o Partner A. O teu par diz: «Mia is from Portugal. The car is from China.» Completa as respostas.',
+      instructions_en: 'Choose the missing word.', instructions_pt: 'Escolhe a palavra que falta.',
       content: {
         type: 'gapfill',
         items: [
@@ -305,7 +305,7 @@ export const lesson02: LessonSeed = {
     },
     {
       slug: 'meu-perfil', title: 'My profile', stage: 'practice', slides: '34–35',
-      instructions_en: 'Write your profile (real or invented), then say it without reading.', instructions_pt: 'Escreve o teu perfil (real ou inventado) e depois diz sem ler.',
+      instructions_en: 'Write your profile.', instructions_pt: 'Escreve o teu perfil.',
       content: {
         type: 'write',
         fields: [
@@ -320,44 +320,44 @@ export const lesson02: LessonSeed = {
     },
     {
       slug: 'i-can', title: 'I can…', stage: 'review', slides: '36',
-      instructions_en: 'Tick what you can do. Say an example of each.', instructions_pt: 'Marca o que já consegues fazer. Diz um exemplo de cada.',
+      instructions_en: 'What can you do?', instructions_pt: 'O que já consegues fazer?',
       content: { type: 'checklist', image: 'L02/frame_woman_brazil', items: ['I can talk about where I’m from.', 'I can ask where a person is from.', 'I can say where a person is from.', 'I can ask and answer about a thing.'] },
     },
     // Extensão opcional
     {
       slug: 'cancao', title: 'Countries Song', stage: 'extension', required: false, slides: '38',
-      instructions_en: 'Optional. Sing the chorus “Where are you from?”.', instructions_pt: 'Opcional. Canta o refrão «Where are you from?».',
+      instructions_en: 'Watch and sing.', instructions_pt: 'Vê e canta.',
       content: { type: 'video', video: 'L02_Countries_Song', task_en: 'Watch and sing. No questions.', task_pt: 'Vê e canta. Sem perguntas.', questions: [], captionsNote_en: 'Lyrics and captions are not available yet.', captionsNote_pt: 'A letra e as legendas ainda não estão disponíveis.' },
     },
     {
       slug: 'extra-x1', title: 'Extra · A New Classmate', stage: 'extension', required: false, slides: '41–42 (transcrição 54)',
-      instructions_en: 'Optional. Listen to Mia and Beatriz, then role-play both parts.', instructions_pt: 'Opcional. Ouve a Mia e a Beatriz e faz o role-play nos dois papéis.',
+      instructions_en: 'Listen. Then choose each line.', instructions_pt: 'Ouve. Depois escolhe cada fala.',
       content: { type: 'dialogue', audio: 'L02_X1', image: 'L02/alex_mia_scene', roleplay: true, roles: ['Mia', 'Beatriz'] },
     },
     {
       slug: 'extra-x2', title: 'Extra · Same Country?', stage: 'extension', required: false, slides: '43–44 (transcrição 55)',
-      instructions_en: 'Optional. Listen to Teacher Carlos and Alex, then role-play.', instructions_pt: 'Opcional. Ouve o Teacher Carlos e o Alex e faz o role-play.',
+      instructions_en: 'Listen. Then choose each line.', instructions_pt: 'Ouve. Depois escolhe cada fala.',
       content: { type: 'dialogue', audio: 'L02_X2', image: 'L02/classroom_scene', roleplay: true, roles: ['Teacher Carlos', 'Alex'] },
     },
     {
       slug: 'extra-x3', title: 'Extra · Meet and Introduce', stage: 'extension', required: false, slides: '45',
-      instructions_en: 'Optional. New card: Rita · Portugal. Interview and introduce.', instructions_pt: 'Opcional. Cartão novo: Rita · Portugal. Entrevista e apresenta.',
+      instructions_en: 'New card: Rita · Portugal.', instructions_pt: 'Cartão novo: Rita · Portugal.',
       content: {
         type: 'speak', image: 'L02/group', card: { title: 'New card', lines: ['Rita', 'Portugal'] },
         steps: [
-          { speaker: 'A', prompt: 'What’s your name? Where are you from?', model: 'I’m Rita. I’m from Portugal.' },
-          { speaker: 'You', prompt: 'Apresenta a Rita a outra pessoa.', model: 'This is Rita. She’s from Portugal.' },
+          { speaker: 'A', prompt: 'What’s your name? Where are you from?', model: 'I’m Rita. I’m from Portugal.', options: ['I’m Rita. I’m from Portugal.', 'I’m Rita. I’m from Brazil.', 'I’m Rita. I’m Portugal.'] },
+          { speaker: 'You', prompt: 'Introduce Rita.', prompt_pt: 'Apresenta a Rita.', model: 'This is Rita. She’s from Portugal.', options: ['This is Rita. She’s from Portugal.', 'This is Rita. He’s from Portugal.', 'This is Rita. She’s Portugal.'] },
         ],
       },
     },
     {
       slug: 'extra-x4', title: 'Extra · He, she, it', stage: 'extension', required: false, slides: '46 (transcrição 56)',
-      instructions_en: 'Optional. Listen to the questions, then role-play.', instructions_pt: 'Opcional. Ouve as perguntas e faz o role-play.',
+      instructions_en: 'Listen. Then choose each line.', instructions_pt: 'Ouve. Depois escolhe cada fala.',
       content: { type: 'dialogue', audio: 'L02_X4', image: 'L02/frame_mia', roleplay: true, roles: ['Beatriz', 'Teacher Carlos'] },
     },
     {
       slug: 'extra-mais-paises', title: 'Extra · More countries', stage: 'extension', required: false, slides: '47–48',
-      instructions_en: 'Optional. Say the country and guess the nationality before you flip.', instructions_pt: 'Opcional. Diz o país e adivinha a nacionalidade antes de virar.',
+      instructions_en: 'Country → nationality.', instructions_pt: 'País → nacionalidade.',
       content: {
         type: 'flashcards',
         cards: [

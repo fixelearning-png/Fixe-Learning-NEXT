@@ -1,13 +1,14 @@
 'use client';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import type { MediaInfo, ProgressView } from '@/lib/content';
-import { Tr, useT } from '@/components/i18n';
+import type { Card, CheckResult } from '@/lib/cards';
+import { Tr } from '@/components/i18n';
 import { AudioProvider } from './media';
-import { REGISTRY, type Api, type SubmitResult } from './activities';
+import CardView, { type CardDone } from './CardView';
 
-type Act = { id: string; slug: string; type: string; title: string; stage: string; instructions_pt: string; instructions_en: string; required: boolean; scored: boolean; source_slides: string | null; content: any };
+type Act = { id: string; slug: string; type: string; title: string; stage: string; instructions_pt: string; instructions_en: string; required: boolean; scored: boolean; cards: Card[] };
 type Props = {
   lesson: { id: string; code: string; title: string; kind: string; status: string; course_title: string; unit_title: string; review_note: string | null };
   activities: Act[];
@@ -19,8 +20,6 @@ type Props = {
   next: { id: string; title: string } | null;
   brand: { site: string; email: string; phones: string[]; whatsapp: string };
 };
-
-const STAGE: Record<string, string> = { objectives: 'Goals', context: 'Context', comprehension: 'Comprehension', model: 'Model', practice: 'Practice', review: 'Review', extension: 'Optional extension' };
 
 async function post(body: object) {
   const r = await fetch('/api/progress', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
@@ -41,11 +40,10 @@ async function flush() {
 
 export default function Player(p: Props) {
   const router = useRouter();
-  const t = useT();
   const [progress, setProgress] = useState(p.progress);
   const [online, setOnline] = useState(true);
   const [toast, setToast] = useState<string | null>(null);
-  const [panel, setPanel] = useState(false); // lista de actividades visível
+  const [panel, setPanel] = useState(false);
   const required = p.activities.filter((a) => a.required);
   const extras = p.activities.filter((a) => !a.required);
   const isDone = (id: string) => progress[id]?.status === 'completed';
@@ -55,12 +53,17 @@ export default function Player(p: Props) {
   const [idx, setIdx] = useState<number | 'end'>(p.startSlug === '__fim' ? 'end' : initial);
   const act = typeof idx === 'number' ? p.activities[idx] : null;
   const locked = (a: Act) => !a.required && !coreComplete;
+  // posição dentro da actividade (cartão) e respostas das actividades pontuadas
+  const startCard = (a: Act | null) => { if (!a) return 0; const pr = progress[a.id]; const n = Number(pr?.state?.card ?? 0); return pr?.status === 'completed' || n >= a.cards.length ? 0 : n; };
+  const [ci, setCi] = useState(() => startCard(act));
+  const answers = useRef<Record<string, unknown>>({});
+  const [flash, setFlash] = useState(false);
 
   useEffect(() => {
     setOnline(navigator.onLine);
     let saved: string | null = null;
     try { saved = localStorage.getItem('fl-panel'); } catch {}
-    setPanel(saved ? saved === '1' : window.matchMedia('(min-width: 980px)').matches);
+    setPanel(saved === '1' && window.matchMedia('(min-width: 980px)').matches);
     const on = () => { setOnline(true); flush(); };
     const off = () => setOnline(false);
     window.addEventListener('online', on); window.addEventListener('offline', off);
@@ -76,45 +79,55 @@ export default function Player(p: Props) {
   useEffect(() => {
     if (!act) { router.replace(`?a=__fim`, { scroll: false }); return; }
     router.replace(`?a=${act.slug}`, { scroll: false });
+    answers.current = { ...(progress[act.id]?.state?.answers ?? {}) };
     post({ activityId: act.id, action: 'visit' }).catch(() => enqueue({ activityId: act.id, action: 'visit' }));
     setProgress((pr) => (pr[act.id] ? pr : { ...pr, [act.id]: { status: 'in_progress', score: null, max_score: null, attempts: 0, state: {} } }));
-    document.getElementById('stage-title')?.focus({ preventScroll: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [idx]);
 
-  const sessionDone = 'Well done! You have completed this session.';
-  const api: Api = useMemo(() => {
-    if (!act) return {} as Api;
-    return {
-      save: (state) => {
-        setProgress((pr) => ({ ...pr, [act.id]: { ...(pr[act.id] ?? { status: 'in_progress', score: null, max_score: null, attempts: 0 }), state: { ...(pr[act.id]?.state ?? {}), ...state } } }));
-        post({ activityId: act.id, action: 'save', state }).catch(() => enqueue({ activityId: act.id, action: 'save', state }));
-      },
-      complete: async (state) => {
-        setProgress((pr) => ({ ...pr, [act.id]: { ...(pr[act.id] as any), status: 'completed', state: { ...(pr[act.id]?.state ?? {}), ...(state ?? {}) } } }));
-        try {
-          const r = await post({ activityId: act.id, action: 'complete', state });
-          if (r.lessonCompleted) setToast(sessionDone);
-        } catch {
-          enqueue({ activityId: act.id, action: 'complete', state });
-        }
-      },
-      submit: async (answers, state) => {
-        const r: SubmitResult & { lessonCompleted?: boolean } = await post({ activityId: act.id, action: 'submit', answers, state });
-        setProgress((pr) => ({ ...pr, [act.id]: { status: 'completed', score: r.score, max_score: r.max, attempts: (pr[act.id]?.attempts ?? 0) + 1, state: { ...(pr[act.id]?.state ?? {}), answers } } }));
-        if (r.lessonCompleted) setToast(sessionDone);
-        return r;
-      },
-    };
+  const go = (i: number | 'end') => {
+    setIdx(i);
+    setCi(typeof i === 'number' ? startCard(p.activities[i]) : 0);
+    window.scrollTo({ top: 0 });
+    if (!window.matchMedia('(min-width: 980px)').matches) setPanel(false);
+  };
+  const nextIdx = typeof idx === 'number' ? (idx + 1 < p.activities.length && !locked(p.activities[idx + 1]) ? idx + 1 : 'end') : null;
+
+  const check = useCallback(async (cardId: string, answer: unknown): Promise<CheckResult> => {
+    if (!act) return { correct: true, expected: '' };
+    return post({ activityId: act.id, action: 'check', cardId, answer });
   }, [act]);
 
-  const go = useCallback((i: number | 'end') => {
-    setIdx(i); window.scrollTo({ top: 0 });
-    if (!window.matchMedia('(min-width: 980px)').matches) setPanel(false);
-  }, []);
-  const nextIdx = typeof idx === 'number' ? (idx + 1 < p.activities.length && !locked(p.activities[idx + 1]) ? idx + 1 : 'end') : null;
-  const Comp = act ? REGISTRY[act.type] : null;
-  const done = act ? isDone(act.id) : false;
+  /** Fim de uma actividade: regista (submissão das respostas ou conclusão) e passa sozinho à seguinte. */
+  const finishActivity = async (a: Act) => {
+    setFlash(true);
+    const sessionDone = 'Well done! You have completed this session.';
+    try {
+      if (a.scored) {
+        const r = await post({ activityId: a.id, action: 'submit', answers: answers.current, state: { card: 0 } });
+        setProgress((pr) => ({ ...pr, [a.id]: { status: 'completed', score: r.score, max_score: r.max, attempts: (pr[a.id]?.attempts ?? 0) + 1, state: { answers: answers.current } } }));
+        if (r.lessonCompleted) setToast(sessionDone);
+      } else {
+        setProgress((pr) => ({ ...pr, [a.id]: { ...(pr[a.id] as any), status: 'completed', state: { card: 0 } } }));
+        const r = await post({ activityId: a.id, action: 'complete', state: { card: 0 } });
+        if (r.lessonCompleted) setToast(sessionDone);
+      }
+    } catch {
+      enqueue(a.scored ? { activityId: a.id, action: 'submit', answers: answers.current } : { activityId: a.id, action: 'complete' });
+      setProgress((pr) => ({ ...pr, [a.id]: { ...(pr[a.id] as any), status: 'completed' } }));
+    }
+    setTimeout(() => { setFlash(false); if (nextIdx !== null) go(nextIdx); }, 900);
+  };
+
+  const onCardDone = (r: CardDone) => {
+    if (!act) return;
+    const c = act.cards[ci];
+    if (c?.key && r.given !== undefined) answers.current[c.key] = r.given;
+    const n = ci + 1;
+    if (n >= act.cards.length) { finishActivity(act); return; }
+    setCi(n);
+    post({ activityId: act.id, action: 'save', state: { card: n, answers: answers.current } }).catch(() => {});
+  };
 
   const Item = ({ a, i }: { a: Act; i: number }) => {
     const pr = progress[a.id];
@@ -132,6 +145,7 @@ export default function Player(p: Props) {
       </li>
     );
   };
+  const card = act?.cards[ci];
 
   return (
     <AudioProvider lowData={p.lowData}>
@@ -154,31 +168,19 @@ export default function Player(p: Props) {
             <ol>{p.activities.map((a, i) => (!a.required ? <Item key={a.id} a={a} i={i} /> : null))}</ol></>}
         </aside>
 
-        {act && Comp ? (
-          <section className="stage" aria-labelledby="stage-title">
+        {act && card ? (
+          <section className="stage" aria-labelledby="stage-title" data-act={act.slug}>
             <div className="stage-head">
-              <button className="paneltoggle" onClick={togglePanel} aria-expanded={panel} aria-label={panel ? 'Hide activity list' : 'Show activity list'} title={t(panel ? 'Hide activity list' : 'Show activity list') ?? (panel ? 'Hide activity list' : 'Show activity list')}>
-                <span aria-hidden>{panel ? '⟨' : '☰'}</span>
-              </button>
+              <button className="paneltoggle" onClick={togglePanel} aria-expanded={panel} aria-label={panel ? 'Hide activity list' : 'Show activity list'}><span aria-hidden>{panel ? '⟨' : '☰'}</span></button>
               <div className="stage-title">
-                <div className="meta">
-                  <span>{STAGE[act.stage]}</span>
-                  <span aria-hidden>·</span>
-                  <span>{(idx as number) + 1} / {p.activities.length}</span>
-                  {done && <span className="tag ok">✓ Done</span>}
-                </div>
-                <h1 id="stage-title" tabIndex={-1} lang="en-GB">{act.title}</h1>
-                {act.instructions_en && <p className="instr"><Tr en={act.instructions_en} pt={act.instructions_pt} block /></p>}
+                <h1 id="stage-title" tabIndex={-1} lang="en-GB">{act.title} {isDone(act.id) && <span className="tag ok">✓</span>}</h1>
+                {act.instructions_en && act.instructions_en.replace(/[.?!]$/, '') !== act.title.replace(/[.?!]$/, '') && <p className="instr"><Tr en={act.instructions_en} pt={act.instructions_pt} block /></p>}
               </div>
             </div>
+            {act.cards.length > 1 && <div className="cardsteps" role="progressbar" aria-valuemin={1} aria-valuemax={act.cards.length} aria-valuenow={ci + 1}>{act.cards.map((c, i) => <span key={c.id} className={i < ci ? 'done' : i === ci ? 'cur' : ''} />)}</div>}
             <div className="stage-body">
-              <Comp key={act.id} content={act.content} media={p.media} progress={progress[act.id]} api={api} done={done} />
-            </div>
-            <div className="stage-foot">
-              {typeof idx === 'number' && idx > 0 ? <button className="btn ghost" onClick={() => go(idx - 1)}>← Back</button> : <span />}
-              <button className={`btn ${done ? 'orange pulse' : 'ghost'}`} onClick={() => nextIdx !== null && go(nextIdx)}>
-                {nextIdx === 'end' ? 'Finish' : 'Next'} →
-              </button>
+              {flash ? <div className="flashdone" role="status">✓</div>
+                : <CardView key={`${act.id}:${card.id}`} card={card} media={p.media} check={check} onDone={onCardDone} />}
             </div>
           </section>
         ) : (
@@ -188,11 +190,11 @@ export default function Player(p: Props) {
               <div className="stage-title"><h1 id="stage-title" tabIndex={-1}>{coreComplete ? <Tr en="Session completed!" /> : <Tr en="What’s next?" />}</h1></div>
             </div>
             <div className="stage-body stack">
-              {coreComplete ? <div className="alert ok"><Tr en={`You completed all the required activities in “${p.lesson.title}”.`} pt={`Concluíste todas as actividades obrigatórias de «${p.lesson.title}».`} block /></div>
-                : <div className="alert info"><Tr en={`${required.length - requiredDone} required activities left. Your progress is saved.`} pt={`Faltam ${required.length - requiredDone} actividades obrigatórias. O teu progresso está guardado.`} block /></div>}
+              {coreComplete ? <div className="donebig" aria-hidden>🎉</div>
+                : <div className="alert info"><Tr en={`${required.length - requiredDone} activities left.`} pt={`Faltam ${required.length - requiredDone} actividades.`} block /></div>}
               <div className="row">
-                {!coreComplete ? <button className="btn orange" onClick={() => go(p.activities.findIndex((a) => a.required && !isDone(a.id)))}>Go to the next activity →</button>
-                  : p.next ? <Link className="btn orange" href={`/aula/${p.next.id}`}>Next session: {p.next.title} →</Link> : <Link className="btn orange" href="/painel">Back to dashboard</Link>}
+                {!coreComplete ? <button className="btn orange big" onClick={() => go(p.activities.findIndex((a) => a.required && !isDone(a.id)))}>Continue →</button>
+                  : p.next ? <Link className="btn orange big" href={`/aula/${p.next.id}`}>Next session: {p.next.title} →</Link> : <Link className="btn orange big" href="/painel">Back to dashboard</Link>}
                 {extras.length > 0 && coreComplete && <button className="btn ghost" onClick={() => go(p.activities.findIndex((a) => !a.required))}>Optional extension</button>}
               </div>
               <div className="hero small">

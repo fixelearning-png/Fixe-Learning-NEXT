@@ -38,18 +38,18 @@ export const socialClub01: LessonSeed = {
     },
     {
       slug: 'say-hello', title: 'Say hello', stage: 'context', slides: '2',
-      instructions_en: 'Alex and Mia are at a café. Answer each question with your details.', instructions_pt: 'O Alex e a Mia estão num café. Responde a cada pergunta com os teus dados.',
+      instructions_en: 'Answer Mia.', instructions_pt: 'Responde à Mia.',
       content: {
         type: 'speak', image: 'SC01/terrace',
         steps: [
-          { speaker: 'Mia', prompt: 'Hi! What’s your first name?', model: 'I’m ___.', you: 'I’m ___.' },
-          { speaker: 'Mia', prompt: 'Where are you from?', model: 'I’m from ___. And you?' },
+          { speaker: 'Mia', prompt: 'Hi! What’s your first name?', model: 'I’m ___.', you: 'I’m ___.', label: 'Your name' },
+          { speaker: 'Mia', prompt: 'Where are you from?', model: 'I’m from ___. And you?', you: 'I’m from ___.', label: 'Your country' },
         ],
       },
     },
     {
       slug: 'paises', title: 'Oral quiz', stage: 'comprehension', slides: '3–5 (transcrições 55–56)',
-      instructions_en: 'Answer the three questions. For 2 and 3, listen first.', instructions_pt: 'Responde às três perguntas. Na 2 e na 3, ouve primeiro.',
+      instructions_en: 'Listen and choose.', instructions_pt: 'Ouve e escolhe.',
       content: {
         type: 'choice', transcriptAfter: true,
         items: [
@@ -61,7 +61,7 @@ export const socialClub01: LessonSeed = {
     },
     {
       slug: 'letras', title: 'Say the letters', stage: 'model', slides: '6',
-      instructions_en: 'Say the alphabet in groups of three. Watch A · E · I, G · J and Z (“zed”).', instructions_pt: 'Diz o alfabeto em grupos de três. Atenção a A · E · I, G · J e Z («zed»).',
+      instructions_en: 'Say the letters.', instructions_pt: 'Diz as letras.',
       content: {
         type: 'review', groups: [
           { title: 'Alphabet', items: ['A B C', 'D E F', 'G H I', 'J K L', 'M N O', 'P Q R', 'S T U', 'V W X', 'Y Z'] },
@@ -71,7 +71,7 @@ export const socialClub01: LessonSeed = {
     },
     {
       slug: 'lima-lema', title: 'Listen and choose', stage: 'comprehension', slides: '7 (transcrição 57)',
-      instructions_en: 'Listen to Alex spell his surname. LIMA or LEMA?', instructions_pt: 'Ouve o Alex a soletrar o apelido. LIMA ou LEMA?',
+      instructions_en: 'Listen. LIMA or LEMA?', instructions_pt: 'Ouve. LIMA ou LEMA?',
       content: {
         type: 'choice', image: 'SC01/spelling', transcriptAfter: true,
         items: [{ id: 'surname', prompt: 'What’s Alex’s surname?', audio: 'SC01_Lima', options: ['LIMA', 'LEMA'], answer: 'LIMA', explain: 'L – I – M – A (I, not E).', explain_pt: 'L – I – M – A (I, não E).' }],
@@ -79,7 +79,7 @@ export const socialClub01: LessonSeed = {
     },
     {
       slug: 'quem-soletra', title: 'Who spells?', stage: 'context', slides: '8',
-      instructions_en: 'Sara has the guest card. Who spells and who asks?', instructions_pt: 'A Sara tem o cartão de convidado. Quem soletra e quem pergunta?',
+      instructions_en: 'Look and choose.', instructions_pt: 'Observa e escolhe.',
       content: {
         type: 'choice', image: 'SC01/sara_card', feedbackOnly: true,
         items: [
@@ -90,7 +90,7 @@ export const socialClub01: LessonSeed = {
     },
     {
       slug: 'soletrar-apelido', title: 'Spell your surname', stage: 'practice', slides: '9–13',
-      instructions_en: 'Watch the model. Then spell your card’s surname. Finally, be the host and write the letters.', instructions_pt: 'Vê o modelo. Depois soletra o apelido do teu cartão. No fim, és o anfitrião e escreves as letras.',
+      instructions_en: 'Spell the surname.', instructions_pt: 'Soletra o apelido.',
       content: {
         type: 'spell_cards',
         model: [
@@ -105,7 +105,7 @@ export const socialClub01: LessonSeed = {
     },
     {
       slug: 'ouvir-apelido', title: 'Listen for the surname', stage: 'comprehension', slides: '14',
-      instructions_en: 'Mia registers Alex. Listen once and type Alex’s surname.', instructions_pt: 'A Mia inscreve o Alex. Ouve uma vez e escreve o apelido do Alex.',
+      instructions_en: 'Listen and write the surname.', instructions_pt: 'Ouve e escreve o apelido.',
       content: {
         type: 'typed', image: 'SC01/registration', audio: REG,
         items: [{ id: 'surname', prompt: 'What’s his surname?', audio: REG, answer: ['Lima'], kind: 'comprehension' }],
@@ -113,12 +113,12 @@ export const socialClub01: LessonSeed = {
     },
     {
       slug: 'confirmar-soletracao', title: 'Check the spelling', stage: 'model', slides: '15 (transcrição 58)',
-      instructions_en: 'Listen again and read. Notice “Can you say that again, please?”. Then role-play both parts.', instructions_pt: 'Ouve outra vez e lê. Repara em «Can you say that again, please?». Depois faz o role-play nos dois papéis.',
+      instructions_en: 'Listen. Then choose each line.', instructions_pt: 'Ouve. Depois escolhe cada fala.',
       content: { type: 'dialogue', audio: REG, image: 'SC01/registration', roleplay: true, roles: ['Mia', 'Alex'] },
     },
     {
       slug: 'no-cafe', title: 'At the café', stage: 'context', slides: '16',
-      instructions_en: 'Look at the photo: Mia has the form, Alex has the card. Answer.', instructions_pt: 'Observa a foto: a Mia tem a ficha, o Alex tem o cartão. Responde.',
+      instructions_en: 'Look and choose.', instructions_pt: 'Observa e escolhe.',
       content: {
         type: 'choice', image: 'SC01/mia_form', feedbackOnly: true,
         items: [
@@ -129,7 +129,7 @@ export const socialClub01: LessonSeed = {
     },
     {
       slug: 'registar-convidado', title: 'Register a guest', stage: 'practice', slides: '17–21',
-      instructions_en: 'You are the host (Mia). Listen and fill in the form. Then swap: you are the guest.', instructions_pt: 'És a anfitriã (Mia). Ouve e preenche a ficha. Depois troca: és o convidado.',
+      instructions_en: 'You are Mia. Listen and fill in the form.', instructions_pt: 'És a Mia. Ouve e preenche a ficha.',
       content: {
         type: 'form', image: 'SC01/mia_interviews_alex', title: 'GUEST FORM', host: 'Mia', guest: 'Alex',
         steps: [
@@ -152,12 +152,12 @@ export const socialClub01: LessonSeed = {
     },
     {
       slug: 'apresentar-alguem', title: 'Introduce someone', stage: 'model', slides: '22 (transcrição 59)',
-      instructions_en: 'Listen to Mia introduce Joana to Alex. Role-play as Mia and as Alex.', instructions_pt: 'Ouve a Mia a apresentar a Joana ao Alex. Faz o role-play como Mia e como Alex.',
+      instructions_en: 'Listen. Then choose each line.', instructions_pt: 'Ouve. Depois escolhe cada fala.',
       content: { type: 'dialogue', audio: 'SC01_Introduce', image: 'SC01/trio', roleplay: true, roles: ['Mia', 'Alex'] },
     },
     {
       slug: 'quem-apresenta', title: 'Who introduces?', stage: 'context', slides: '23',
-      instructions_en: 'Check the roles in the introduction.', instructions_pt: 'Confirma os papéis da apresentação.',
+      instructions_en: 'Look and choose.', instructions_pt: 'Observa e escolhe.',
       content: {
         type: 'choice', image: 'SC01/alex_mia_joana', feedbackOnly: true,
         items: [
@@ -168,7 +168,7 @@ export const socialClub01: LessonSeed = {
     },
     {
       slug: 'apresentar-convidado', title: 'Introduce your guest', stage: 'practice', slides: '24–25',
-      instructions_en: 'Introduce your guest (Alex): “This is … He’s from …” and spell the surname.', instructions_pt: 'Apresenta o teu convidado (Alex): «This is … He’s from …» e soletra o apelido.',
+      instructions_en: 'Introduce your guest.', instructions_pt: 'Apresenta o teu convidado.',
       content: {
         type: 'write', image: 'SC01/cafe',
         fields: [
@@ -182,7 +182,7 @@ export const socialClub01: LessonSeed = {
     },
     {
       slug: 'desafio-final', title: 'Final challenge', stage: 'review', slides: '26',
-      instructions_en: 'New card: Inês Costa, Portugal. 60 seconds: do the whole registration out loud and tick each step.', instructions_pt: 'Cartão novo: Inês Costa, Portugal. 60 segundos: faz a inscrição completa em voz alta e marca cada passo.',
+      instructions_en: '60 seconds: register Inês Costa.', instructions_pt: '60 segundos: inscreve a Inês Costa.',
       content: {
         type: 'checklist', image: 'SC01/card_ines_costa', timer_s: 60,
         items: ['Ask the surname.', 'Spell it.', 'Ask: Can you say that again, please?', 'Check: C – O – S – T – A. Is that right?'],
@@ -191,7 +191,7 @@ export const socialClub01: LessonSeed = {
     // Extensão opcional (disponível depois da prática principal)
     {
       slug: 'extra-1-mistery', title: 'Extra 1 · Spell the mystery surname', stage: 'extension', required: false, slides: '28–31',
-      instructions_en: 'Optional. Spell each card’s surname and confirm.', instructions_pt: 'Opcional. Soletra o apelido de cada cartão e confirma.',
+      instructions_en: 'Spell the surname.', instructions_pt: 'Soletra o apelido.',
       content: {
         type: 'spell_cards',
         model: [{ s: 'A', t: 'How do you spell your surname?' }, { s: 'B', t: '… – … – … – …' }, { s: 'A', t: '… Is that right?' }, { s: 'B', t: 'Yes, that’s right. / No, it’s …' }],
@@ -201,7 +201,7 @@ export const socialClub01: LessonSeed = {
     },
     {
       slug: 'extra-2-ficha', title: 'Extra 2 · Check the guest form', stage: 'extension', required: false, slides: '32–33',
-      instructions_en: 'Optional. The form says “Alex · LEMA · Angola”. Find the mistake.', instructions_pt: 'Opcional. A ficha diz «Alex · LEMA · Angola». Encontra o erro.',
+      instructions_en: 'Find the mistake.', instructions_pt: 'Encontra o erro.',
       content: {
         type: 'choice', image: 'SC01/card_alex_lima',
         items: [
@@ -212,7 +212,7 @@ export const socialClub01: LessonSeed = {
     },
     {
       slug: 'extra-3-novo', title: 'Extra 3 · Register a new guest', stage: 'extension', required: false, slides: '34',
-      instructions_en: 'Optional. “Be yourself!” Fill in the form with your details and say the answers.', instructions_pt: 'Opcional. «Be yourself!» Preenche a ficha com os teus dados e diz as respostas.',
+      instructions_en: 'Be yourself!', instructions_pt: 'Sê tu mesmo!',
       content: {
         type: 'write', image: 'SC01/host_form',
         fields: [
@@ -225,18 +225,18 @@ export const socialClub01: LessonSeed = {
     },
     {
       slug: 'extra-4-meu-convidado', title: 'Extra 4 · Meet my guest', stage: 'extension', required: false, slides: '35',
-      instructions_en: 'Optional. Introduce Joana and answer the follow-up question.', instructions_pt: 'Opcional. Apresenta a Joana e responde à pergunta seguinte.',
+      instructions_en: 'Introduce Joana.', instructions_pt: 'Apresenta a Joana.',
       content: {
         type: 'speak', image: 'SC01/alex_mia_joana', card: { title: 'Your form', lines: ['Joana', 'MOTA', 'Mozambique'] },
         steps: [
-          { speaker: 'You', prompt: 'Apresenta o convidado da tua ficha.', model: 'This is Joana. She’s from Mozambique.' },
-          { speaker: 'Partner', prompt: 'How do you spell her surname?', model: 'M – O – T – A.' },
+          { speaker: 'You', prompt: 'Introduce your guest.', prompt_pt: 'Apresenta o convidado da tua ficha.', model: 'This is Joana. She’s from Mozambique.', options: ['This is Joana. She’s from Mozambique.', 'This is Joana. He’s from Mozambique.', 'This is Joana. She’s Mozambique.'] },
+          { speaker: 'Partner', prompt: 'How do you spell her surname?', model: 'M – O – T – A.', options: ['M – O – T – A.', 'M – O – T – T – A.', 'M – A – T – O.'] },
         ],
       },
     },
     {
       slug: 'extra-5-sara', title: 'Extra 5 · Find the right guest', stage: 'extension', required: false, slides: '36–37',
-      instructions_en: 'Optional. There are two guests called Sara. Find Sara from Cape Verde.', instructions_pt: 'Opcional. Há duas convidadas chamadas Sara. Procura a Sara de Cabo Verde.',
+      instructions_en: 'Find Sara from Cape Verde.', instructions_pt: 'Procura a Sara de Cabo Verde.',
       content: {
         type: 'choice', image: 'SC01/sara_card',
         items: [
@@ -247,7 +247,7 @@ export const socialClub01: LessonSeed = {
     },
     {
       slug: 'extra-d1', title: 'Model dialogue 1 · Alex meets Mia', stage: 'extension', required: false, slides: '38 (guião 61)',
-      instructions_en: 'Optional. Read the dialogue (no approved audio) and role-play both parts.', instructions_pt: 'Opcional. Lê o diálogo (sem áudio aprovado) e faz o role-play nos dois papéis.',
+      instructions_en: 'Read. Then choose each line.', instructions_pt: 'Lê. Depois escolhe cada fala.',
       content: {
         type: 'dialogue', image: 'SC01/alex_mia', roleplay: true, roles: ['Alex', 'Mia'],
         lines: [
@@ -259,7 +259,7 @@ export const socialClub01: LessonSeed = {
     },
     {
       slug: 'extra-d2', title: 'Model dialogue 2 · Two classmates look at a photo', stage: 'extension', required: false, slides: '39 (guião 61)',
-      instructions_en: 'Optional. Read the dialogue and role-play.', instructions_pt: 'Opcional. Lê o diálogo e faz o role-play.',
+      instructions_en: 'Read. Then choose each line.', instructions_pt: 'Lê. Depois escolhe cada fala.',
       content: {
         type: 'dialogue', image: 'SC01/joana_photo', roleplay: true, roles: ['Mia', 'Alex'],
         lines: [
@@ -270,7 +270,7 @@ export const socialClub01: LessonSeed = {
     },
     {
       slug: 'extra-d3', title: 'Model dialogue 3 · Mia registers Alex', stage: 'extension', required: false, slides: '40 (guião 61)',
-      instructions_en: 'Optional. Read the dialogue and role-play.', instructions_pt: 'Opcional. Lê o diálogo e faz o role-play.',
+      instructions_en: 'Read. Then choose each line.', instructions_pt: 'Lê. Depois escolhe cada fala.',
       content: {
         type: 'dialogue', image: 'SC01/mia_registers_alex', roleplay: true, roles: ['Mia', 'Alex'],
         lines: [
@@ -282,7 +282,7 @@ export const socialClub01: LessonSeed = {
     },
     {
       slug: 'extra-cartoes-conversa', title: 'Conversation cards', stage: 'extension', required: false, slides: '41–43',
-      instructions_en: 'Optional. Answer about YOUR life, one question at a time. Skip any that don’t apply.', instructions_pt: 'Opcional. Responde sobre a TUA vida, uma pergunta de cada vez. Salta as que não se aplicam.',
+      instructions_en: 'Answer about your life.', instructions_pt: 'Responde sobre a tua vida.',
       content: {
         type: 'speaking_cards',
         pairNote_en: 'In class with a teacher, cards A/B, C/D and E/F are used in pairs.', pairNote_pt: 'Em aula com professor, os cartões A/B, C/D e E/F usam-se em pares.',
@@ -322,7 +322,7 @@ export const socialClub01: LessonSeed = {
     },
     {
       slug: 'extra-bonus', title: 'Bonus · Where is it from?', stage: 'extension', required: false, slides: '44–45 (ocultos)',
-      instructions_en: 'Optional. Two bonus questions.', instructions_pt: 'Opcional. Duas perguntas-bónus.',
+      instructions_en: 'Two bonus questions.', instructions_pt: 'Duas perguntas-bónus.',
       content: {
         type: 'choice',
         items: [
