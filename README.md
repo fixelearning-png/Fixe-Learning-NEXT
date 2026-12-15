@@ -18,6 +18,9 @@ Conteúdo carregado: **Inglês Geral → Beginner (A1) → Unit 1** — Aula 1 *
 
 ## Instalação local
 
+**Pacote de entrega:** extraia `fixe-learning-next-codigo.zip` e, na mesma pasta, os quatro `fixe-learning-next-media-*.zip` (L01, L02, L02-video, SC01). Todos criam a pasta `fixe-learning-next/`; a media fica em `storage/media/unit1/`. Para versionar: `git init && git add -A && git commit -m "MVP etapa 1"`.
+
+
 Requisitos: Node.js 22, PostgreSQL 16, Python 3 (só para reprocessar media) e, para os testes E2E, Google Chrome.
 
 ```bash
