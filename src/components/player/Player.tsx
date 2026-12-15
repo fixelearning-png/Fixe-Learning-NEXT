@@ -7,6 +7,8 @@ import type { Card, CheckResult } from '@/lib/cards';
 import { Tr } from '@/components/i18n';
 import { AudioProvider } from './media';
 import CardView, { type CardDone } from './CardView';
+import Toolbar from './Toolbar';
+import { sfx } from './sfx';
 
 type Act = { id: string; slug: string; type: string; title: string; stage: string; instructions_pt: string; instructions_en: string; required: boolean; scored: boolean; cards: Card[] };
 type Props = {
@@ -41,6 +43,8 @@ async function flush() {
 export default function Player(p: Props) {
   const router = useRouter();
   const [progress, setProgress] = useState(p.progress);
+  const progressRef = useRef(p.progress);
+  progressRef.current = progress;
   const [online, setOnline] = useState(true);
   const [toast, setToast] = useState<string | null>(null);
   const [panel, setPanel] = useState(false);
@@ -56,8 +60,11 @@ export default function Player(p: Props) {
   // posição dentro da actividade (cartão) e respostas das actividades pontuadas
   const startCard = (a: Act | null) => { if (!a) return 0; const pr = progress[a.id]; const n = Number(pr?.state?.card ?? 0); return pr?.status === 'completed' || n >= a.cards.length ? 0 : n; };
   const [ci, setCi] = useState(() => startCard(act));
+  useEffect(() => () => { if (advance.current) clearTimeout(advance.current); }, []);
   const answers = useRef<Record<string, unknown>>({});
-  const [flash, setFlash] = useState(false);
+  const [celebrate, setCelebrate] = useState<{ pct: number } | null>(null);
+  const [tick, setTick] = useState(0);
+  const advance = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     setOnline(navigator.onLine);
@@ -95,12 +102,20 @@ export default function Player(p: Props) {
 
   const check = useCallback(async (cardId: string, answer: unknown): Promise<CheckResult> => {
     if (!act) return { correct: true, expected: '' };
-    return post({ activityId: act.id, action: 'check', cardId, answer });
+    const r: CheckResult = await post({ activityId: act.id, action: 'check', cardId, answer });
+    const free = r.correct && !!r.expected && act.cards.find((c) => c.id === cardId)?.kind === 'type';
+    setProgress((pr) => {
+      const cur = pr[act.id] ?? { status: 'in_progress', score: null, max_score: null, attempts: 0, state: {} };
+      const n = { ...pr, [act.id]: { ...cur, state: { ...(cur.state ?? {}), results: { ...(cur.state?.results ?? {}), [cardId]: { c: free ? null : r.correct, g: answer } } } } };
+      progressRef.current = n;
+      return n;
+    });
+    return r;
   }, [act]);
 
   /** Fim de uma actividade: regista (submissão das respostas ou conclusão) e passa sozinho à seguinte. */
   const finishActivity = async (a: Act) => {
-    setFlash(true);
+    setCelebrate({ pct: pctOf(a) }); sfx.done();
     const sessionDone = 'Well done! You have completed this session.';
     try {
       if (a.scored) {
@@ -116,8 +131,22 @@ export default function Player(p: Props) {
       enqueue(a.scored ? { activityId: a.id, action: 'submit', answers: answers.current } : { activityId: a.id, action: 'complete' });
       setProgress((pr) => ({ ...pr, [a.id]: { ...(pr[a.id] as any), status: 'completed' } }));
     }
-    setTimeout(() => { setFlash(false); if (nextIdx !== null) go(nextIdx); }, 900);
+    setTick((t) => t + 1);
+    advance.current = setTimeout(next, 2600);
   };
+  const next = () => { if (advance.current) clearTimeout(advance.current); advance.current = null; setCelebrate(null); if (nextIdx !== null) go(nextIdx); };
+  /** Percentagem de um exercício: respostas certas / perguntas com correcção (100% quando não há perguntas). */
+  function pctOf(a: Act) {
+    const res = progressRef.current[a.id]?.state?.results ?? {};
+    const ids = new Set(a.cards.map((c) => c.id));
+    const vals = Object.entries(res).filter(([k, v]: any) => ids.has(k) && v && v.c !== null && v.c !== undefined).map(([, v]: any) => v.c);
+    return vals.length ? Math.round((vals.filter(Boolean).length / vals.length) * 100) : 100;
+  }
+  const lessonPct = (() => {
+    let c = 0, t = 0;
+    for (const a of required) for (const [k, v] of Object.entries(progress[a.id]?.state?.results ?? {}) as any) { if (a.cards.some((x) => x.id === k) && v?.c != null) { t++; if (v.c) c++; } }
+    return t ? Math.round((c / t) * 100) : null;
+  })();
 
   const onCardDone = (r: CardDone) => {
     if (!act) return;
@@ -179,7 +208,13 @@ export default function Player(p: Props) {
             </div>
             {act.cards.length > 1 && <div className="cardsteps" role="progressbar" aria-valuemin={1} aria-valuemax={act.cards.length} aria-valuenow={ci + 1}>{act.cards.map((c, i) => <span key={c.id} className={i < ci ? 'done' : i === ci ? 'cur' : ''} />)}</div>}
             <div className="stage-body">
-              {flash ? <div className="flashdone" role="status">✓</div>
+              {celebrate ? (
+                <div className="celebrate" role="status">
+                  <div className="confetti" aria-hidden>{Array.from({ length: 18 }, (_, i) => <i key={i} style={{ left: `${(i * 37) % 100}%`, animationDelay: `${(i % 6) * 0.08}s` }} />)}</div>
+                  <div className="cel-title">{celebrate.pct >= 80 ? 'Well done!' : celebrate.pct >= 50 ? 'Good job!' : 'Keep practising!'}</div>
+                  <div className={`cel-pct ${celebrate.pct >= 80 ? 'hi' : celebrate.pct >= 50 ? 'mid' : 'lo'}`}>{celebrate.pct}%</div>
+                  <button className="btn orange big" onClick={next} autoFocus>Continue →</button>
+                </div>)
                 : <CardView key={`${act.id}:${card.id}`} card={card} media={p.media} check={check} onDone={onCardDone} />}
             </div>
           </section>
@@ -190,7 +225,12 @@ export default function Player(p: Props) {
               <div className="stage-title"><h1 id="stage-title" tabIndex={-1}>{coreComplete ? <Tr en="Session completed!" /> : <Tr en="What’s next?" />}</h1></div>
             </div>
             <div className="stage-body stack">
-              {coreComplete ? <div className="donebig" aria-hidden>🎉</div>
+              {coreComplete ? <div className="celebrate end">
+                  <div className="confetti" aria-hidden>{Array.from({ length: 24 }, (_, i) => <i key={i} style={{ left: `${(i * 29) % 100}%`, animationDelay: `${(i % 8) * 0.07}s` }} />)}</div>
+                  <div className="cel-title">Session completed!</div>
+                  {lessonPct !== null && <div className={`cel-pct ${lessonPct >= 80 ? 'hi' : lessonPct >= 50 ? 'mid' : 'lo'}`}>{lessonPct}%</div>}
+                  <a className="btn big" href={`/api/aula/${p.lesson.id}/relatorio`} download>📄 Download my lesson (PDF)</a>
+                </div>
                 : <div className="alert info"><Tr en={`${required.length - requiredDone} activities left.`} pt={`Faltam ${required.length - requiredDone} actividades.`} block /></div>}
               <div className="row">
                 {!coreComplete ? <button className="btn orange big" onClick={() => go(p.activities.findIndex((a) => a.required && !isDone(a.id)))}>Continue →</button>
@@ -206,6 +246,7 @@ export default function Player(p: Props) {
           </section>
         )}
       </div>
+      <Toolbar lessonId={p.lesson.id} refreshKey={tick} />
     </AudioProvider>
   );
 }

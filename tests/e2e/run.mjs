@@ -231,6 +231,12 @@ try {
   await s2.goto(`${BASE}/aula/${L.L01.id}?a=__fim`); await s2.waitForSelector('text=Session completed!');
   await snap(s2, 'desktop-aula1-concluida');
   check('Aula 1 concluída (todas as actividades obrigatórias)', true);
+  check('Fim da sessão: nota final em percentagem', (await s2.locator('.celebrate.end .cel-pct').count()) === 1, await s2.locator('.celebrate.end .cel-pct').innerText());
+  const pdfRes = await s2.request.get(`${BASE}/api/aula/${L.L01.id}/relatorio`);
+  const pdfBuf = await pdfRes.body(); writeFileSync(`${OUT}/aula1-relatorio.pdf`, pdfBuf);
+  check('PDF da aula (formato Fixe Learning) descarregado', pdfRes.status() === 200 && pdfRes.headers()['content-type'] === 'application/pdf' && pdfBuf.subarray(0, 4).toString() === '%PDF', `${Math.round(pdfBuf.length / 1024)} KB`);
+  const rep1 = await (await s2.request.get(`${BASE}/api/aula/${L.L01.id}/relatorio?format=json`)).json();
+  check('Percentagem por exercício e lista de erros com a resposta certa', rep1.activities.some((x) => x.items.some((i) => i.correct === false && i.expected)), `total ${rep1.pct}% (${rep1.correct}/${rep1.total})`);
   await study(sp.isClosed() ? s2 : s2, 'L02');
   check('Aula 2 concluída', (await db.query(`SELECT completed_at FROM lesson_progress lp JOIN users u ON u.id=lp.user_id WHERE u.email=$1 AND lp.lesson_id=$2`, [studentEmail, L.L02.id])).rows[0]?.completed_at);
   // Social Club 1 em telemóvel

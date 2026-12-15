@@ -285,3 +285,55 @@ table.data.big { font-size: 1.1rem; }
   .bigword b { font-size: 2.6rem; }
   .cardpic.portrait { max-width: 240px; }
 }
+
+/* ---------- Ecrã único (computador): moldura fixa 16:9, como um vídeo ou apresentação ---------- */
+@media (min-width: 980px) {
+  .player .stage { display: flex; flex-direction: column; aspect-ratio: 16 / 9; max-height: calc(100vh - 96px); min-height: 520px; }
+  .player .stage .stage-body { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; justify-content: center; }
+  .player .stage .stage-body > * { width: 100%; }
+  .player .cardpic img { max-height: min(40vh, 380px); }
+  .player .cardpic.portrait { max-width: 260px; }
+  .player .stage-head { padding: 12px 20px; }
+  .player .stage-head h1 { font-size: 1.5rem; }
+  .narrowcol { max-width: 640px; margin: 0 auto; width: 100%; }
+}
+/* Texto que se ouve ao tocar */
+.say { cursor: pointer; border-radius: 6px; transition: background .15s; }
+.say:hover, .say:focus-visible { background: var(--blue-soft); }
+.say.on { background: var(--orange-soft); }
+.saydot { font-size: .7em; opacity: .35; margin-left: 4px; vertical-align: middle; }
+.say:hover .saydot { opacity: .8; }
+button.say { border: 0; background: none; font: inherit; color: inherit; padding: 2px 4px; text-align: left; }
+button.say.big { font-size: 1.2rem; font-weight: 800; color: var(--ok); }
+.chip.say { display: inline-flex; align-items: center; }
+.bubble.tap { display: block; width: auto; max-width: 92%; text-align: left; font: inherit; font-size: 1.2rem; color: var(--ink); cursor: pointer; }
+.bubble.tap.right { margin-left: auto; }
+.bubble.tap:hover { background: var(--blue-soft); }
+.bigword.tap, .say.bigword { border: 0; background: none; cursor: pointer; margin: 0 auto; }
+/* Contagem até ao avanço automático */
+.fbbar { position: relative; overflow: hidden; }
+.fbbar .countdown { position: absolute; left: 0; bottom: 0; height: 4px; width: 100%; background: currentColor; opacity: .35; transform-origin: left; animation: countdown linear forwards; }
+@keyframes countdown { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+.fbbar .model { margin-top: 4px; font-weight: 700; }
+/* Celebração no fim de cada exercício */
+.celebrate { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-height: 300px; text-align: center; overflow: hidden; }
+.cel-title { font-size: 2rem; font-weight: 900; color: var(--navy); animation: pop .5s ease-out; }
+.cel-pct { font-size: 4.5rem; font-weight: 900; line-height: 1; animation: pop .6s ease-out .1s both; }
+.cel-pct.hi { color: var(--ok); } .cel-pct.mid { color: var(--orange-text); } .cel-pct.lo { color: var(--bad); }
+.confetti { position: absolute; inset: 0; pointer-events: none; }
+.confetti i { position: absolute; top: -12px; width: 10px; height: 16px; border-radius: 3px; background: var(--orange); animation: fall 1.6s ease-in forwards; }
+.confetti i:nth-child(3n) { background: var(--navy); } .confetti i:nth-child(3n+1) { background: #17803d; width: 8px; } .confetti i:nth-child(4n) { background: #ffc233; }
+@keyframes fall { 0% { transform: translateY(0) rotate(0); opacity: 1; } 100% { transform: translateY(380px) rotate(540deg); opacity: 0; } }
+.celebrate.end { min-height: 260px; }
+/* Barra de ferramentas por baixo da aula */
+.toolbar { margin-top: 16px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.toolbar-tabs { display: flex; gap: 6px; padding: 8px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.toolbar-tabs button, .toolbar-tabs .toolbtn { display: inline-flex; gap: 6px; align-items: center; border: 0; background: none; padding: 10px 14px; border-radius: 10px; font: inherit; font-weight: 700; color: var(--navy); cursor: pointer; text-decoration: none; }
+.toolbar-tabs button:hover, .toolbar-tabs .toolbtn:hover, .toolbar-tabs button.on { background: var(--blue-soft); }
+.toolbar-tabs .toolbtn { margin-left: auto; }
+.toolbar-panel { padding: 12px 16px; max-height: 320px; overflow-y: auto; }
+.mistakes, .dict { list-style: none; margin: 0; padding: 0; }
+.mistakes li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.dict { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 4px 16px; margin-top: 10px; }
+.dict li { display: flex; flex-direction: column; padding: 6px 0; border-bottom: 1px dashed var(--line); }
+.ok-text { color: var(--ok); }

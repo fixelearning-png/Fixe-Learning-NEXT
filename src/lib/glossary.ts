@@ -1,0 +1,20 @@
+// Dicionário da Unidade 1 (inglês → português). Mostrado na barra de ferramentas da aula; cada entrada pode ser ouvida.
+export const GLOSSARY: [string, string][] = [
+  ['hello / hi', 'olá'], ['good morning', 'bom dia'], ['goodbye / bye', 'adeus / tchau'], ['see you!', 'até logo!'],
+  ['name', 'nome'], ['first name', 'nome próprio'], ['surname', 'apelido (sobrenome)'], ['name badge', 'crachá'],
+  ['class', 'turma'], ['classroom', 'sala de aula'], ['corridor', 'corredor'], ['reception', 'recepção'], ['receptionist', 'recepcionista'],
+  ['teacher', 'professor / professora'], ['student', 'estudante, aluno'], ['classmate', 'colega de turma'], ['guest', 'convidado'], ['host', 'anfitrião'],
+  ['form', 'ficha, formulário'], ['card', 'cartão'], ['café', 'café (lugar)'], ['country', 'país'], ['nationality', 'nacionalidade'], ['flag', 'bandeira'], ['city', 'cidade'], ['car', 'carro'],
+  ['I’m = I am', 'eu sou / eu estou'], ['you’re = you are', 'tu és / você é'], ['he’s = he is', 'ele é'], ['she’s = she is', 'ela é'], ['it’s = it is', 'é (coisa)'],
+  ['I’m not', 'eu não sou'], ['you aren’t', 'tu não és'], ['isn’t = is not', 'não é'],
+  ['What’s your name?', 'Como te chamas? / Qual é o teu nome?'], ['My name’s …', 'O meu nome é …'], ['Nice to meet you.', 'Muito prazer.'], ['Nice to meet you, too.', 'Igualmente, muito prazer.'],
+  ['Are you in Class Two?', 'Estás na turma dois?'], ['Yes, I am.', 'Sim, estou / sou.'], ['No, I’m not.', 'Não, não estou / não sou.'],
+  ['Where are you from?', 'De onde és?'], ['I’m from Angola.', 'Sou de Angola.'], ['And you?', 'E tu?'], ['too', 'também'],
+  ['Who is this?', 'Quem é este / esta?'], ['This is …', 'Este / esta é …'],
+  ['How do you spell your surname?', 'Como se soletra o teu apelido?'], ['Can you say that again, please?', 'Podes repetir, por favor?'], ['Is that right?', 'Está certo?'], ['Yes, that’s right.', 'Sim, está certo.'],
+  ['Thank you.', 'Obrigado / obrigada.'], ['please', 'por favor'], ['Come in, please.', 'Entra, por favor.'],
+  ['Angola · Angolan', 'Angola · angolano/a'], ['Portugal · Portuguese', 'Portugal · português/portuguesa'], ['Brazil · Brazilian', 'Brasil · brasileiro/a'],
+  ['Mozambique · Mozambican', 'Moçambique · moçambicano/a'], ['Cape Verde · Cape Verdean', 'Cabo Verde · cabo-verdiano/a'], ['China · Chinese', 'China · chinês/chinesa'], ['Mexico · Mexican', 'México · mexicano/a'],
+  ['zero, one, two, three, four, five', 'zero, um, dois, três, quatro, cinco'], ['six, seven, eight, nine, ten', 'seis, sete, oito, nove, dez'],
+  ['he / she / it', 'ele / ela / (coisa)'], ['I / you', 'eu / tu'],
+];

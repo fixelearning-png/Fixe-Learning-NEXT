@@ -61,6 +61,9 @@ export const PT: Record<string, string> = {
   'All cards done.': 'Todos os cartões feitos.',
   'private: only you can see it': 'privado: só tu o vês',
   'Microphone not available. You can carry on without recording: answer out loud.': 'Microfone indisponível. Podes continuar sem gravar: responde em voz alta.',
+  'No mistakes yet. Keep going!': 'Ainda sem erros. Continua assim!',
+  'Not in this unit’s dictionary yet.': 'Ainda não está no dicionário desta unidade.',
+  'You answered:': 'Respondeste:',
   // Mensagens do servidor
   'Your password must have at least 10 characters.': 'A palavra-passe deve ter pelo menos 10 caracteres.',
   'Use letters and numbers in your password.': 'Usa letras e números na palavra-passe.',

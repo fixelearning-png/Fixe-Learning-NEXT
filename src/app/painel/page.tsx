@@ -56,8 +56,11 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ s
                   <h3 style={{ marginTop: 8 }} lang="en-GB">{l.title}</h3>
                   {l.summary_en && <p className="small muted"><Tr en={l.summary_en} pt={l.summary_pt} block /></p>}
                   <div className="progress" aria-label={`${pct}% complete`}><span style={{ width: `${pct}%` }} /></div>
-                  <p className="small muted">{l.required_done} / {l.required_total}</p>
-                  <Link className={`btn small ${done ? 'ghost' : ''}`} href={`/aula/${l.id}`}>{done ? 'Review' : l.required_done ? 'Continue' : 'Start'}</Link>
+                  <p className="small muted">{l.required_done} / {l.required_total}{l.score != null && <> · <b className={l.score >= 80 ? 'ok-text' : ''}>{l.score}%</b></>}</p>
+                  <div className="row">
+                    <Link className={`btn small ${done ? 'ghost' : ''}`} href={`/aula/${l.id}`}>{done ? 'Review' : l.required_done ? 'Continue' : 'Start'}</Link>
+                    {l.required_done > 0 && <a className="linkbtn small" href={`/api/aula/${l.id}/relatorio`} download>📄 PDF</a>}
+                  </div>
                 </div>
               );
             })}

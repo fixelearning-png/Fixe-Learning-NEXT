@@ -101,7 +101,10 @@ export async function courseOutline(user: User, courseSlug: string) {
             (SELECT count(*) FROM activities a WHERE a.lesson_id=l.id AND a.required AND a.status='published')::int AS required_total,
             (SELECT count(*) FROM activity_progress p JOIN activities a ON a.id=p.activity_id WHERE a.lesson_id=l.id AND a.required AND p.user_id=$2 AND p.status='completed')::int AS required_done,
             (SELECT completed_at FROM lesson_progress lp WHERE lp.lesson_id=l.id AND lp.user_id=$2) AS completed_at,
-            (SELECT updated_at FROM lesson_progress lp WHERE lp.lesson_id=l.id AND lp.user_id=$2) AS last_seen
+            (SELECT updated_at FROM lesson_progress lp WHERE lp.lesson_id=l.id AND lp.user_id=$2) AS last_seen,
+            (SELECT round(100.0 * count(*) FILTER (WHERE r.value->>'c' = 'true') / nullif(count(*) FILTER (WHERE r.value->>'c' IN ('true','false')), 0))
+               FROM activity_progress p JOIN activities a ON a.id=p.activity_id AND a.required, jsonb_each(coalesce(p.state->'results','{}'::jsonb)) r
+              WHERE a.lesson_id=l.id AND p.user_id=$2)::int AS score
        FROM lessons l JOIN units un ON un.id=l.unit_id
       WHERE un.course_id=$1 AND l.status = ANY($3::text[]) ORDER BY un.position, l.position`, [course.id, user.id, statuses]);
   return { course, lessons };

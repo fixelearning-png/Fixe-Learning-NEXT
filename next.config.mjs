@@ -8,7 +8,7 @@ const security = [
 ];
 export default {
   poweredByHeader: false,
-  serverExternalPackages: ['pg', 'bcryptjs'],
+  serverExternalPackages: ['pg', 'bcryptjs', 'pdfkit'],
   experimental: { serverActions: { bodySizeLimit: '6mb' } },
   async headers() { return [{ source: '/:path*', headers: security }]; },
 };

@@ -42,7 +42,14 @@ export async function POST(req: Request) {
       const media = await resolveMedia(mediaRefs(a.content), u.id);
       const card = buildCards(a, media).find((c) => c.id === b.cardId);
       if (!card) return NextResponse.json({ error: 'Activity not found' }, { status: 404 });
-      return NextResponse.json(checkCard(card, b.answer));
+      const r = checkCard(card, b.answer);
+      // Guarda a resposta deste cartão (percentagem por actividade, lista de erros e PDF da aula).
+      const graded = !(card.kind === 'type' && card.free);
+      const rec = JSON.stringify({ [card.id]: { c: graded ? r.correct : null, g: typeof b.answer === 'string' ? b.answer.slice(0, 300) : b.answer } });
+      await q(`INSERT INTO activity_progress(user_id, activity_id, status, state, activity_version) VALUES ($1,$2,'in_progress',jsonb_build_object('results',$3::jsonb),$4)
+               ON CONFLICT (user_id, activity_id) DO UPDATE SET state = activity_progress.state || jsonb_build_object('results', coalesce(activity_progress.state->'results','{}'::jsonb) || $3::jsonb), updated_at=now()`,
+        [u.id, a.id, rec, a.version]);
+      return NextResponse.json(r);
     }
     if (b.action === 'visit') {
       await upsert(null, null);
