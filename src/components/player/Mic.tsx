@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from 'react';
 import Sticker from '@/components/Sticker';
 import { Tr } from '@/components/i18n';
 import { sfx } from './sfx';
+import { useAudio } from './media';
 
 const words = (t: string) => t.replace(/[’‘´]/g, "'").toLowerCase().replace(/[^a-z0-9' –-]/g, ' ').split(/[\s–-]+/).filter(Boolean);
 
@@ -15,6 +16,9 @@ type Props = { model: string; onModel: () => Promise<void> | void; onStart?: () 
 export default function Mic({ model, onModel, onStart, onDone, compact }: Props) {
   const [state, setState] = useState<'idle' | 'rec' | 'play' | 'done' | 'denied'>('idle');
   const [heard, setHeard] = useState<string | null>(null);
+  const { playUrl } = useAudio();
+  const alive = useRef(true);
+  useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
   const rec = useRef<MediaRecorder | null>(null);
   const sr = useRef<any>(null);
   const chunks = useRef<Blob[]>([]);
@@ -37,13 +41,16 @@ export default function Mic({ model, onModel, onStart, onDone, compact }: Props)
     r.ondataavailable = (e) => e.data.size && chunks.current.push(e.data);
     r.onstop = async () => {
       stream.getTracks().forEach((t) => t.stop());
+      if (!alive.current) return; // o aluno já saiu do cartão: não toca nada
       setState('play');
       const url = URL.createObjectURL(new Blob(chunks.current, { type: r.mimeType || 'audio/webm' }));
-      await new Promise<void>((res) => { const a = new Audio(url); a.onended = () => res(); a.onerror = () => res(); a.play().catch(() => res()); });
+      // A gravação toca no leitor da aula: pára sozinha quando o aluno muda de cartão.
+      await Promise.race([playUrl(url, 'rec'), new Promise((r2) => setTimeout(r2, 9000))]);
       URL.revokeObjectURL(url);
       await new Promise((r2) => setTimeout(r2, 300));
+      if (!alive.current) return;
       await onModel();
-      setState('done');
+      if (alive.current) setState('done');
     };
     // Reconhecimento de fala (nível 2), se o navegador tiver.
     const SR = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;

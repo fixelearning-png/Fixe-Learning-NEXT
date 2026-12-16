@@ -1828,6 +1828,91 @@
    }
   },
   {
+   "lesson": "L01",
+   "key": "card_nia",
+   "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
+   "lg": {
+    "path": "L01/img/card_nia.lg.webp",
+    "bytes": 30476,
+    "width": 1100,
+    "height": 760
+   },
+   "sm": {
+    "path": "L01/img/card_nia.sm.webp",
+    "bytes": 13270,
+    "width": 550,
+    "height": 380
+   }
+  },
+  {
+   "lesson": "L01",
+   "key": "card_beatriz",
+   "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
+   "lg": {
+    "path": "L01/img/card_beatriz.lg.webp",
+    "bytes": 27444,
+    "width": 1100,
+    "height": 760
+   },
+   "sm": {
+    "path": "L01/img/card_beatriz.sm.webp",
+    "bytes": 13022,
+    "width": 550,
+    "height": 380
+   }
+  },
+  {
+   "lesson": "L01",
+   "key": "card_mia",
+   "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
+   "lg": {
+    "path": "L01/img/card_mia.lg.webp",
+    "bytes": 29330,
+    "width": 1100,
+    "height": 760
+   },
+   "sm": {
+    "path": "L01/img/card_mia.sm.webp",
+    "bytes": 12858,
+    "width": 550,
+    "height": 380
+   }
+  },
+  {
+   "lesson": "L01",
+   "key": "card_alex",
+   "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
+   "lg": {
+    "path": "L01/img/card_alex.lg.webp",
+    "bytes": 32506,
+    "width": 1100,
+    "height": 760
+   },
+   "sm": {
+    "path": "L01/img/card_alex.sm.webp",
+    "bytes": 12968,
+    "width": 550,
+    "height": 380
+   }
+  },
+  {
+   "lesson": "L01",
+   "key": "card_nia_reception",
+   "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
+   "lg": {
+    "path": "L01/img/card_nia_reception.lg.webp",
+    "bytes": 35114,
+    "width": 1100,
+    "height": 760
+   },
+   "sm": {
+    "path": "L01/img/card_nia_reception.sm.webp",
+    "bytes": 15620,
+    "width": 550,
+    "height": 380
+   }
+  },
+  {
    "lesson": "L02",
    "key": "card_you_ana",
    "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",

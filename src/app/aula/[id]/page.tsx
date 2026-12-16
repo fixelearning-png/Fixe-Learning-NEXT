@@ -36,7 +36,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
       <div className="narrow card locked-card">
         <Sticker name="lock" size={72} />
         <h1>This lesson is locked</h1>
-        <p><Tr en={`Finish the previous lesson with at least ${PASS_MARK}% to unlock it.`} pt={`Termina a aula anterior com pelo menos ${PASS_MARK}% para a desbloquear.`} block /></p>
+        <p><Tr en={`Finish the previous lesson with at least ${PASS_MARK}% and record its final speaking task to unlock it.`} pt={`Termina a aula anterior com pelo menos ${PASS_MARK}% e grava a tarefa final falada para a desbloquear.`} block /></p>
         <Link className="btn orange big" href="/painel">Back to dashboard</Link>
       </div>
     );
@@ -58,7 +58,9 @@ export default async function Page({ params, searchParams }: { params: Promise<{
     const seed = String(Date.now());
     activities = activities.filter((x) => x.required).map((x) => {
       const st: any = pr.map[x.id]?.state ?? {};
-      const wrong = x.cards.filter((c) => st.results?.[c.id]?.c === false && st.retry?.[c.id]?.c !== true)
+      const said = (v: any) => v?.o === true || v?.o === 'rec';
+      // Erros por corrigir e frases que o aluno ainda não disse em voz alta.
+      const wrong = x.cards.filter((c) => (c.kind === 'speak' ? !said(st.results?.[c.id]) && !said(st.retry?.[c.id]) : st.results?.[c.id]?.c === false && st.retry?.[c.id]?.c !== true))
         .map((c) => ({ ...c, options: c.options && !c.multi ? shuffle(c.options, c.id + seed) : c.options }));
       return { ...x, cards: wrong };
     }).filter((x) => x.cards.length);

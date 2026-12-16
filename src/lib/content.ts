@@ -122,15 +122,19 @@ export async function courseOutline(user: User, courseSlug: string) {
             (SELECT round(100.0 * count(*) FILTER (WHERE r.value->>'c' = 'true' OR p.state->'retry'->r.key->>'c' = 'true') / nullif(count(*) FILTER (WHERE r.value->>'c' IN ('true','false')), 0))
                FROM activity_progress p JOIN activities a ON a.id=p.activity_id AND a.required, jsonb_each(coalesce(p.state->'results','{}'::jsonb)) r
               WHERE a.lesson_id=l.id AND p.user_id=$2)::int AS unlock_score,
-            EXISTS (SELECT 1 FROM lesson_unlocks x WHERE x.lesson_id=l.id AND x.user_id=$2) AS manual_unlock
+            EXISTS (SELECT 1 FROM lesson_unlocks x WHERE x.lesson_id=l.id AND x.user_id=$2) AS manual_unlock,
+            (SELECT count(*) FROM activities a WHERE a.lesson_id=l.id AND a.required AND a.status='published' AND a.type='oral' AND a.content->'steps' @> '[{"step":"final"}]')::int AS oral_final_total,
+            (SELECT count(DISTINCT r.activity_id) FROM oral_recordings r WHERE r.lesson_id=l.id AND r.user_id=$2)::int AS oral_final_done
        FROM lessons l JOIN units un ON un.id=l.unit_id
       WHERE un.course_id=$1 AND l.status = ANY($3::text[]) ORDER BY un.position, l.position`, [course.id, user.id, statuses]);
   // Percurso sequencial: a aula seguinte abre quando a anterior está concluída com pelo menos PASS_MARK %
-  // (contam as correcções feitas em «Practise my mistakes»), ou quando o professor a desbloqueia.
+  // (contam as correcções feitas em «Practise my mistakes») e com a tarefa final falada gravada, ou quando o professor a desbloqueia.
   let open = true;
   for (const l of lessons) {
     l.complete = l.required_total > 0 && l.required_done >= l.required_total;
-    l.passed = l.complete && (l.unlock_score ?? 100) >= PASS_MARK;
+    // Com tarefa final falada, a aula seguinte só abre depois de a gravar (o professor pode desbloquear).
+    l.oral_ok = l.oral_final_done >= l.oral_final_total;
+    l.passed = l.complete && (l.unlock_score ?? 100) >= PASS_MARK && l.oral_ok;
     l.locked = user.role === 'student' && !open && !l.manual_unlock;
     open = !!l.passed;
   }

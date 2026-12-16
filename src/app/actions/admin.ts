@@ -364,3 +364,17 @@ export async function unlockLessonAction(fd: FormData) {
   await audit(u.id, 'lesson.unlock', 'lesson', lesson, { student });
   revalidatePath(back.startsWith('/') ? back : '/professor');
 }
+
+/** Comentário do professor a uma gravação da tarefa final falada (o aluno recebe uma notificação). */
+export async function saveOralNoteAction(fd: FormData) {
+  const u = await requireUser(['teacher', 'admin', 'coordinator']);
+  const id = String(fd.get('id') ?? ''); const note = String(fd.get('note') ?? '').trim().slice(0, 1000); const back = String(fd.get('back') ?? '/professor');
+  if (!/^[0-9a-f-]{36}$/.test(id)) return;
+  const r = await q1<{ user_id: string; lesson_id: string }>('SELECT user_id, lesson_id FROM oral_recordings WHERE id=$1', [id]);
+  if (!r) return;
+  if (u.role === 'teacher' && !(await teacherHasStudent(u.id, r.user_id))) return;
+  await q('UPDATE oral_recordings SET teacher_note=$2, reviewed_by=$3, reviewed_at=now() WHERE id=$1', [id, note || null, u.id]);
+  await audit(u.id, 'oral.review', 'oral_recording', id, {});
+  if (note) await notify(r.user_id, 'Your teacher listened to your speaking task', note, '/painel').catch(() => {});
+  revalidatePath(back.startsWith('/') ? back : '/professor');
+}

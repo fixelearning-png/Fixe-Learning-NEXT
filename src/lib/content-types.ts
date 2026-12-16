@@ -60,6 +60,18 @@ export type FormStep = {
 
 export type GuestCard = { key: string; image: string; first: string; surname: string; country: string };
 
+/** Um degrau da fala. ask/speaker/audio: pergunta que se ouve; say: frase-modelo; frame: ajuda com espaços. */
+export type OralStepSeed = {
+  step: 'repeat' | 'swap' | 'answer' | 'ask' | 'role' | 'me' | 'final';
+  image?: string; card?: { title: string; lines: string[] };
+  speaker?: string; ask?: string; audio?: string; cue?: number;
+  instruction?: string; instruction_pt?: string;
+  say?: string; sayAudio?: string; sayCue?: number;
+  frame?: string; keys?: string[]; hints?: string[]; seconds?: number;
+  accept?: string[]; // várias respostas certas
+  as?: string; // personagem que o aluno faz (voz do modelo)
+};
+
 /** block: bloco/objectivo da aula (os parabéns aparecem no fim de cada bloco). */
 export type ActivityContent = { block?: string } & (
   | { type: 'intro'; image?: string; heading: string; text_en: string; text_pt: string; objectives_en?: string[]; mission_en?: string; mission_pt?: string }
@@ -83,7 +95,8 @@ export type ActivityContent = { block?: string } & (
     }
   | { type: 'gapfill'; bank?: string[]; items: GapItem[]; note?: string }
   | { type: 'typed'; image?: string; audio?: string; transcriptAfter?: boolean; items: TypedItem[] }
-  | { type: 'listen_repeat'; audio: string; image?: string; words?: { label: string; sub?: string; cue: number }[]; tip_en?: string; tip_pt?: string }
+  | { type: 'listen_repeat'; audio: string; image?: string; words?: { label: string; sub?: string; cue: number }[]; tip_en?: string; tip_pt?: string; speak?: boolean }
+  | { type: 'oral'; image?: string; steps: OralStepSeed[] }
   | {
       type: 'dialogue';
       audio?: string; // falas vêm das marcas (cues) do áudio
@@ -92,6 +105,7 @@ export type ActivityContent = { block?: string } & (
       check?: ChoiceItem; // pergunta curta de compreensão antes do modelo (não pontuada)
       roleplay?: boolean;
       roles?: string[];
+      speakAs?: string; // diálogo falado: o aluno diz as falas desta personagem
     }
   | { type: 'grammar'; table?: { head: string[]; rows: string[][] }; panels?: { title: string; rows: string[]; note?: string; image?: string; pics?: string[] }[]; example?: Line[]; rule?: string }
   | { type: 'flashcards'; audio?: string; cards: { image?: string; flag?: string; front: string; back: string; cue?: number; label?: string }[] }

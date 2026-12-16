@@ -60,6 +60,12 @@ export const TASKS = {
   tap: { icon: 'next', en: 'Tap.', pt: 'Toca.' },
   read: { icon: 'book', en: 'Read.', pt: 'Lê.' },
   speak: { icon: 'mic', en: 'Say it.', pt: 'Diz em voz alta.' },
+  say: { icon: 'mic', en: 'Listen and say.', pt: 'Ouve e diz.' },
+  answer: { icon: 'mic', en: 'Answer.', pt: 'Responde em voz alta.' },
+  ask: { icon: 'mic', en: 'Ask.', pt: 'Pergunta em voz alta.' },
+  role: { icon: 'mic', en: 'Say your line.', pt: 'Diz a tua fala.' },
+  aboutme: { icon: 'mic', en: 'Talk about you.', pt: 'Fala de ti.' },
+  final: { icon: 'mic', en: 'Speak and record.', pt: 'Fala e grava.' },
   complete: { icon: 'write', en: 'Complete.', pt: 'Completa.' },
   nationality: { icon: 'words', en: 'Tap the nationality.', pt: 'Toca na nacionalidade.' },
 } as const satisfies Record<string, { icon: StickerName; en: string; pt: string }>;

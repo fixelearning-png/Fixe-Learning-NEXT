@@ -4,6 +4,11 @@
 import type { ActivityContent, Line } from './content-types';
 import { norm, normSpelling } from './grading';
 import type { TaskName } from '@/components/Sticker';
+import { oralCheck, type OralMark } from './oral';
+import { voiceFor } from './phrases';
+
+/** Degraus da fala (beginner): repetir → trocar uma palavra → responder → perguntar → diálogo falado → falar de si → tarefa final. */
+export type OralStep = 'repeat' | 'swap' | 'answer' | 'ask' | 'role' | 'me' | 'final';
 
 type MediaLike = Record<string, { cues?: { start: number; end: number; text: string }[] } | undefined>;
 
@@ -11,7 +16,7 @@ export type Bubble = { s?: string; t: string; t_pt?: string; audio?: string; cue
 export type Option = { label: string; image?: string; reply?: string };
 export type Card = {
   id: string;
-  kind: 'info' | 'choice' | 'type' | 'listen' | 'video' | 'prompt' | 'checklist';
+  kind: 'info' | 'choice' | 'type' | 'listen' | 'video' | 'prompt' | 'checklist' | 'speak';
   task?: TaskName; // instrução-padrão com sticker (Listen and tap, Look and tap…)
   key?: string; // chave da resposta nas actividades pontuadas (para a submissão final)
   title?: string;
@@ -33,13 +38,24 @@ export type Card = {
   items?: string[]; timer?: number;
   model?: string; // forma-modelo mostrada depois (cartões de produção / prompt)
   after?: { audio?: string; cue?: number }; // áudio do modelo depois de responder
+  // --- fala (kind 'speak') ---
+  step?: OralStep;
+  say?: string; // frase que o aluno diz (visível em «repeat» e «role»; nos outros só aparece depois)
+  frame?: string; // ajuda: «My name’s ___. I’m in Class ___.»
+  hints?: string[]; // tarefa final: tópicos
+  seconds?: number; // tempo máximo de gravação
+  record?: boolean; // tarefa final: a gravação vai para o professor
+  keys?: string[]; // palavras obrigatórias (só no servidor)
+  voice?: 'M' | 'F'; // voz da frase certa (personagem que a diz)
   // --- só no servidor (retirado antes de enviar) ---
   answer?: string | string[];
   accept?: string[]; spelling?: boolean; pattern?: string; fix?: string; free?: boolean;
   explain?: string; explain_pt?: string;
 };
 /** say: frase completa e certa que se ouve depois de responder (nunca a opção errada). */
-export type CheckResult = { correct: boolean; expected: string; explain?: string; explain_pt?: string; fixed?: string; say?: string };
+export type CheckResult = { correct: boolean; expected: string; explain?: string; explain_pt?: string; fixed?: string; say?: string;
+  /** fala: true (percebido), false (tentou, não percebido), 'rec' (gravado sem reconhecimento), 'skip' (não falou) */
+  oral?: boolean | 'rec' | 'skip'; marks?: OralMark[] };
 
 const NAMES = ['Alex', 'Mia', 'Teacher Carlos', 'Nia', 'Beatriz', 'Mateus'];
 const hash = (s: string) => { let h = 2166136261; for (const ch of s) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return h >>> 0; };
@@ -136,6 +152,12 @@ export function buildCards(act: { slug: string; content: ActivityContent; title?
       break;
     case 'listen_repeat': {
       const q = cues(c.audio);
+      if (c.speak && (c.words || q.length)) {
+        // Piloto da fala: ouvir o modelo e dizer (microfone é a tarefa principal, com correcção).
+        if (c.words) c.words.forEach((w: any) => out.push({ id: id(`w${w.cue}`), kind: 'speak', step: 'repeat', big: w.label, sub: w.sub, say: w.sub ?? w.label, audio: c.audio, cue: w.cue, autoplay: true }));
+        else q.forEach((x, i) => { const l = splitLine(x.text); out.push({ id: id(i), kind: 'speak', step: 'repeat', image: c.image, sub: l.s || undefined, say: l.t, audio: c.audio, cue: i, autoplay: true }); });
+        break;
+      }
       if (c.words) c.words.forEach((w: any) => out.push({ id: id(`w${w.cue}`), kind: 'listen', big: w.label, sub: w.sub, audio: c.audio, cue: w.cue, autoplay: true }));
       else if (q.length) q.forEach((x, i) => { const l = splitLine(x.text); out.push({ id: id(i), kind: 'listen', image: c.image, bubbles: [{ s: l.s, t: l.t, audio: c.audio, cue: i }], audio: c.audio, cue: i, autoplay: true }); });
       else out.push({ id: id('l'), kind: 'info', image: c.image, audio: c.audio, text: c.tip_en, text_pt: c.tip_pt });
@@ -146,12 +168,19 @@ export function buildCards(act: { slug: string; content: ActivityContent; title?
       const lines: Bubble[] = q.length ? q.map((x, i) => ({ ...splitLine(x.text), audio: c.audio, cue: i })) : (c.lines ?? []).map((l: Line) => ({ ...l }));
       if (c.check) out.push({ id: id('check'), kind: 'choice', task: c.check.task, image: c.image, audio: c.audio, autoplay: true, prompt: c.check.prompt, options: c.check.options.map((label: string) => ({ label })), answer: c.check.answer });
       out.push({ id: id('listen'), kind: 'info', image: c.image, bubbles: lines, progressive: true, audio: c.audio });
-      if (c.roleplay) {
+      if (c.speakAs) {
+        // Diálogo falado: as falas da outra personagem ouvem-se; as da personagem do aluno são ditas pelo aluno.
+        lines.forEach((l, i) => {
+          if (l.s !== c.speakAs) return;
+          const prev = i > 0 && lines[i - 1].s !== c.speakAs ? [lines[i - 1]] : [];
+          out.push({ id: id(`s${i}`), kind: 'speak', step: 'role', image: c.image, bubbles: prev, prompt: `You are ${c.speakAs}.`, say: l.t, after: { audio: l.audio, cue: l.cue }, voice: voiceFor(c.speakAs) });
+        });
+      } else if (c.roleplay) {
         const texts = lines.map((l) => l.t);
         lines.forEach((l, i) => {
           if (!l.s) return;
           const prev = i > 0 ? [lines[i - 1]] : [];
-          out.push({ id: id(`r${i}`), kind: 'choice', image: c.image, bubbles: prev, prompt: `${l.s}:`, options: opts(l.t, pickDistractors(l.t, texts, 2, id(`r${i}`)), id(`r${i}o`)), answer: l.t, after: { audio: l.audio, cue: l.cue } });
+          out.push({ id: id(`r${i}`), kind: 'choice', image: c.image, bubbles: prev, prompt: `${l.s}:`, options: opts(l.t, pickDistractors(l.t, texts, 2, id(`r${i}`)), id(`r${i}o`)), answer: l.t, after: { audio: l.audio, cue: l.cue }, voice: voiceFor(l.s) });
         });
       }
       break;
@@ -198,6 +227,16 @@ export function buildCards(act: { slug: string; content: ActivityContent; title?
     case 'speaking_cards':
       c.cards.forEach((k: any, i: number) => k.questions.forEach((qq: string, j: number) => out.push({ id: id(`${i}-${j}`), kind: 'prompt', big: qq, sub: `${k.heading} · ${k.student}`, model: k.models[j] })));
       break;
+    case 'oral':
+      c.steps.forEach((st: any, i: number) => out.push({
+        id: id(i), kind: 'speak', step: st.step, image: st.image ?? (i === 0 ? c.image : undefined), card: st.card,
+        bubbles: st.ask ? [{ s: st.speaker, t: st.ask, audio: st.audio, cue: st.cue }] : undefined,
+        prompt: st.instruction, prompt_pt: st.instruction_pt, say: st.say, frame: st.frame, hints: st.hints, seconds: st.seconds, record: st.step === 'final',
+        keys: st.keys, pattern: st.step === 'me' ? st.frame : undefined, after: st.sayAudio ? { audio: st.sayAudio, cue: st.sayCue } : undefined,
+        audio: st.step === 'repeat' ? st.sayAudio : undefined, cue: st.step === 'repeat' ? st.sayCue : undefined,
+        accept: st.accept, voice: voiceFor(st.as),
+      }));
+      break;
     case 'checklist':
       out.push({ id: id('check'), kind: 'checklist', image: c.image, items: c.items, timer: c.timer_s });
       break;
@@ -221,6 +260,7 @@ export function buildCards(act: { slug: string; content: ActivityContent; title?
 function defaultTask(k: Card, type: string): TaskName | undefined {
   if (k.kind === 'video') return 'watch';
   if (k.kind === 'listen') return 'repeat';
+  if (k.kind === 'speak') return ({ repeat: 'say', swap: 'speak', answer: 'answer', ask: 'ask', role: 'role', me: 'aboutme', final: 'final' } as const)[k.step ?? 'repeat'];
   if (k.kind === 'type') return k.free ? 'write' : (k.audio && !k.image ? 'listen' : 'write');
   if (k.kind === 'choice') {
     if (k.multi) return type === 'video' ? 'watchtick' : 'tap';
@@ -233,12 +273,13 @@ function defaultTask(k: Card, type: string): TaskName | undefined {
   return undefined;
 }
 
-const PRIVATE: (keyof Card)[] = ['answer', 'accept', 'spelling', 'pattern', 'fix', 'free', 'explain', 'explain_pt'];
+const PRIVATE: (keyof Card)[] = ['answer', 'accept', 'spelling', 'pattern', 'fix', 'free', 'explain', 'explain_pt', 'keys'];
 /** Cartão sem respostas, para o navegador. */
 export function publicCard(card: Card): Card {
   const c = { ...card };
   for (const k of PRIVATE) delete c[k];
   if (c.kind === 'choice' || c.kind === 'type') delete c.model; // o modelo revela a resposta: só vem depois, em CheckResult.say
+  if (c.kind === 'speak' && c.step !== 'repeat' && c.step !== 'role') delete c.say; // nos degraus de produção a frase só aparece depois
   return c;
 }
 
@@ -249,6 +290,7 @@ function fullSentence(card: Card, expected: string): string {
 }
 
 export function checkCard(card: Card, given: unknown): CheckResult {
+  if (card.kind === 'speak') return checkSpeak(card, given);
   const r = checkInner(card, given);
   if (card.kind === 'choice' && !card.multi) r.say = fullSentence(card, String(Array.isArray(card.answer) ? card.answer[0] : card.answer ?? ''));
   else if (card.kind === 'type') r.say = card.pattern ? (r.correct ? undefined : r.fixed) : (card.free ? card.model : fullSentence(card, String(card.answer ?? card.model ?? '')));
@@ -283,4 +325,19 @@ function checkInner(card: Card, given: unknown): CheckResult {
     return { correct: ok, expected: String(card.answer ?? ''), ...base };
   }
   return { correct: true, expected: '' };
+}
+
+/** Fala: given = { alts: [...] } (o que o navegador ouviu), 'norec' (gravou sem reconhecimento) ou 'skip' (não falou). */
+function checkSpeak(card: Card, given: unknown): CheckResult {
+  const model = card.say ?? '';
+  const base = { expected: model, say: model || undefined };
+  if (given === 'skip') return { correct: false, oral: 'skip', ...base };
+  if (card.step === 'final') return { correct: true, oral: 'rec', ...base };
+  const alts = (given && typeof given === 'object' && Array.isArray((given as any).alts) ? (given as any).alts : []).map(String).slice(0, 5);
+  if (!alts.length) return { correct: true, oral: 'rec', ...base };
+  // Várias respostas certas (ex.: «Yes, I am.» / «No, I’m not.»): vale a que estiver mais perto.
+  const models = card.accept?.length ? card.accept : [model];
+  let best = oralCheck(alts, models[0], { keys: card.keys, pattern: card.pattern }); let said = models[0];
+  for (const mo of models.slice(1)) { const r = oralCheck(alts, mo, { keys: card.keys }); if ((r.ok && !best.ok) || (r.ok === best.ok && r.score > best.score)) { best = r; said = mo; } }
+  return { correct: best.ok, oral: best.ok, marks: best.marks.length ? best.marks : undefined, expected: said, say: said || undefined };
 }

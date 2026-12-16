@@ -46,7 +46,9 @@ export async function POST(req: Request) {
       const r = checkCard(card, b.answer);
       // Guarda a resposta deste cartão (percentagem por actividade, lista de erros e PDF da aula).
       const graded = !(card.kind === 'type' && card.free);
-      const rec = JSON.stringify({ [card.id]: { c: graded ? r.correct : null, g: typeof b.answer === 'string' ? b.answer.slice(0, 300) : b.answer } });
+      // Fala: não entra na nota de leitura/escrita (c = null); fica em «o» (percebido / tentou / gravou / não falou).
+      const given = card.kind === 'speak' ? (Array.isArray(b.answer?.alts) ? String(b.answer.alts[0] ?? '').slice(0, 300) : b.answer) : typeof b.answer === 'string' ? b.answer.slice(0, 300) : b.answer;
+      const rec = JSON.stringify({ [card.id]: card.kind === 'speak' ? { c: null, o: r.oral ?? null, g: given } : { c: graded ? r.correct : null, g: given } });
       // «Practise my mistakes»: as correcções ficam em state.retry (a nota da 1.ª tentativa mantém-se para o professor e o PDF).
       const field = b.practice ? 'retry' : 'results';
       await q(`INSERT INTO activity_progress(user_id, activity_id, status, state, activity_version) VALUES ($1,$2,'in_progress',jsonb_build_object($5::text,$3::jsonb),$4)

@@ -2,13 +2,15 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import type { MediaInfo } from '@/lib/content';
 import { Tr } from '@/components/i18n';
-import { phraseUrl } from '@/lib/phrases';
+import { phraseUrl, type Voice } from '@/lib/phrases';
 
 type Ctx = {
   play: (m: MediaInfo, cue?: number | { start: number; end: number }) => Promise<void>;
   stop: () => void;
   /** Toca a gravação de uma frase em inglês, se existir (nunca a voz do navegador). */
-  say: (text: string, key?: string) => Promise<void>;
+  say: (text: string, key?: string, voice?: Voice) => Promise<void>;
+  /** Toca um endereço qualquer (gravação do aluno, palavra do dicionário) no mesmo leitor: nunca há dois sons ao mesmo tempo. */
+  playUrl: (url: string, key?: string) => Promise<void>;
   playing: string | null; // `${id}:${cue}` ou `tts:${key}`
   slow: boolean; toggleSlow: () => void; // modo lento (0,75×) para beginner
   lowData: boolean;
@@ -25,8 +27,9 @@ export function AudioProvider({ children, lowData }: { children: React.ReactNode
   const [slow, setSlow] = useState(false);
   const slowRef = useRef(false);
   useEffect(() => { try { const v = localStorage.getItem('fl-slow') === '1'; setSlow(v); slowRef.current = v; } catch {} }, []);
-  const toggleSlow = useCallback(() => setSlow((v) => { const n = !v; slowRef.current = n; try { localStorage.setItem('fl-slow', n ? '1' : '0'); } catch {} return n; }), []);
   const rate = (a: HTMLAudioElement) => { a.playbackRate = slowRef.current ? 0.75 : 1; (a as any).preservesPitch = true; };
+  // O modo lento aplica-se logo ao que está a tocar (antes só mudava no áudio seguinte).
+  const toggleSlow = useCallback(() => setSlow((v) => { const n = !v; slowRef.current = n; try { localStorage.setItem('fl-slow', n ? '1' : '0'); } catch {} if (ref.current && !ref.current.paused) rate(ref.current); return n; }), []);
 
   const finish = useCallback(() => {
     endAt.current = null;
@@ -55,8 +58,20 @@ export function AudioProvider({ children, lowData }: { children: React.ReactNode
   }, [finish]);
 
   /** Toca a gravação de uma frase (manifesto de áudios gravados). Sem gravação, não toca nada: a voz do navegador não é usada. */
-  const say = useCallback((text: string, key?: string) => {
-    const url = phraseUrl(text);
+  const playUrl = useCallback((url: string, key?: string) => {
+    const a = el();
+    a.pause(); finish();
+    return new Promise<void>((resolve) => {
+      done.current = resolve;
+      endAt.current = null;
+      setPlaying(`url:${key ?? url}`);
+      a.src = url; a.currentTime = 0; a.playbackRate = 1;
+      a.play().catch(() => finish());
+    });
+  }, [finish, el]);
+
+  const say = useCallback((text: string, key?: string, voice?: Voice) => {
+    const url = phraseUrl(text, voice);
     const a = el();
     a.pause(); finish();
     if (!url) return Promise.resolve();
@@ -86,7 +101,7 @@ export function AudioProvider({ children, lowData }: { children: React.ReactNode
     });
   }, [finish, lowData, el]);
 
-  return <AudioCtx.Provider value={{ play, stop, say, playing, lowData, slow, toggleSlow }}>{children}</AudioCtx.Provider>;
+  return <AudioCtx.Provider value={{ play, stop, say, playUrl, playing, lowData, slow, toggleSlow }}>{children}</AudioCtx.Provider>;
 }
 
 export function PlayButton({ m, cue, label = 'Listen', small, onEnd }: { m?: MediaInfo; cue?: number; label?: string; small?: boolean; onEnd?: () => void }) {

@@ -6,7 +6,7 @@ import { lesson02 } from '../content/unit1/lesson02';
 import { socialClub01 } from '../content/unit1/socialclub01';
 import { buildCards, checkCard } from '../src/lib/cards';
 import { GLOSSARY } from '../src/lib/glossary';
-import { phraseKey } from '../src/lib/phrases';
+import { phraseKey, voiceFor } from '../src/lib/phrases';
 import manifest from '../content/audio/phrases.json';
 
 type Item = { key: string; text: string; voice: 'F' | 'M'; where: string[] };
@@ -15,13 +15,16 @@ const out = new Map<string, Item>();
 const english = (t?: string) => !!t && /[a-z]/i.test(t) && !/[·_…]|^\d+$|:$|^[’']/.test(t.trim()) && !/^(Student|Card|Form|Ask|Tell|Introduce|Now you|Check:|Nationality\?)/.test(t.trim()) && t.length < 140;
 // Voz: perguntas numa voz (F) e respostas noutra (M); palavras e vocabulário sempre na mesma voz (F).
 const voiceOf = (t: string): 'F' | 'M' => (/\?$/.test(t.trim()) || !/\s/.test(t.trim()) || t.split(' ').length <= 2 ? 'F' : 'M');
-const add = (t: string | undefined, where: string): void => {
-  if (t && t.includes(' / ')) { t.split(' / ').forEach((x) => add(x, where)); return; }
+// Com personagem conhecida (Alex, Mia…), a frase tem de existir na voz dessa personagem (homem/mulher).
+const add = (t: string | undefined, where: string, v?: 'F' | 'M'): void => {
+  if (t && t.includes(' / ')) { t.split(' / ').forEach((x) => add(x, where, v)); return; }
   if (!english(t) || /^(i|you|he|she|it|yes, he|yes, she)$/i.test(t!.trim())) return;
   const text = t!.replace(/^“|”$/g, '').trim();
-  const key = phraseKey(text);
-  if (!key || (manifest as Record<string, string>)[key]) return;
-  const it = out.get(key) ?? { key, text, voice: voiceOf(text), where: [] };
+  const base = phraseKey(text);
+  const M = manifest as Record<string, string>;
+  const key = v ? `${v.toLowerCase()}|${base}` : base;
+  if (!base || M[key] || (!v && M[base])) return;
+  const it = out.get(key) ?? { key, text, voice: v ?? voiceOf(text), where: [] };
   if (!it.where.includes(where)) it.where.push(where);
   out.set(key, it);
 };
@@ -31,16 +34,17 @@ for (const L of [lesson01, lesson02, socialClub01]) {
     const w = `${L.code}/${a.slug}`;
     for (const c of buildCards({ slug: a.slug, content: a.content as any, title: a.title }, media)) {
       if (c.big) add(c.big, w);
-      if (c.prompt && !c.gap) add(c.prompt, w);
+      if (c.prompt && !c.gap && c.kind !== 'speak') add(c.prompt, w); // nos cartões de fala o enunciado é uma instrução
       c.goals?.forEach((g) => add(g, w));
       c.rows?.forEach((r) => r.split(' → ').forEach((x) => add(x, w)));
       c.items?.forEach((x) => add(x, w));
-      c.bubbles?.forEach((b) => { if (!b.audio) add(b.t, w); });
+      c.bubbles?.forEach((b) => { if (!b.audio) add(b.t, w, voiceFor(b.s)); });
+      if (c.kind === 'speak') { if (c.say && !(c.after?.audio) && !(c.step === 'repeat' && c.audio)) add(c.say, w, c.voice); c.accept?.forEach((x) => add(x, w, c.voice)); c.hints?.forEach((h) => add(h, w)); }
       c.passage?.forEach((p) => p.lines.forEach((l) => add(l, w)));
       // opções: só se ouvem ao tocar nas actividades de várias respostas; nas outras ouve-se a frase certa (r.say)
       c.options?.forEach((o) => { if (c.multi) add(o.label, w); if (o.reply) add(o.reply, w); });
       if (c.model) add(c.model, w);
-      if (c.kind === 'choice' && !c.multi) { const r = checkCard(c, ''); add(r.say, w); }
+      if (c.kind === 'choice' && !c.multi && !c.after?.audio) { const r = checkCard(c, ''); add(r.say, w, c.voice); }
       if (c.kind === 'type' && !c.pattern && !c.free) { const r = checkCard(c, ''); if (!c.spelling) add(r.say, w); }
     }
   }

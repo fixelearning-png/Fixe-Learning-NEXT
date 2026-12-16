@@ -24,5 +24,12 @@ export async function GET(req: Request, ctx: { params: Promise<{ kind: string; i
     if (!ok) return new Response('No access', { status: 403 });
     return serveFile(req, s.file_path, s.file_mime);
   }
+  if (kind === 'oral') {
+    const o = await q1<{ file_path: string; file_mime: string; owner: string }>('SELECT file_path, file_mime, user_id AS owner FROM oral_recordings WHERE id=$1', [id]);
+    if (!o) return new Response('Not found', { status: 404 });
+    const ok = o.owner === u.id || u.role === 'admin' || u.role === 'coordinator' || (u.role === 'teacher' && (await teacherHasStudent(u.id, o.owner)));
+    if (!ok) return new Response('No access', { status: 403 });
+    return serveFile(req, o.file_path, o.file_mime);
+  }
   return new Response('Not found', { status: 404 });
 }

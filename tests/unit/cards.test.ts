@@ -29,12 +29,12 @@ test('as respostas não saem do servidor', () => {
 });
 
 test('correcção automática da frase do aluno', () => {
-  const card = buildCards(lesson01.activities.find((x) => x.slug === 'hello') as any, {})[0];
+  const card = buildCards(lesson02.activities.find((x) => x.slug === 'hello-again') as any, {})[0];
   assert.equal(checkCard(card, 'Hi, I am Carlos').correct, true);
   assert.equal(checkCard(card, 'I’m Carlos.').correct, true);
   const r = checkCard(card, 'carlos');
   assert.equal(r.correct, false);
-  assert.equal(r.fixed, 'Hi! I’m Carlos.');
+  assert.equal(r.fixed, 'I’m Carlos.');
 });
 
 test('as chaves das actividades pontuadas coincidem com a correcção final', () => {

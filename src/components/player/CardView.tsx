@@ -8,7 +8,7 @@ import type { MediaInfo } from '@/lib/content';
 import type { Card, CheckResult } from '@/lib/cards';
 import { Tr } from '@/components/i18n';
 import Sticker from '@/components/Sticker';
-import { hasPhrase } from '@/lib/phrases';
+import { hasPhrase, voiceFor } from '@/lib/phrases';
 import { Img, useAudio, VideoPlayer } from './media';
 import { sfx } from './sfx';
 import Mic from './Mic';
@@ -16,6 +16,7 @@ import Mic from './Mic';
 export type CardDone = { given?: unknown; correct?: boolean };
 type Props = {
   card: Card;
+  activityId?: string;
   media: Record<string, MediaInfo>;
   check: (cardId: string, answer: unknown) => Promise<CheckResult>;
   onDone: (r: CardDone) => void;
@@ -85,13 +86,13 @@ function Bubbles({ list, media, progressive, onFinished }: { list: NonNullable<C
         for (let i = 0; i < list.length && alive; i++) {
           setShown(i + 1); const b = list[i]; const m = aud(media, b.audio);
           setCur(i);
-          if (m) await play(m, b.cue); else await capped(say(b.t), 7000);
+          if (m) await play(m, b.cue); else await capped(say(b.t, b.t, voiceFor(b.s)), 7000);
         }
         if (alive) { setCur(null); onFinished?.(); }
       } else if (list.length === 1) {
         const b = list[0]; const m = aud(media, b.audio);
         setCur(0);
-        if (m) await play(m, b.cue); else await capped(say(b.t), 7000);
+        if (m) await play(m, b.cue); else await capped(say(b.t, b.t, voiceFor(b.s)), 7000);
         if (alive) setCur(null);
         onFinished?.();
       } else onFinished?.();
@@ -107,7 +108,7 @@ function Bubbles({ list, media, progressive, onFinished }: { list: NonNullable<C
         const on = cur === i || (m ? playing === `${m.id}:${b.cue ?? 'all'}` : playing === `tts:${b.t}`);
         return (
           <button type="button" key={i} className={`bubble tap ${roles.indexOf(b.s) === 1 ? 'right' : ''} ${on ? 'playing' : ''}`}
-            onClick={() => (m ? play(m, b.cue) : say(b.t, b.t))} aria-label={`Listen: ${b.t}`}>
+            onClick={() => (m ? play(m, b.cue) : say(b.t, b.t, voiceFor(b.s)))} aria-label={`Listen: ${b.t}`}>
             {b.s && <span className="who">{b.s}</span>}<Tr en={b.t} pt={b.t_pt} block />
           </button>
         );
@@ -123,7 +124,11 @@ function ContinueBtn({ onClick, disabled, label = 'Continue' }: { onClick: () =>
 /** Linha fina na base do cartão: vai esvaziando até passar ao seguinte. */
 const Timeline = ({ ms, ok }: { ms: number; ok: boolean }) => <span className={`timeline ${ok ? 'ok' : 'bad'}`} style={{ animationDuration: `${ms}ms` }} aria-hidden />;
 
-export default function CardView({ card, media, check, onDone }: Props) {
+export default function CardView(props: Props) {
+  return props.card.kind === 'speak' ? <SpeakCard {...props} /> : <CardInner {...props} />;
+}
+
+function CardInner({ card, media, check, onDone }: Props) {
   const { play, say, stop } = useAudio();
   const [picked, setPicked] = useState<string[]>([]);
   const [res, setRes] = useState<CheckResult | null>(null);
@@ -140,7 +145,11 @@ export default function CardView({ card, media, check, onDone }: Props) {
   const doneArgs = useRef<CardDone>({});
   const [repeat, setRepeat] = useState<{ line: string; hear: () => Promise<void> } | null>(null);
   const [micOn, setMicOn] = useState(false);
-  const finish = (r: CardDone, delay = 0) => { if (doneRef.current) return; doneRef.current = true; setTimeout(() => { stop(); onDone(r); }, delay); };
+  // Quando o aluno sai do cartão (avança, muda de actividade pelo menu, vai ao painel), tudo o que estava pendente pára:
+  // o som deixa de tocar e as sequências (frase certa, «Repeat», diálogo) não continuam no ecrã seguinte nem o fazem avançar.
+  const alive = useRef(true);
+  useEffect(() => { alive.current = true; return () => { alive.current = false; stop(); }; /* eslint-disable-next-line */ }, []);
+  const finish = (r: CardDone, delay = 0) => { if (doneRef.current || !alive.current) return; doneRef.current = true; setTimeout(() => { if (!alive.current) return; stop(); onDone(r); }, delay); };
   useEffect(() => { if (left === null || left <= 0) return; const t = setTimeout(() => setLeft(left - 1), 1000); return () => clearTimeout(t); }, [left]);
 
   // Ao abrir, ouve-se o conteúdo principal (a palavra grande ou a pergunta), nunca a instrução.
@@ -184,6 +193,7 @@ export default function CardView({ card, media, check, onDone }: Props) {
     setBusy(true);
     let r: CheckResult;
     try { r = await check(card.id, given); } catch { r = { correct: true, expected: '' }; }
+    if (!alive.current) return;
     const free = card.kind === 'type' && r.correct && !!r.expected; // escrita livre: sem certo/errado
     if (!free) (r.correct ? sfx.correct : sfx.wrong)();
     const ms = r.correct ? RIGHT_MS : WRONG_MS;
@@ -191,16 +201,21 @@ export default function CardView({ card, media, check, onDone }: Props) {
     const t0 = Date.now();
     // Ouvir a frase completa e certa: gravação da aula, senão a frase gravada.
     await wait(r.correct ? 250 : 700);
+    if (!alive.current) return;
     const m = aud(media, card.after?.audio);
-    const hear = async () => { if (m) await capped(play(m, card.after?.cue), 7000); else if (r.say) await capped(say(r.say, r.say), 7000); };
+    const hear = async () => { if (!alive.current) return; if (m) await capped(play(m, card.after?.cue), 7000); else if (r.say) await capped(say(r.say, r.say, card.voice), 7000); };
+    if (!alive.current) return;
     await hear();
+    if (!alive.current) return;
     // Passo de repetição: a frase certa volta a aparecer sozinha, ouve-se outra vez e o aluno repete (pode gravar-se).
     const line = r.say ?? '';
     if (!card.multi && line.trim().split(/\s+/).length >= 2 && (m || hasPhrase(line)) && !(card.kind === 'type' && r.correct && r.expected)) {
       await wait(Math.max(r.correct ? 500 : 1200, ms - (Date.now() - t0)));
+      if (!alive.current) return;
       doneArgs.current = { given, correct: r.correct };
       setRepeat({ line, hear }); setHold(0);
-      await wait(350); await hear();
+      await wait(350); if (!alive.current) return; await hear();
+      if (!alive.current) return;
       const REPEAT_MS = 3800;
       setHold(REPEAT_MS); await wait(REPEAT_MS);
       if (!micUsed.current) finish(doneArgs.current);
@@ -408,4 +423,213 @@ function Hl({ t }: { t: string }) {
 
 function RoleCard({ c }: { c: { title: string; lines: string[] } }) {
   return <div className="badgeform"><div className="hd">{c.title.toUpperCase()}</div><div className="bd" lang="en-GB">{c.lines.map((l) => <div key={l} className="badgeline">{l}</div>)}</div></div>;
+}
+
+// ======================= FALA (escada da fala para beginner) =======================
+// Repetir → trocar uma palavra → responder → perguntar → diálogo falado → falar de si → tarefa final gravada.
+// Regras: ouvir sempre antes de falar; correcção generosa (palavras-chave, não pronúncia perfeita); sem cruz vermelha;
+// 2 tentativas; sem barra de tempo; «I can’t speak now» fica registado como «por falar».
+
+type RecState = 'idle' | 'rec' | 'denied';
+function useRecorder(maxSeconds: number, continuous: boolean) {
+  const [state, setState] = useState<RecState>('idle');
+  const rec = useRef<MediaRecorder | null>(null);
+  const sr = useRef<any>(null);
+  const chunks = useRef<Blob[]>([]);
+  const alts = useRef<string[]>([]);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const t0 = useRef(0);
+  const resolver = useRef<((r: { blob: Blob | null; alts: string[]; recognised: boolean; seconds: number }) => void) | null>(null);
+  // Só se sabe no navegador (no servidor não há microfone): decide-se depois de montar, para não haver diferenças na hidratação.
+  const [supported, setSupported] = useState(true);
+  const srOk = useRef(false);
+  const getSR = () => (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition || null;
+  useEffect(() => { setSupported(!!navigator.mediaDevices?.getUserMedia && typeof MediaRecorder !== 'undefined'); srOk.current = !!getSR(); }, []);
+  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); try { sr.current?.abort(); } catch {} try { if (rec.current?.state === 'recording') rec.current.stop(); } catch {} }, []);
+  const stop = () => {
+    if (timer.current) clearTimeout(timer.current);
+    try { sr.current?.stop(); } catch {}
+    if (rec.current?.state === 'recording') rec.current.stop();
+  };
+  const start = () => new Promise<{ blob: Blob | null; alts: string[]; recognised: boolean; seconds: number }>(async (resolve) => {
+    resolver.current = resolve;
+    let stream: MediaStream;
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch { setState('denied'); resolve({ blob: null, alts: [], recognised: false, seconds: 0 }); return; }
+    chunks.current = []; alts.current = [];
+    const r = new MediaRecorder(stream); rec.current = r;
+    r.ondataavailable = (e) => e.data.size && chunks.current.push(e.data);
+    r.onstop = () => {
+      stream.getTracks().forEach((t) => t.stop());
+      setState('idle');
+      // Espera um instante pelo resultado do reconhecimento, que chega depois de parar.
+      setTimeout(() => resolver.current?.({ blob: new Blob(chunks.current, { type: r.mimeType || 'audio/webm' }), alts: alts.current, recognised: srOk.current, seconds: (Date.now() - t0.current) / 1000 }), 450);
+    };
+    const SR = getSR();
+    if (SR) {
+      try {
+        const s = new SR(); sr.current = s; s.lang = 'en-GB'; s.interimResults = false; s.maxAlternatives = 4; s.continuous = continuous;
+        s.onresult = (e: any) => {
+          const res = Array.from(e.results) as any[];
+          // várias frases (tarefa final): junta as melhores; frase única: guarda as alternativas
+          alts.current = continuous ? [res.map((x) => x[0]?.transcript ?? '').join(' ')] : Array.from(res[res.length - 1] ?? []).map((x: any) => x.transcript as string);
+        };
+        s.onerror = (ev: any) => { if (ev?.error === 'not-allowed' || ev?.error === 'service-not-allowed' || ev?.error === 'network') srOk.current = false; };
+        // A frase acabou e foi reconhecida: pára sozinho. Se o reconhecimento falhar (sem rede, iPhone), continua a gravar até o aluno tocar.
+        s.onend = () => { if (!continuous && alts.current.length && rec.current?.state === 'recording') setTimeout(stop, 250); };
+        s.start();
+      } catch { srOk.current = false; }
+    }
+    t0.current = Date.now();
+    r.start(); setState('rec');
+    timer.current = setTimeout(stop, maxSeconds * 1000);
+  });
+  return { state, start, stop, supported };
+}
+
+function SpeakCard({ card, media, check, onDone, activityId }: Props) {
+  const { play, say, stop: stopAudio, playUrl } = useAudio();
+  const final = card.step === 'final';
+  const recd = useRecorder(card.seconds ?? (final ? 45 : 8), final);
+  const [phase, setPhase] = useState<'ready' | 'rec' | 'wait' | 'ok' | 'again' | 'show' | 'heard' | 'sent'>('ready');
+  const [res, setRes] = useState<CheckResult | null>(null);
+  const [tries, setTries] = useState(0);
+  const [mine, setMine] = useState<string | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const [heardText, setHeardText] = useState<string | null>(null);
+  const alive = useRef(true);
+  const doneRef = useRef(false);
+  useEffect(() => { alive.current = true; return () => { alive.current = false; stopAudio(); if (mine) URL.revokeObjectURL(mine); }; /* eslint-disable-next-line */ }, []);
+  const m = aud(media, card.audio);
+  const after = aud(media, card.after?.audio);
+  const visible = card.say; // frase visível só em «repeat» e «role»
+  // Ouvir o modelo: gravação da aula; senão a frase gravada.
+  const hearModel = async (text?: string) => {
+    if (!alive.current) return;
+    if (after) await capped(play(after, card.after?.cue), 8000);
+    else if (m && card.step === 'repeat') await capped(play(m, card.cue), 8000);
+    else if (text) await capped(say(text, text, card.voice), 8000);
+  };
+  // Ao abrir: no degrau «repetir» ouve-se primeiro o modelo (as perguntas dos outros degraus tocam nas falas).
+  useEffect(() => {
+    if (card.step !== 'repeat') return;
+    const t = setTimeout(() => { if (m) play(m, card.cue); else if (card.say) say(card.say, card.say, card.voice); }, 300);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const finish = () => { if (doneRef.current || !alive.current) return; doneRef.current = true; stopAudio(); onDone({ correct: res?.correct }); };
+
+  const talk = async () => {
+    if (phase === 'rec') { recd.stop(); return; }
+    stopAudio(); setErr(null); setPhase('rec');
+    const out = await recd.start();
+    if (!alive.current) return;
+    if (!out.blob) { setPhase('ready'); return; } // microfone recusado
+    if (mine) URL.revokeObjectURL(mine);
+    const url = URL.createObjectURL(out.blob); setMine(url);
+    setPhase('wait');
+    if (final) {
+      // A gravação vai para o professor.
+      const fd = new FormData();
+      fd.append('activityId', activityId ?? ''); fd.append('cardId', card.id); fd.append('seconds', String(Math.round(out.seconds)));
+      fd.append('transcript', out.alts[0] ?? ''); fd.append('file', out.blob, 'speech.webm');
+      try {
+        const r = await fetch('/api/oral', { method: 'POST', body: fd });
+        if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error ?? 'Upload failed');
+        const cr = await check(card.id, { alts: out.alts });
+        if (!alive.current) return;
+        setRes(cr); setPhase('sent'); sfx.correct();
+      } catch (e: any) { if (alive.current) { setErr(e?.message ?? 'Upload failed'); setPhase('ready'); } }
+      return;
+    }
+    const given = out.recognised && out.alts.length ? { alts: out.alts } : 'norec';
+    let r: CheckResult;
+    try { r = await check(card.id, given); } catch { r = { correct: true, expected: card.say ?? '', oral: 'rec' }; }
+    if (!alive.current) return;
+    setRes(r); const n = tries + 1; setTries(n);
+    if (r.oral === 'rec') { // sem reconhecimento (ex.: iPhone): ouve-se a gravação do aluno e logo o modelo, para comparar
+      setPhase('heard');
+      await capped(playUrl(url, 'mine'), 9000); if (!alive.current) return;
+      await wait(300); await hearModel(r.say);
+      return;
+    }
+    if (r.correct) {
+      sfx.correct(); setPhase('ok');
+      if (card.step === 'me') { setHeardText(out.alts[0] ?? null); return; } // resposta pessoal: o modelo (Alex) não se ouve
+      await wait(400); await hearModel(r.say); return;
+    }
+    setPhase(n >= 2 ? 'show' : 'again');
+    await wait(300); await hearModel(r.say);
+  };
+  const skip = async () => {
+    stopAudio();
+    let r: CheckResult; try { r = await check(card.id, 'skip'); } catch { r = { correct: false, expected: card.say ?? '', oral: 'skip' }; }
+    if (!alive.current) return;
+    setRes(r); setPhase('show');
+    if (!final) { await wait(250); await hearModel(r.say); }
+  };
+
+  // Conversa em mensagens: os outros falam em balões azuis à esquerda; o aluno fala sempre no balão laranja à direita.
+  // Sem instruções escritas no cartão: o balão laranja e o microfone já dizem que é a vez do aluno.
+  const side = !!(card.image || card.card);
+  const after_ = phase === 'ok' || phase === 'again' || phase === 'show' || phase === 'heard';
+  const marked = (txt: string) => res?.marks && phase !== 'ok'
+    ? res.marks.map((k, i) => <span key={i} className={k.ok ? 'w-ok' : 'w-miss'}>{k.w} </span>)
+    : <Say text={txt} audio={card.step === 'repeat' ? card.audio : card.after?.audio} cue={card.step === 'repeat' ? card.cue : card.after?.cue} media={media} />;
+  let mine_: React.ReactNode;
+  if (final) mine_ = <ul className="speak-hints">{card.hints?.map((h) => <li key={h}>{h}</li>)}</ul>;
+  else if (card.big) mine_ = <span className="bigmsg"><b>{card.big}</b>{card.sub && <span>{card.sub}</span>}</span>;
+  else if (visible) mine_ = marked(visible);
+  else if (phase === 'ok' && card.step === 'me' && heardText) mine_ = <span className="w-ok">{heardText}</span>;
+  else if (after_ && res?.say && card.step !== 'me') mine_ = marked(res.say);
+  else if (after_ && res?.say && card.step === 'me') mine_ = <><span className="frame">{frameOf(card.frame)}</span><span className="eg"><Say text={res.say} media={media} /></span></>;
+  else mine_ = <span className="frame">{frameOf(card.frame)}</span>;
+  const recording = phase === 'rec';
+  const canTalk = phase === 'ready' || phase === 'again' || phase === 'rec';
+  const done = phase === 'ok' || phase === 'sent';
+  return (
+    <div className="cardbody speakcard">
+      <div className={side ? 'split' : 'solo'}>
+        {side && <div className="media"><Picture card={card} media={media} />{card.card && <RoleCard c={card.card} />}</div>}
+        <div className="qa chat" lang="en-GB">
+          {card.bubbles?.map((b, i) => <Them key={i} b={b} media={media} />)}
+          <div className={`msg me ${done ? 'done' : ''} ${recording ? 'live' : ''}`}>
+            {mine_}{done && <Sticker name="tick" size={22} tone="ok" />}
+          </div>
+          <div className="chatbar">
+            {recd.supported && canTalk && (
+              <button type="button" className={`micround ${recording ? 'on' : ''}`} onClick={talk} aria-label={recording ? 'Stop' : 'Speak'} title={recording ? 'Stop' : 'Speak'}>
+                <Sticker name="mic" size={40} tone={recording ? 'orange' : 'navy'} />
+              </button>)}
+            {phase === 'wait' && <span className="loading" aria-hidden />}
+            {mine && !recording && phase !== 'wait' && <button type="button" className="iconbtn" onClick={() => playUrl(mine, 'mine')} aria-label="Hear my voice" title="Hear my voice"><Sticker name="audio" size={30} tone="line" /></button>}
+          </div>
+          {err && <p className="small" style={{ color: 'var(--bad)', margin: 0 }}>{err}</p>}
+          {recd.state === 'denied' && <p className="small muted" style={{ margin: 0 }}><Tr en="Allow the microphone in your browser." pt="Autoriza o microfone no navegador." /></p>}
+        </div>
+      </div>
+      {(phase === 'ok' || phase === 'show' || phase === 'heard' || phase === 'sent') ? <ContinueBtn onClick={finish} />
+        : (phase === 'ready' || phase === 'again' || !recd.supported) && <div className="cardfoot"><button type="button" className="iconbtn skipbtn" onClick={skip}
+            aria-label={final ? 'I can’t record now' : 'I can’t speak now'} title={final ? 'I can’t record now · Agora não posso gravar' : 'I can’t speak now · Agora não posso falar'}>
+            <Sticker name="mic" size={26} tone="line" /><span aria-hidden className="slash" /></button></div>}
+    </div>
+  );
+}
+
+/** Espaços do modelo («I’m ___.») como traços para completar. */
+function frameOf(f?: string) {
+  if (!f) return null;
+  return f.split(/(_+)/).map((x, i) => (/_+/.test(x) ? <span key={i} className="slot">&nbsp;</span> : <span key={i}>{x}</span>));
+}
+
+/** Balão de quem fala com o aluno: toca a fala ao abrir (se for a única) e de novo ao tocar. */
+function Them({ b, media }: { b: NonNullable<Card['bubbles']>[number]; media: Record<string, MediaInfo> }) {
+  const { play, say, playing } = useAudio();
+  const m = aud(media, b.audio);
+  useEffect(() => { const t = setTimeout(() => { if (m) play(m, b.cue); else say(b.t, b.t, voiceFor(b.s)); }, 250); return () => clearTimeout(t); /* eslint-disable-next-line */ }, []);
+  const on = m ? playing === `${m.id}:${b.cue ?? 'all'}` : playing === `tts:${b.t}`;
+  return (
+    <button type="button" className={`msg them ${on ? 'playing' : ''}`} onClick={() => (m ? play(m, b.cue) : say(b.t, b.t, voiceFor(b.s)))} aria-label={`Listen: ${b.t}`}>
+      {b.s && <span className="who">{b.s}</span>}{b.t}
+    </button>
+  );
 }

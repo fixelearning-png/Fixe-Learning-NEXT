@@ -32,6 +32,28 @@ export async function saveUpload(kind: 'payments' | 'submissions', file: File): 
   return { path: rel, mime };
 }
 
+const AUDIO: Record<string, string> = { 'audio/webm': '.webm', 'audio/ogg': '.ogg', 'audio/mp4': '.m4a', 'audio/wav': '.wav' };
+export const MAX_AUDIO = 4 * 1024 * 1024;
+/** Gravação de voz do aluno (tarefa final falada): valida a assinatura do ficheiro e o tamanho; grava em uploads/oral/. */
+export async function saveAudio(file: File): Promise<{ path: string; mime: string }> {
+  if (file.size === 0) throw Object.assign(new Error('The recording is empty.'), { status: 400 });
+  if (file.size > MAX_AUDIO) throw Object.assign(new Error('The recording is too long.'), { status: 400 });
+  const buf = Buffer.from(await file.arrayBuffer());
+  const mime = sniffAudio(buf);
+  if (!mime) throw Object.assign(new Error('Audio format not accepted.'), { status: 400 });
+  const rel = join('uploads', 'oral', `${randomUUID()}${AUDIO[mime]}`);
+  await fs.mkdir(safePath(join('uploads', 'oral', 'x')).replace(/x$/, ''), { recursive: true });
+  await fs.writeFile(safePath(rel), buf, { mode: 0o600 });
+  return { path: rel, mime };
+}
+function sniffAudio(b: Buffer): string | null {
+  if (b[0] === 0x1a && b[1] === 0x45 && b[2] === 0xdf && b[3] === 0xa3) return 'audio/webm';
+  if (b.subarray(0, 4).toString() === 'OggS') return 'audio/ogg';
+  if (b.subarray(4, 8).toString() === 'ftyp') return 'audio/mp4';
+  if (b.subarray(0, 4).toString() === 'RIFF' && b.subarray(8, 12).toString() === 'WAVE') return 'audio/wav';
+  return null;
+}
+
 function sniff(b: Buffer): string | null {
   if (b.subarray(0, 4).toString() === '%PDF') return 'application/pdf';
   if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return 'image/jpeg';
@@ -41,5 +63,5 @@ function sniff(b: Buffer): string | null {
 }
 
 export function mimeFor(rel: string) {
-  return ({ '.mp3': 'audio/mpeg', '.mp4': 'video/mp4', '.webp': 'image/webp', '.vtt': 'text/vtt; charset=utf-8', '.pdf': 'application/pdf', '.jpg': 'image/jpeg', '.png': 'image/png' } as Record<string, string>)[extname(rel)] ?? 'application/octet-stream';
+  return ({ '.mp3': 'audio/mpeg', '.mp4': 'video/mp4', '.webp': 'image/webp', '.vtt': 'text/vtt; charset=utf-8', '.pdf': 'application/pdf', '.jpg': 'image/jpeg', '.png': 'image/png', '.webm': 'audio/webm', '.ogg': 'audio/ogg', '.m4a': 'audio/mp4', '.wav': 'audio/wav' } as Record<string, string>)[extname(rel)] ?? 'application/octet-stream';
 }

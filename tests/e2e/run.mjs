@@ -16,7 +16,7 @@ const t0 = Date.now();
 const log = (step, ok, detail = '') => { report.push({ step, ok, detail, t: Math.round((Date.now() - t0) / 1000) }); console.log(`${ok ? '✔' : '✘'} ${step}${detail ? ' — ' + detail : ''}`); };
 const check = (step, cond, detail) => { log(step, !!cond, detail); if (!cond) throw new Error(`Falhou: ${step}`); };
 
-const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH ?? '/usr/bin/google-chrome', args: ['--autoplay-policy=no-user-gesture-required', '--mute-audio', '--no-sandbox'] });
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH ?? '/usr/bin/google-chrome', args: ['--autoplay-policy=no-user-gesture-required', '--mute-audio', '--no-sandbox', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] });
 const mobile = { ...devices['Pixel 7'] };
 const desktop = { viewport: { width: 1366, height: 860 } };
 let shot = 0;
@@ -183,6 +183,20 @@ try {
         if (val === 'Lema') { wrongDone = true; check('Ficha: correcção automática depois da resposta (Lema → Lima)', (await body.locator('.answerline', { hasText: 'Lima' }).count()) === 1); await snap(page, `mobile-ficha-${a.slug}`); }
         continue;
       }
+      // Fala: a tarefa final grava-se (microfone simulado) e vai para o professor; num cartão de cada actividade de fala
+      // o aluno grava a voz; nos outros usa «I can’t speak now» (fica registado como frase por dizer).
+      if (await stage.locator('.cardbody.speakcard').count()) {
+        if (await body.locator('button:has-text("Continue")').count()) { await body.locator('button:has-text("Continue")').click(); await page.waitForTimeout(500); continue; }
+        if (await body.locator('.micround').count()) {
+          const final = await body.locator('.skipbtn[aria-label*="record"]').count();
+          if (final || !opts.spoken) {
+            opts.spoken = true;
+            await body.locator('.micround').click(); await page.waitForTimeout(1800); await body.locator('.micround').click();
+            await body.locator('button:has-text("Continue")').waitFor({ timeout: 15000 });
+          } else await body.locator('.skipbtn').click();
+          await page.waitForTimeout(400); continue;
+        }
+      }
       const cont = body.locator('button:has-text("Continue"):not([disabled]), button:has-text("Start"):not([disabled]), button:has-text("speak now"):not([disabled])');
       if (await cont.count()) { await cont.first().click(); await page.waitForTimeout(500); continue; }
       await page.waitForTimeout(300); // ouvir e repetir, diálogos a tocar
@@ -232,6 +246,9 @@ try {
   await s2.goto(`${BASE}/aula/${L.L01.id}?a=__fim`); await s2.waitForSelector('text=Session completed!');
   await snap(s2, 'desktop-aula1-concluida');
   check('Aula 1 concluída (todas as actividades obrigatórias)', true);
+  const oral = (await db.query(`SELECT count(*)::int n FROM oral_recordings r JOIN users u ON u.id=r.user_id WHERE u.email=$1 AND r.lesson_id=$2`, [studentEmail, L.L01.id])).rows[0].n;
+  check('Fala: tarefa final gravada e guardada para o professor', oral === 1, `${oral} gravação`);
+  check('Fala: resultado no fim da aula (frases ditas / frases da aula)', (await s2.locator('.speakstat').count()) === 1, await s2.locator('.speakstat').innerText());
   check('Fim da sessão: nota final em percentagem', (await s2.locator('.celebrate.end .cel-pct').count()) === 1, await s2.locator('.celebrate.end .cel-pct').innerText());
   const pdfRes = await s2.request.get(`${BASE}/api/aula/${L.L01.id}/relatorio`);
   const pdfBuf = await pdfRes.body(); writeFileSync(`${OUT}/aula1-relatorio.pdf`, pdfBuf);
@@ -328,6 +345,13 @@ try {
   await tp.goto(`${BASE}/professor/turma/${k1}`);
   await snap(tp, 'mobile-professor-turma');
   check('AC-05 Professor vê a turma, regista presença e corrige tarefa', true);
+  const orow = tp.locator('section.card', { hasText: 'Speaking tasks' }).locator('.item', { hasText: 'Estudante de Teste' });
+  const osrc = await orow.locator('audio').getAttribute('src');
+  const ores = await tp.request.get(`${BASE}${osrc}`);
+  await orow.locator('input[name=note]').fill('Very good! Say “I’m” clearly.'); await orow.locator('button:has-text("Send")').click();
+  await tp.waitForTimeout(800);
+  const onote = (await db.query(`SELECT r.teacher_note FROM oral_recordings r JOIN users u ON u.id=r.user_id WHERE u.email=$1`, [studentEmail])).rows[0]?.teacher_note;
+  check('Fala: o professor ouve a gravação da tarefa final e deixa um comentário', ores.status() === 200 && /audio/.test(ores.headers()['content-type']) && /Very good/.test(onote ?? ''), `${ores.status()} ${ores.headers()['content-type']}`);
   const live = await tp.locator('a:has-text("(link)")').count();
   check('AC-07 Ligação da aula ao vivo visível ao professor da turma', live >= 1);
   await logout(tp);

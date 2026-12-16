@@ -71,6 +71,12 @@ CARDS = [
     # Lesson 01
     ('L01', 'card_secret_sara', None, [('Secret name', 'Sara')]),
     ('L01', 'card_role_mateus', img('L01', 'mateus'), [('Name', 'Mateus'), ('Class', '2')]),
+    # Fala (L01 piloto): o aluno é esta pessoa — mesmo cartão em todo o lado, em vez de crachás
+    ('L01', 'card_nia', img('L01', 'nia'), [('Name', 'Nia'), ('Class', '2')]),
+    ('L01', 'card_beatriz', img('L01', 'beatriz'), [('Name', 'Beatriz'), ('Class', '1')]),
+    ('L01', 'card_mia', img('L01', 'mia'), [('Name', 'Mia'), ('Class', '2')]),
+    ('L01', 'card_alex', img('L01', 'alex'), [('Name', 'Alex'), ('Class', '2')]),
+    ('L01', 'card_nia_reception', img('L01', 'nia'), [('Name', 'Nia'), ('Job', 'Receptionist')]),
     # Lesson 02
     ('L02', 'card_you_ana', None, [('Name', 'Ana'), ('Country', 'flag:L02/flag_angola')]),
     ('L02', 'card_beatriz', img('L02', 'beatriz'), [('Name', 'Beatriz'), ('Country', 'flag:L02/flag_cape_verde')]),

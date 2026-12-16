@@ -36,7 +36,7 @@ export default function Toolbar({ lessonId, refreshKey, grammar }: { lessonId: s
   const [open, setOpen] = useState(false); // telemóvel: botão que abre/fecha a barra
   const [dq, setDq] = useState(''); const [hits, setHits] = useState<DictHit[] | null>(null); const [busy, setBusy] = useState(false);
   const { support, on, toggle } = useLang();
-  const { slow, toggleSlow } = useAudio();
+  const { slow, toggleSlow, playUrl } = useAudio();
   const lookUp = async (e?: React.FormEvent) => {
     e?.preventDefault(); if (!dq.trim()) return;
     setBusy(true); setHits(null);
@@ -90,7 +90,7 @@ export default function Toolbar({ lessonId, refreshKey, grammar }: { lessonId: s
                 {hits?.map((h) => (
                   <div key={h.word} className="dicthit">
                     <div className="row"><b className="dictword" lang="en-GB">{h.word}</b>{h.phonetic && <span className="muted">{h.phonetic}</span>}
-                      {h.audio && <button type="button" className="hear" aria-label="Listen" onClick={() => { new Audio(h.audio!).play().catch(() => {}); }}><Sticker name="audio" size={30} tone="line" /></button>}</div>
+                      {h.audio && <button type="button" className="hear" aria-label="Listen" onClick={() => { playUrl(h.audio!, `dict:${h.word}`); }}><Sticker name="audio" size={30} tone="line" /></button>}</div>
                     {h.pt && <div className="dictpt" lang="pt-PT">{h.pt}</div>}
                     {h.meaning && <p className="small muted" lang="en-GB">{h.pos && <i>{h.pos} · </i>}{h.meaning}</p>}
                     {h.source === 'web' && <p className="small muted"><Tr en="This word is not in your lessons yet." pt="Esta palavra ainda não está nas tuas aulas." /></p>}

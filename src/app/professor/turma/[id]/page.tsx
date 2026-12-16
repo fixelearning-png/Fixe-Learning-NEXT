@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { requireUser, canManageClass } from '@/lib/authz';
 import { q, q1 } from '@/lib/db';
 import { ActionForm } from '@/components/Forms';
-import { createAssignmentAction, createLiveSessionAction, gradeSubmissionAction, saveAttendanceAction, unlockLessonAction } from '@/app/actions/admin';
+import { createAssignmentAction, createLiveSessionAction, gradeSubmissionAction, saveAttendanceAction, saveOralNoteAction, unlockLessonAction } from '@/app/actions/admin';
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Class' };
 const AT: Record<string, string> = { present: 'Present', late: 'Late', absent: 'Absent', excused: 'Excused absence' };
@@ -19,12 +19,19 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
       (SELECT json_object_agg(l.id, json_build_object('done', (SELECT count(*) FROM activity_progress p JOIN activities a ON a.id=p.activity_id WHERE a.lesson_id=l.id AND a.required AND p.user_id=u.id AND p.status='completed'),
                                                   'total', (SELECT count(*) FROM activities a WHERE a.lesson_id=l.id AND a.required AND a.status='published'),
                                                   'score', (SELECT round(100.0*sum(p.score)/nullif(sum(p.max_score),0)) FROM activity_progress p JOIN activities a ON a.id=p.activity_id WHERE a.lesson_id=l.id AND a.scored AND p.user_id=u.id),
-                                                  'unlocked', EXISTS (SELECT 1 FROM lesson_unlocks x WHERE x.lesson_id=l.id AND x.user_id=u.id)))
+                                                  'unlocked', EXISTS (SELECT 1 FROM lesson_unlocks x WHERE x.lesson_id=l.id AND x.user_id=u.id),
+                                                  'spoken', (SELECT count(*) FROM activity_progress p JOIN activities a ON a.id=p.activity_id, jsonb_each(coalesce(p.state->'results','{}'::jsonb)) r
+                                                              WHERE a.lesson_id=l.id AND a.required AND p.user_id=u.id AND r.value->>'o' IN ('true','rec')),
+                                                  'oral', (SELECT count(*) FROM activity_progress p JOIN activities a ON a.id=p.activity_id, jsonb_each(coalesce(p.state->'results','{}'::jsonb)) r
+                                                              WHERE a.lesson_id=l.id AND a.required AND p.user_id=u.id AND r.value ? 'o')))
          FROM lessons l JOIN units un ON un.id=l.unit_id WHERE un.course_id=$2) prog
     FROM class_members m JOIN users u ON u.id=m.user_id WHERE m.class_id=$1 ORDER BY u.name`, [id, k.course_id]);
   const sessions = await q<any>('SELECT * FROM live_sessions WHERE class_id=$1 ORDER BY starts_at', [id]);
   const att = await q<any>('SELECT a.* FROM attendance a JOIN live_sessions s ON s.id=a.live_session_id WHERE s.class_id=$1', [id]);
   const tasks = await q<any>('SELECT * FROM assignments WHERE class_id=$1 ORDER BY created_at DESC', [id]);
+  const orals = await q<any>(`SELECT r.id, r.seconds, r.transcript, r.teacher_note, r.created_at, u.name, l.code FROM oral_recordings r
+      JOIN users u ON u.id=r.user_id JOIN lessons l ON l.id=r.lesson_id JOIN class_members m ON m.user_id=r.user_id AND m.class_id=$1
+     ORDER BY r.created_at DESC LIMIT 60`, [id]);
   const subs = await q<any>('SELECT s.*, u.name FROM submissions s JOIN assignments a ON a.id=s.assignment_id JOIN users u ON u.id=s.user_id WHERE a.class_id=$1 ORDER BY s.created_at DESC', [id]);
   return (
     <div className="stack">
@@ -39,6 +46,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
             return (
               <tr key={s.id}><td><b>{s.name}</b><br /><span className="small muted">{s.email}</span></td>
                 {lessons.map((l, i) => { const p = s.prog?.[l.id]; return <td key={l.id}>{p ? `${p.done}/${p.total}` : '—'}{p?.score != null && <><br /><span className="small muted">{p.score}% ex.</span></>}
+                  {p?.oral > 0 && <><br /><span className="small muted" title="Sentences said aloud">🎤 {p.spoken}/{p.oral}</span></>}
                   {p?.done > 0 && <><br /><a className="small" href={`/api/aula/${l.id}/relatorio?student=${s.id}`} download>PDF report</a></>}
                   {i > 0 && (p?.unlocked ? <><br /><span className="tag ok small">Unlocked</span></> : <form action={unlockLessonAction}><input type="hidden" name="student" value={s.id} /><input type="hidden" name="lesson" value={l.id} /><input type="hidden" name="back" value={`/professor/turma/${id}`} /><button className="linkbtn small">Unlock</button></form>)}
                 </td>; })}
@@ -47,6 +55,20 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
           })}
         </tbody></table></div>
         {!students.length && <p className="muted">No students.</p>}
+      </section>
+
+      <section className="card"><h2>Speaking tasks</h2>
+        <p className="small muted">Final speaking task of each lesson, recorded by the students. Listen and leave a short comment.</p>
+        {orals.map((o) => (
+          <div key={o.id} className="item">
+            <b>{o.name}</b> · {o.code} · <span className="small muted">{new Date(o.created_at).toLocaleString('en-GB', { timeZone: u.timezone, dateStyle: 'medium', timeStyle: 'short' })}{o.seconds ? ` · ${o.seconds} s` : ''}</span>
+            <audio controls preload="none" src={`/api/files/oral/${o.id}`} style={{ display: 'block', width: '100%', marginTop: 6 }} />
+            {o.transcript && <p className="small muted" lang="en-GB">Heard: “{o.transcript}”</p>}
+            <form action={saveOralNoteAction} className="row"><input type="hidden" name="id" value={o.id} /><input type="hidden" name="back" value={`/professor/turma/${id}`} />
+              <input name="note" type="text" defaultValue={o.teacher_note ?? ''} placeholder="Comment for the student (e.g. Very good! Say “I’m” clearly.)" aria-label={`Comment: ${o.name}`} style={{ flex: 1 }} />
+              <button className="btn small">{o.teacher_note ? 'Update' : 'Send'}</button></form>
+          </div>))}
+        {!orals.length && <p className="muted">No recordings yet.</p>}
       </section>
 
       <section className="card"><h2>Live classes and attendance</h2>

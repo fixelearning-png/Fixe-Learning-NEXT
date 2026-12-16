@@ -107,11 +107,12 @@ export default function Player(p: Props) {
   const check = useCallback(async (cardId: string, answer: unknown): Promise<CheckResult> => {
     if (!act) return { correct: true, expected: '' };
     const r: CheckResult = await post({ activityId: act.id, action: 'check', cardId, answer, practice: p.practice || undefined });
-    const free = r.correct && !!r.expected && act.cards.find((c) => c.id === cardId)?.kind === 'type';
+    const kind = act.cards.find((c) => c.id === cardId)?.kind;
+    const free = r.correct && !!r.expected && kind === 'type';
     setProgress((pr) => {
       const cur = pr[act.id] ?? { status: 'in_progress', score: null, max_score: null, attempts: 0, state: {} };
       const f = p.practice ? 'retry' : 'results';
-      const n = { ...pr, [act.id]: { ...cur, state: { ...(cur.state ?? {}), [f]: { ...((cur.state as any)?.[f] ?? {}), [cardId]: { c: free ? null : r.correct, g: answer } } } } };
+      const n = { ...pr, [act.id]: { ...cur, state: { ...(cur.state ?? {}), [f]: { ...((cur.state as any)?.[f] ?? {}), [cardId]: kind === 'speak' ? { c: null, o: r.oral ?? null } : { c: free ? null : r.correct, g: answer } } } } };
       progressRef.current = n;
       return n;
     });
@@ -166,6 +167,20 @@ export default function Player(p: Props) {
     return t ? Math.round((c / t) * 100) : null;
   })();
   const PASS = 70;
+  // Fala: frases ditas (percebidas ou gravadas) / frases da aula; tarefa final gravada.
+  const said = (v: any) => v?.o === true || v?.o === 'rec';
+  const speakStat = (() => {
+    let t = 0, d = 0, finalTotal = 0, finalDone = 0; let finalSlug: string | null = null;
+    for (const a of required) for (const c of a.cards) {
+      if (c.kind !== 'speak') continue;
+      const st: any = progress[a.id]?.state ?? {};
+      const ok = said(st.results?.[c.id]) || said(st.retry?.[c.id]);
+      if (c.step === 'final') { finalTotal++; if (ok) finalDone++; else finalSlug = a.slug; continue; }
+      t++; if (ok) d++;
+    }
+    return { t, d, finalTotal, finalDone, finalSlug };
+  })();
+  const finalMissing = speakStat.finalTotal > speakStat.finalDone;
   const lessonPct = (() => {
     let c = 0, t = 0;
     for (const a of required) for (const [k, v] of Object.entries(progress[a.id]?.state?.results ?? {}) as any) { if (a.cards.some((x) => x.id === k) && v?.c != null) { t++; if (v.c) c++; } }
@@ -204,6 +219,9 @@ export default function Player(p: Props) {
     );
   };
   const card = act?.cards[ci];
+  // Só o cartão que está no ecrã pode avançar a aula (um cartão antigo nunca faz saltar o seguinte).
+  const curKey = useRef('');
+  curKey.current = act && card ? `${act.id}:${card.id}` : '';
 
   return (
     <AudioProvider lowData={p.lowData}>
@@ -253,7 +271,7 @@ export default function Player(p: Props) {
                   <button className="btn orange big" onClick={next} autoFocus>Continue</button>
                 </div>)
                 : stepDone ? <div className="stepdone" role="status"><Sticker name="check" size={88} tone="ok" /></div>
-                : <CardView key={`${act.id}:${card.id}`} card={card} media={p.media} check={check} onDone={onCardDone} />}
+                : <CardView key={`${act.id}:${card.id}`} card={card} activityId={act.id} media={p.media} check={check} onDone={(r) => { if (curKey.current === `${act.id}:${card.id}`) onCardDone(r); }} />}
             </div>
           </section>
         ) : (
@@ -268,15 +286,19 @@ export default function Player(p: Props) {
                   <div className="cel-title">Session completed!</div>
                   {unlockPct !== null && <div className={`cel-pct ${unlockPct >= 80 ? 'hi' : unlockPct >= PASS ? 'mid' : 'lo'}`}>{unlockPct}%</div>}
                   {unlockPct !== null && unlockPct < PASS && <p className="passmsg" lang="en-GB"><Tr en={`You need ${PASS}% to unlock the next lesson. Practise your mistakes!`} pt={`Precisas de ${PASS}% para desbloquear a aula seguinte. Pratica os teus erros!`} block /></p>}
+                  {speakStat.t > 0 && <div className="speakstat" lang="en-GB"><Sticker name="mic" size={34} tone="orange" /> <b>Speaking:</b> {speakStat.d} / {speakStat.t} <Tr en="sentences" pt="frases" /></div>}
+                  {speakStat.t > speakStat.d && <p className="passmsg"><Tr en={`You have ${speakStat.t - speakStat.d} sentences to say. Practise now?`} pt={`Tens ${speakStat.t - speakStat.d} frases por dizer. Queres praticar agora?`} block /></p>}
+                  {finalMissing && <p className="passmsg"><Tr en="Record your final speaking task to unlock the next lesson." pt="Grava a tarefa final falada para desbloquear a aula seguinte." block /></p>}
                   <div className="row center-row">
-                    {unlockPct !== null && unlockPct < PASS && <a className="btn orange big" href={`?practice=1`}><Sticker name="mistakes" size={30} tone="orange" /> Practise my mistakes</a>}
+                    {finalMissing && speakStat.finalSlug && <button className="btn orange big" onClick={() => go(p.activities.findIndex((a) => a.slug === speakStat.finalSlug))}><Sticker name="mic" size={30} tone="orange" /> Record my final task</button>}
+                    {((unlockPct !== null && unlockPct < PASS) || speakStat.t > speakStat.d) && <a className="btn orange big" href={`?practice=1`}><Sticker name="mistakes" size={30} tone="orange" /> {unlockPct !== null && unlockPct < PASS ? 'Practise my mistakes' : 'Say my sentences'}</a>}
                     <a className="btn ghost big" href={`/api/aula/${p.lesson.id}/relatorio`} download><Sticker name="pdf" size={30} /> My lesson report (PDF)</a>
                   </div>
                 </div>
                 : <div className="alert info"><Tr en={`${required.length - requiredDone} activities left.`} pt={`Faltam ${required.length - requiredDone} actividades.`} block /></div>}
               <div className="row">
                 {!coreComplete ? <button className="btn orange big" onClick={() => go(p.activities.findIndex((a) => a.required && !isDone(a.id)))}>Continue →</button>
-                  : unlockPct !== null && unlockPct < PASS ? null : p.next ? <Link className="btn orange big" href={`/aula/${p.next.id}`}>Next lesson: {p.next.title}</Link> : <Link className="btn orange big" href="/painel">Back to dashboard</Link>}
+                  : (unlockPct !== null && unlockPct < PASS) || finalMissing ? null : p.next ? <Link className="btn orange big" href={`/aula/${p.next.id}`}>Next lesson: {p.next.title}</Link> : <Link className="btn orange big" href="/painel">Back to dashboard</Link>}
                 {extras.length > 0 && coreComplete && <button className="btn ghost" onClick={() => go(p.activities.findIndex((a) => !a.required))}>Optional extension</button>}
               </div>
               <div className="hero small">
