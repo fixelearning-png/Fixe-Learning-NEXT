@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { apiUser, canAccessLesson } from '@/lib/authz';
 import { q, q1 } from '@/lib/db';
 import { jsonError, sameOrigin } from '@/lib/api';
-import { saveAudio } from '@/lib/storage';
+import { readAudio } from '@/lib/storage';
 import { buildCards } from '@/lib/cards';
 import { learningEvent } from '@/lib/audit';
 
@@ -21,11 +21,11 @@ export async function POST(req: Request) {
     if (!(await canAccessLesson(u, a.lesson_id))) return NextResponse.json({ error: 'No access to this lesson' }, { status: 403 });
     const card = buildCards(a, {}).find((c) => c.id === cardId);
     if (!card || card.kind !== 'speak' || !card.record) return NextResponse.json({ error: 'This card does not take recordings.' }, { status: 400 });
-    const saved = await saveAudio(file);
+    const saved = await readAudio(file);
     const seconds = Number(f.get('seconds')) || null;
     const transcript = String(f.get('transcript') ?? '').slice(0, 1000) || null;
-    const r = await q1<{ id: string }>(`INSERT INTO oral_recordings(user_id, lesson_id, activity_id, card_id, file_path, file_mime, seconds, transcript)
-      VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING id`, [u.id, a.lesson_id, a.id, cardId, saved.path, saved.mime, seconds, transcript]);
+    const r = await q1<{ id: string }>(`INSERT INTO oral_recordings(user_id, lesson_id, activity_id, card_id, data, file_mime, seconds, transcript)
+      VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING id`, [u.id, a.lesson_id, a.id, cardId, saved.buf, saved.mime, seconds, transcript]);
     // Conta como fala feita (o professor confirma a qualidade).
     await q(`INSERT INTO activity_progress(user_id, activity_id, status, state, activity_version) VALUES ($1,$2,'in_progress',jsonb_build_object('results',$3::jsonb),$4)
              ON CONFLICT (user_id, activity_id) DO UPDATE SET state = activity_progress.state || jsonb_build_object('results', coalesce(activity_progress.state->'results','{}'::jsonb) || $3::jsonb), updated_at=now()`,

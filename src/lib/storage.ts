@@ -32,19 +32,15 @@ export async function saveUpload(kind: 'payments' | 'submissions', file: File): 
   return { path: rel, mime };
 }
 
-const AUDIO: Record<string, string> = { 'audio/webm': '.webm', 'audio/ogg': '.ogg', 'audio/mp4': '.m4a', 'audio/wav': '.wav' };
 export const MAX_AUDIO = 4 * 1024 * 1024;
-/** Gravação de voz do aluno (tarefa final falada): valida a assinatura do ficheiro e o tamanho; grava em uploads/oral/. */
-export async function saveAudio(file: File): Promise<{ path: string; mime: string }> {
+/** Gravação de voz do aluno (tarefa final falada): valida a assinatura do ficheiro e o tamanho. Fica na base de dados. */
+export async function readAudio(file: File): Promise<{ buf: Buffer; mime: string }> {
   if (file.size === 0) throw Object.assign(new Error('The recording is empty.'), { status: 400 });
   if (file.size > MAX_AUDIO) throw Object.assign(new Error('The recording is too long.'), { status: 400 });
   const buf = Buffer.from(await file.arrayBuffer());
   const mime = sniffAudio(buf);
   if (!mime) throw Object.assign(new Error('Audio format not accepted.'), { status: 400 });
-  const rel = join('uploads', 'oral', `${randomUUID()}${AUDIO[mime]}`);
-  await fs.mkdir(safePath(join('uploads', 'oral', 'x')).replace(/x$/, ''), { recursive: true });
-  await fs.writeFile(safePath(rel), buf, { mode: 0o600 });
-  return { path: rel, mime };
+  return { buf, mime };
 }
 function sniffAudio(b: Buffer): string | null {
   if (b[0] === 0x1a && b[1] === 0x45 && b[2] === 0xdf && b[3] === 0xa3) return 'audio/webm';

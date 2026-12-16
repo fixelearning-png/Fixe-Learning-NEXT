@@ -25,11 +25,19 @@ export async function GET(req: Request, ctx: { params: Promise<{ kind: string; i
     return serveFile(req, s.file_path, s.file_mime);
   }
   if (kind === 'oral') {
-    const o = await q1<{ file_path: string; file_mime: string; owner: string }>('SELECT file_path, file_mime, user_id AS owner FROM oral_recordings WHERE id=$1', [id]);
-    if (!o) return new Response('Not found', { status: 404 });
+    const o = await q1<{ data: Buffer | null; file_mime: string; owner: string }>('SELECT data, file_mime, user_id AS owner FROM oral_recordings WHERE id=$1', [id]);
+    if (!o?.data) return new Response('Not found', { status: 404 });
     const ok = o.owner === u.id || u.role === 'admin' || u.role === 'coordinator' || (u.role === 'teacher' && (await teacherHasStudent(u.id, o.owner)));
     if (!ok) return new Response('No access', { status: 403 });
-    return serveFile(req, o.file_path, o.file_mime);
+    // Pedidos Range (Safari/iPhone precisam deles para tocar áudio).
+    const size = o.data.length; const base = { 'Content-Type': o.file_mime, 'Accept-Ranges': 'bytes', 'Cache-Control': 'private, max-age=3600', 'X-Content-Type-Options': 'nosniff' };
+    const m = /bytes=(\d*)-(\d*)/.exec(req.headers.get('range') ?? '');
+    if (m) {
+      const start = m[1] ? Number(m[1]) : Math.max(0, size - Number(m[2] || 0)); const end = m[1] && m[2] ? Math.min(Number(m[2]), size - 1) : size - 1;
+      if (start >= size || start > end) return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${size}` } });
+      return new Response(new Uint8Array(o.data.subarray(start, end + 1)), { status: 206, headers: { ...base, 'Content-Range': `bytes ${start}-${end}/${size}`, 'Content-Length': String(end - start + 1) } });
+    }
+    return new Response(new Uint8Array(o.data), { status: 200, headers: { ...base, 'Content-Length': String(size) } });
   }
   return new Response('Not found', { status: 404 });
 }
