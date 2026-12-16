@@ -137,6 +137,8 @@ export default function CardView({ card, media, check, onDone }: Props) {
   const [step, setStep] = useState(!card.rows?.some((r) => r.includes(' → ')));
   const doneRef = useRef(false);
   const micUsed = useRef(false);
+  const doneArgs = useRef<CardDone>({});
+  const [repeat, setRepeat] = useState<{ line: string; hear: () => Promise<void> } | null>(null);
   const [micOn, setMicOn] = useState(false);
   const finish = (r: CardDone, delay = 0) => { if (doneRef.current) return; doneRef.current = true; setTimeout(() => { stop(); onDone(r); }, delay); };
   useEffect(() => { if (left === null || left <= 0) return; const t = setTimeout(() => setLeft(left - 1), 1000); return () => clearTimeout(t); }, [left]);
@@ -190,8 +192,20 @@ export default function CardView({ card, media, check, onDone }: Props) {
     // Ouvir a frase completa e certa: gravação da aula, senão a frase gravada.
     await wait(r.correct ? 250 : 700);
     const m = aud(media, card.after?.audio);
-    if (m) await capped(play(m, card.after?.cue), 7000);
-    else if (r.say) await capped(say(r.say, r.say), 7000);
+    const hear = async () => { if (m) await capped(play(m, card.after?.cue), 7000); else if (r.say) await capped(say(r.say, r.say), 7000); };
+    await hear();
+    // Passo de repetição: a frase certa volta a aparecer sozinha, ouve-se outra vez e o aluno repete (pode gravar-se).
+    const line = r.say ?? '';
+    if (!card.multi && line.trim().split(/\s+/).length >= 2 && (m || hasPhrase(line)) && !(card.kind === 'type' && r.correct && r.expected)) {
+      await wait(Math.max(r.correct ? 500 : 1200, ms - (Date.now() - t0)));
+      doneArgs.current = { given, correct: r.correct };
+      setRepeat({ line, hear }); setHold(0);
+      await wait(350); await hear();
+      const REPEAT_MS = 3800;
+      setHold(REPEAT_MS); await wait(REPEAT_MS);
+      if (!micUsed.current) finish(doneArgs.current);
+      return;
+    }
     finish({ given, correct: r.correct }, Math.max(r.correct ? 500 : 1200, ms - (Date.now() - t0)));
   };
 
@@ -291,6 +305,24 @@ export default function CardView({ card, media, check, onDone }: Props) {
     </div>
   );
   const listenOnly = !card.image && !card.bubbles && card.audio && <div className="center"><AudioFab m={aud(media, card.audio)} cue={card.cue} autoplay={card.autoplay ?? true} /></div>;
+
+  // ---------- repetir a frase certa ----------
+  if (repeat) {
+    return (
+      <div className="cardbody">
+        <div className={side ? 'split' : 'solo'}>
+          {media_}
+          <div className="qa">
+            <p className="repeatlabel"><Sticker name="mic" size={34} tone="orange" /> Repeat.</p>
+            <h2 className="prompt repeatline" lang="en-GB"><Say text={repeat.line} media={media} /></h2>
+            <Mic model={repeat.line} onStart={() => { micUsed.current = true; setMicOn(true); }} onModel={repeat.hear} compact />
+            {micOn && <ContinueBtn onClick={() => finish(doneArgs.current)} />}
+          </div>
+        </div>
+        {!micOn && hold > 0 && <Timeline ms={hold} ok />}
+      </div>
+    );
+  }
 
   // ---------- escrever ----------
   if (card.kind === 'type') {

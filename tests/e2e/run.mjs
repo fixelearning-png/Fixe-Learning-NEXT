@@ -142,7 +142,7 @@ try {
     const start = page.url();
     const slugNow = async () => ((await stage.count()) ? a.slug : (await page.locator('section.stage[data-act]').count()) || (await page.locator('section.stage').count()) ? 'other' : a.slug);
     let wrongDone = false; let watched = false;
-    for (let guard = 0; guard < 400; guard++) {
+    for (let guard = 0; guard < 1500; guard++) {
       if ((await slugNow()) !== a.slug) return; // avançou sozinho para a actividade seguinte
       if (await stage.locator('.flashdone, .stepdone').count()) { await page.waitForTimeout(300); continue; }
       if (await stage.locator('.celebrate button:has-text("Continue")').count()) { await stage.locator('.celebrate button:has-text("Continue")').click(); await page.waitForTimeout(400); continue; } // parabéns no fim do bloco

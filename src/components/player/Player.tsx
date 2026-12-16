@@ -74,7 +74,7 @@ export default function Player(p: Props) {
     setOnline(navigator.onLine);
     let saved: string | null = null;
     try { saved = localStorage.getItem('fl-panel'); } catch {}
-    setPanel(saved === '1' && window.matchMedia('(min-width: 980px)').matches);
+    setPanel(false); // no computador a lista abre ao passar o rato; no telemóvel, com o botão ☰
     const on = () => { setOnline(true); flush(); };
     const off = () => setOnline(false);
     window.addEventListener('online', on); window.addEventListener('offline', off);
@@ -209,9 +209,10 @@ export default function Player(p: Props) {
     <AudioProvider lowData={p.lowData}>
       {!online && <div className="alert warn" role="status"><Tr en="You are offline. Your progress is saved on this device and sent when you reconnect." block /></div>}
       {toast && <div className="alert ok toast" role="status"><Tr en={toast} block /> <button className="linkbtn" onClick={() => setToast(null)}>Close</button></div>}
-      <div className={`player ${panel ? 'with-panel' : 'no-panel'}`}>
+      <div className="player no-panel">
         {panel && <div className="scrim" onClick={togglePanel} aria-hidden />}
-        <aside className="outline" aria-label="Session activities" hidden={!panel || p.practice}>
+        <aside className={`outline drawer ${panel ? 'open' : ''}`} aria-label="Session activities" hidden={p.practice}>
+          <div className="drawer-tab" aria-hidden><Sticker name="menu" size={36} tone="light" /><span className="drawer-pct">{Math.round((requiredDone / Math.max(1, required.length)) * 100)}%</span></div>
           <div className="outline-head">
             <button className="closepanel" onClick={togglePanel} aria-label="Hide activity list">✕</button>
             <div className="small muted">{p.lesson.course_title} · {p.lesson.unit_title}</div>

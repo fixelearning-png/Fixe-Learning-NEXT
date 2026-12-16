@@ -10,6 +10,7 @@ type Ctx = {
   /** Toca a gravação de uma frase em inglês, se existir (nunca a voz do navegador). */
   say: (text: string, key?: string) => Promise<void>;
   playing: string | null; // `${id}:${cue}` ou `tts:${key}`
+  slow: boolean; toggleSlow: () => void; // modo lento (0,75×) para beginner
   lowData: boolean;
 };
 const AudioCtx = createContext<Ctx | null>(null);
@@ -21,6 +22,11 @@ export function AudioProvider({ children, lowData }: { children: React.ReactNode
   const endAt = useRef<number | null>(null);
   const done = useRef<(() => void) | null>(null);
   const [playing, setPlaying] = useState<string | null>(null);
+  const [slow, setSlow] = useState(false);
+  const slowRef = useRef(false);
+  useEffect(() => { try { const v = localStorage.getItem('fl-slow') === '1'; setSlow(v); slowRef.current = v; } catch {} }, []);
+  const toggleSlow = useCallback(() => setSlow((v) => { const n = !v; slowRef.current = n; try { localStorage.setItem('fl-slow', n ? '1' : '0'); } catch {} return n; }), []);
+  const rate = (a: HTMLAudioElement) => { a.playbackRate = slowRef.current ? 0.75 : 1; (a as any).preservesPitch = true; };
 
   const finish = useCallback(() => {
     endAt.current = null;
@@ -58,7 +64,7 @@ export function AudioProvider({ children, lowData }: { children: React.ReactNode
       done.current = resolve;
       endAt.current = null;
       setPlaying(`tts:${key ?? text}`);
-      a.src = url; a.currentTime = 0;
+      a.src = url; a.currentTime = 0; rate(a);
       a.play().catch(() => finish());
     });
   }, [finish, el]);
@@ -73,14 +79,14 @@ export function AudioProvider({ children, lowData }: { children: React.ReactNode
       setPlaying(`${m.id}:${typeof cue === 'number' ? cue : 'all'}`);
       const start = () => {
         if (seg) { a.currentTime = seg.start; endAt.current = seg.end; } else { a.currentTime = 0; endAt.current = null; }
-        a.play().catch(() => finish());
+        rate(a); a.play().catch(() => finish());
       };
       if (!a.src.endsWith(src)) { a.src = src; a.addEventListener('loadedmetadata', start, { once: true }); a.load(); }
       else start();
     });
   }, [finish, lowData, el]);
 
-  return <AudioCtx.Provider value={{ play, stop, say, playing, lowData }}>{children}</AudioCtx.Provider>;
+  return <AudioCtx.Provider value={{ play, stop, say, playing, lowData, slow, toggleSlow }}>{children}</AudioCtx.Provider>;
 }
 
 export function PlayButton({ m, cue, label = 'Listen', small, onEnd }: { m?: MediaInfo; cue?: number; label?: string; small?: boolean; onEnd?: () => void }) {

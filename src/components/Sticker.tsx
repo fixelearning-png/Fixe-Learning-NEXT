@@ -5,7 +5,7 @@ import React, { type CSSProperties } from 'react';
 
 export type StickerName =
   | 'book' | 'mic' | 'next' | 'back' | 'pair' | 'eye' | 'transcript' | 'video' | 'board' | 'words' | 'write' | 'audio'
-  | 'lock' | 'check' | 'mistakes' | 'phrases' | 'grammar' | 'help' | 'pdf' | 'translate' | 'tick' | 'cross' | 'menu';
+  | 'slow' | 'lock' | 'check' | 'mistakes' | 'phrases' | 'grammar' | 'help' | 'pdf' | 'translate' | 'tick' | 'cross' | 'menu';
 
 const P: Record<StickerName, React.ReactElement> = {
   book: <><path d="M32 22c-6-4-12-5-18-4v26c6-1 12 0 18 4 6-4 12-5 18-4V18c-6-1-12 0-18 4z" /><path d="M32 22v26" /></>,
@@ -20,6 +20,7 @@ const P: Record<StickerName, React.ReactElement> = {
   words: <><rect x="12" y="20" width="18" height="24" rx="4" /><rect x="34" y="20" width="18" height="24" rx="4" /><path d="M17 38l4-12 4 12M18.5 34h5" /><circle cx="42" cy="34" r="4.5" /><path d="M46.5 29v9" /></>,
   write: <><path d="M17 45l2-8 19-19 6 6-19 19z" /><path d="M34 22l6 6" /><path d="M33 49h14" /></>,
   audio: <><path d="M14 27h7l10-8v26l-10-8h-7z" /><path d="M38 26c3 3 3 9 0 12M43 21c6 6 6 16 0 22" /></>,
+  slow: <><path d="M14 42h30a10 10 0 00-30 0z" /><path d="M44 42c4 0 7-2 8-6l-4-2" /><circle cx="50" cy="31" r="2.5" /><path d="M18 42l-2 5M38 42l2 5" /></>,
   lock: <><rect x="17" y="29" width="30" height="21" rx="5" /><path d="M23 29v-5a9 9 0 0118 0v5" /><path d="M32 37v5" /></>,
   check: <><circle cx="32" cy="32" r="18" /><path d="M24 32l6 6 11-12" /></>,
   mistakes: <><path d="M45 25a14 14 0 00-25-3" /><path d="M19 15v8h8" /><path d="M19 39a14 14 0 0025 3" /><path d="M45 49v-8h-8" /></>,

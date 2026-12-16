@@ -36,6 +36,7 @@ export default function Toolbar({ lessonId, refreshKey, grammar }: { lessonId: s
   const [open, setOpen] = useState(false); // telemóvel: botão que abre/fecha a barra
   const [dq, setDq] = useState(''); const [hits, setHits] = useState<DictHit[] | null>(null); const [busy, setBusy] = useState(false);
   const { support, on, toggle } = useLang();
+  const { slow, toggleSlow } = useAudio();
   const lookUp = async (e?: React.FormEvent) => {
     e?.preventDefault(); if (!dq.trim()) return;
     setBusy(true); setHits(null);
@@ -118,6 +119,8 @@ export default function Toolbar({ lessonId, refreshKey, grammar }: { lessonId: s
         {btn('dict', 'book', 'Dictionary')}
         {btn('grammar', 'grammar', 'Grammar')}
         {btn('help', 'help', 'Help')}
+        <button type="button" className={`lbtn ${slow ? 'on' : ''}`} aria-pressed={slow} onClick={toggleSlow} title="Slower audio">
+          <Sticker name="slow" size={36} tone={slow ? 'orange' : 'light'} /><span>{slow ? 'Slow: on' : 'Slow audio'}</span></button>
         {support && <button type="button" className={`lbtn ${on ? 'on' : ''}`} aria-pressed={on} onClick={toggle}>
           <Sticker name="translate" size={36} tone={on ? 'orange' : 'light'} /><span>{support.toUpperCase()}</span></button>}
       </nav>

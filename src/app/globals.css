@@ -584,3 +584,32 @@ body:has(.lessonbar) { padding-bottom: 0; }
 .sheet { z-index: 31; }
 @media (max-width: 979px) { .lessonbar.dock:focus-within:not(:hover) { width: 200px; } .lessonbar.dock .lbtn span { opacity: 1 !important; } }
 .hearall { display: inline-flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; }
+/* ---- Lista de actividades: aba à esquerda (computador) que abre ao passar o rato; cartão maior e centrado ---- */
+body:has(.player) main.page { max-width: 1320px; }
+.drawer-tab { display: none; }
+@media (min-width: 980px) {
+  .player.no-panel { display: block; }
+  .outline.drawer { display: block !important; position: fixed; z-index: 28; left: 0; top: 50%; transform: translate(calc(-100% + 64px), -50%); width: 330px; max-height: 80vh; overflow: hidden;
+    padding: 14px 76px 14px 16px; border-radius: 0 20px 20px 0; border: 0; background: #fff; box-shadow: 4px 0 24px rgba(9, 22, 41, .18); transition: transform .22s ease; }
+  .outline.drawer::after { content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 64px; background: var(--navy-deep); }
+  .outline.drawer .drawer-tab { display: flex; flex-direction: column; align-items: center; gap: 6px; position: absolute; right: 0; top: 0; bottom: 0; width: 64px; justify-content: center; z-index: 1; color: #fff; font-weight: 800; font-size: .85rem; }
+  .outline.drawer:hover, .outline.drawer:focus-within { transform: translate(0, -50%); overflow-y: auto; }
+  .outline.drawer .closepanel { display: none; }
+  .player .stage-head .paneltoggle { display: none; }
+  .player .stage { max-width: 1180px; margin: 0 auto; }
+}
+@media (max-width: 979px) {
+  .outline.drawer { display: none; }
+  .outline.drawer.open { display: block; position: fixed; z-index: 30; inset: 0 auto 0 0; width: min(86vw, 340px); overflow: auto; border-radius: 0 var(--radius) var(--radius) 0; box-shadow: 0 10px 40px rgba(0,0,0,.25); padding-top: 16px; }
+}
+/* Passo de repetição depois de responder */
+.repeatlabel { display: inline-flex; align-items: center; gap: 10px; margin: 0; font-weight: 800; font-size: 1.2rem; color: var(--orange-text); }
+.repeatline { animation: pop .35s ease-out; }
+@media (min-width: 980px) {
+  .outline.drawer { background: transparent; box-shadow: none; }
+  .outline.drawer::after { top: 50%; bottom: auto; height: 150px; transform: translateY(-50%); border-radius: 0 18px 18px 0; box-shadow: 4px 0 18px rgba(9, 22, 41, .2); }
+  .outline.drawer .drawer-tab { top: 50%; bottom: auto; height: 150px; transform: translateY(-50%); }
+  .outline.drawer:hover, .outline.drawer:focus-within { background: #fff; box-shadow: 4px 0 24px rgba(9, 22, 41, .18); }
+  .outline.drawer:hover::after, .outline.drawer:focus-within::after { top: 0; height: 100%; transform: none; border-radius: 0 20px 20px 0; }
+  .outline.drawer:hover .drawer-tab, .outline.drawer:focus-within .drawer-tab { top: 0; height: 100%; transform: none; }
+}
