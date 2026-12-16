@@ -27,7 +27,7 @@ export async function GET(req: Request) {
   const q = (sp.get('q') ?? '').trim().toLowerCase().replace(/[^a-z' -]/g, '').slice(0, 40);
   if (!q) return Response.json({ results: [] });
   const local = GLOSSARY.filter(([en]) => en.toLowerCase().split(/[\s/·=,]+/).includes(q) || en.toLowerCase() === q)
-    .map(([en, pt]) => ({ word: en, pt, audio: phraseUrl(en.replace(/ = .*/, '')) ?? null, source: 'unit' as const }));
+    .map(([en, pt]) => ({ word: en, pt, audio: phraseUrl(en.replace(/ = .*/, '')) ?? phraseUrl(en.split(/ \/ | · | = /).find((x) => x.toLowerCase().includes(q)) ?? '') ?? null, source: 'unit' as const }));
   if (local.length) return Response.json({ results: local });
 
   let meaning: string | null = null, phonetic: string | null = null, audioUrl: string | null = null, pos: string | null = null;

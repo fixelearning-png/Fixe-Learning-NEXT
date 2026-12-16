@@ -583,3 +583,4 @@ body:has(.lessonbar) { padding-bottom: 0; }
 .lessonbar.dock:has(:focus-visible) .lbtn span { opacity: 1; }
 .sheet { z-index: 31; }
 @media (max-width: 979px) { .lessonbar.dock:focus-within:not(:hover) { width: 200px; } .lessonbar.dock .lbtn span { opacity: 1 !important; } }
+.hearall { display: inline-flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; }

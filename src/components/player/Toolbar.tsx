@@ -17,6 +17,12 @@ const isPhrase = (en: string) => !en.includes(' = ') && (/[.?!…]$/.test(en.tri
 const WORDS = GLOSSARY.filter(([en]) => !isPhrase(en));
 const PHRASES = GLOSSARY.filter(([en]) => isPhrase(en));
 
+/** Entradas com várias formas («hello / hi», «Angola · Angolan»): cada forma tem o seu áudio. */
+function HearAll({ en }: { en: string }) {
+  const parts = en.replace(/ = .*/, '').split(/ \/ | · /);
+  return <span className="hearall">{parts.map((x, i) => <Hear key={i} t={x.trim()}><b>{x.trim()}</b></Hear>)}{/ = /.test(en) && <span className="muted"> {en.replace(/^.*? = /, '= ')}</span>}</span>;
+}
+
 function Hear({ t, children }: { t: string; children: React.ReactNode }) {
   const { say, playing } = useAudio();
   if (!hasPhrase(t)) return <span className="hear off">{children}</span>;
@@ -73,8 +79,8 @@ export default function Toolbar({ lessonId, refreshKey, grammar }: { lessonId: s
                   <div className="mrow"><span className="mwrong"><Sticker name="cross" size={22} tone="bad" /><s lang="en-GB">{m.given}</s></span>
                     <span className="mright"><Sticker name="tick" size={22} tone="ok" /><Hear t={m.expected}><b>{m.expected}</b></Hear></span></div>
                 </li>))}</ul>)}
-            {tab === 'words' && <ul className="wlist">{filter(WORDS).map(([en, pt]) => <li key={en}><Hear t={en.replace(/ = .*/, '')}><b>{en}</b></Hear><span lang="pt-PT">{pt}</span></li>)}</ul>}
-            {tab === 'phrases' && <ul className="plist">{filter(PHRASES).map(([en, pt]) => <li key={en}><Hear t={en}><b>{en}</b></Hear><span lang="pt-PT">{pt}</span></li>)}</ul>}
+            {tab === 'words' && <ul className="wlist">{filter(WORDS).map(([en, pt]) => <li key={en}><HearAll en={en} /><span lang="pt-PT">{pt}</span></li>)}</ul>}
+            {tab === 'phrases' && <ul className="plist">{filter(PHRASES).map(([en, pt]) => <li key={en}><HearAll en={en} /><span lang="pt-PT">{pt}</span></li>)}</ul>}
             {tab === 'dict' && (
               <div>
                 <form className="dictform" onSubmit={lookUp}><input type="search" placeholder="Type an English word…" aria-label="English word" value={dq} onChange={(e) => setDq(e.target.value)} autoFocus />
