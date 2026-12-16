@@ -5,7 +5,7 @@ import React, { type CSSProperties } from 'react';
 
 export type StickerName =
   | 'book' | 'mic' | 'next' | 'back' | 'pair' | 'eye' | 'transcript' | 'video' | 'board' | 'words' | 'write' | 'audio'
-  | 'slow' | 'lock' | 'check' | 'mistakes' | 'phrases' | 'grammar' | 'help' | 'pdf' | 'translate' | 'tick' | 'cross' | 'menu';
+  | 'slow' | 'lock' | 'check' | 'mistakes' | 'phrases' | 'grammar' | 'help' | 'pdf' | 'translate' | 'tick' | 'cross' | 'menu' | 'expand' | 'shrink';
 
 const P: Record<StickerName, React.ReactElement> = {
   book: <><path d="M32 22c-6-4-12-5-18-4v26c6-1 12 0 18 4 6-4 12-5 18-4V18c-6-1-12 0-18 4z" /><path d="M32 22v26" /></>,
@@ -32,6 +32,8 @@ const P: Record<StickerName, React.ReactElement> = {
   tick: <><path d="M18 33l9 9 19-20" /></>,
   cross: <><path d="M21 21l22 22M43 21L21 43" /></>,
   menu: <><path d="M17 21h30M17 32h30M17 43h30" /></>,
+  expand: <><path d="M15 26V15h11M38 15h11v11M49 38v11H38M26 49H15V38" /></>,
+  shrink: <><path d="M26 15v11H15M49 26H38V15M38 49V38h11M15 38h11v11" /></>,
 };
 
 type Props = { name: StickerName; size?: number; tone?: 'navy' | 'orange' | 'light' | 'line' | 'ok' | 'bad'; title?: string; className?: string; style?: CSSProperties };

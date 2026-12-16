@@ -222,6 +222,49 @@ export default function Player(p: Props) {
   // Só o cartão que está no ecrã pode avançar a aula (um cartão antigo nunca faz saltar o seguinte).
   const curKey = useRef('');
   curKey.current = act && card ? `${act.id}:${card.id}` : '';
+  // ---- Ecrã inteiro: a aula ocupa o monitor/TV inteiro (sem abas, barra de endereço nem menu do site) ----
+  const [fs, setFs] = useState(false);
+  const [fsOk, setFsOk] = useState(true); // iPhone (Safari) não tem ecrã inteiro para sites
+  const [ios, setIos] = useState(false);
+  const [started, setStarted] = useState(false);
+  const [prefFs, setPrefFs] = useState(false);
+  const [dock, setDock] = useState({ open: false, mistakes: 0 });
+  useEffect(() => {
+    const d = document as any;
+    setFsOk(!!(document.documentElement.requestFullscreen || d.documentElement.webkitRequestFullscreen));
+    const standalone = window.matchMedia?.('(display-mode: standalone)').matches || (navigator as any).standalone;
+    setIos(/iPhone|iPad|iPod/.test(navigator.userAgent) && !standalone);
+    try { setPrefFs(localStorage.getItem('fl-fs') === '1'); } catch {}
+    const on = () => { const f = !!(document.fullscreenElement || d.webkitFullscreenElement); setFs(f); document.documentElement.classList.toggle('fl-fs', f); };
+    document.addEventListener('fullscreenchange', on); document.addEventListener('webkitfullscreenchange', on);
+    const ds = (e: any) => setDock(e.detail);
+    window.addEventListener('fl-dock-state', ds);
+    return () => { document.removeEventListener('fullscreenchange', on); document.removeEventListener('webkitfullscreenchange', on); window.removeEventListener('fl-dock-state', ds); document.documentElement.classList.remove('fl-fs'); };
+  }, []);
+  const enterFs = async () => {
+    const el: any = document.documentElement;
+    try { await (el.requestFullscreen ? el.requestFullscreen({ navigationUI: 'hide' }) : el.webkitRequestFullscreen?.()); } catch {}
+  };
+  const toggleFs = async () => {
+    const d: any = document;
+    if (d.fullscreenElement || d.webkitFullscreenElement) { try { await (d.exitFullscreen ? d.exitFullscreen() : d.webkitExitFullscreen?.()); } catch {} try { localStorage.setItem('fl-fs', '0'); } catch {} }
+    else { await enterFs(); try { localStorage.setItem('fl-fs', '1'); } catch {} }
+  };
+  const start = async (full: boolean) => {
+    try { localStorage.setItem('fl-fs', full ? '1' : '0'); } catch {}
+    if (full) await enterFs();
+    setStarted(true);
+  };
+  const headTools = (
+    <>
+      <button className="paneltoggle docktoggle" onClick={() => window.dispatchEvent(new Event('fl-dock-toggle'))} aria-expanded={dock.open} aria-label={dock.open ? 'Close study tools' : 'Open study tools'}>
+        <Sticker name={dock.open ? 'cross' : 'book'} size={30} tone={dock.open ? 'orange' : 'navy'} />{dock.mistakes > 0 && !dock.open && <b className="lbadge">{dock.mistakes}</b>}
+      </button>
+    </>);
+  const fsBtn = fsOk && (
+    <button className="paneltoggle fsbtn" onClick={toggleFs} aria-pressed={fs} aria-label={fs ? 'Exit full screen' : 'Full screen'} title={fs ? 'Exit full screen' : 'Full screen'}>
+      <Sticker name={fs ? 'shrink' : 'expand'} size={28} tone="navy" />
+    </button>);
 
   return (
     <AudioProvider lowData={p.lowData}>
@@ -253,15 +296,26 @@ export default function Player(p: Props) {
           <section className="stage" aria-labelledby="stage-title" data-act={act.slug}>
             <div className="stage-head">
               <button className="paneltoggle" onClick={togglePanel} aria-expanded={panel} aria-label={panel ? 'Hide activity list' : 'Show activity list'}><span aria-hidden>{panel ? '⟨' : '☰'}</span></button>
+              {headTools}
               <div className="stage-title">
-                {card.task && !celebrate && !stepDone && <p className="headtask" aria-live="polite"><Sticker name={TASKS[card.task].icon} size={36} /><Tr en={TASKS[card.task].en} pt={TASKS[card.task].pt} /></p>}
+                {card.task && started && !celebrate && !stepDone && <p className="headtask" aria-live="polite"><Sticker name={TASKS[card.task].icon} size={36} /><Tr en={TASKS[card.task].en} pt={TASKS[card.task].pt} /></p>}
                 <h1 id="stage-title" tabIndex={-1} lang="en-GB">{p.practice && <span className="tag orange">Practise my mistakes</span>} {act.title} {isDone(act.id) && <span className="tag ok">✓</span>}</h1>
                 {act.instructions_en && act.instructions_en.replace(/[.?!]$/, '') !== act.title.replace(/[.?!]$/, '') && <p className="instr"><Tr en={act.instructions_en} pt={act.instructions_pt} block /></p>}
               </div>
+              {fsBtn}
             </div>
             {act.cards.length > 1 && <div className="cardsteps" role="progressbar" aria-valuemin={1} aria-valuemax={act.cards.length} aria-valuenow={ci + 1}>{act.cards.map((c, i) => <span key={c.id} className={i < ci ? 'done' : i === ci ? 'cur' : ''} />)}</div>}
             <div className="stage-body">
-              {celebrate ? (
+              {!started ? (
+                <div className="cardbody startgate" lang="en-GB">
+                  <div className="sg-title">{p.lesson.title}</div>
+                  <div className="row center-row">
+                    <button className={`btn ${prefFs && fsOk ? 'ghost' : 'orange'} contbtn`} onClick={() => start(false)}><Sticker name="next" size={24} tone={prefFs && fsOk ? 'navy' : 'orange'} /> Start</button>
+                    {fsOk && <button className={`btn ${prefFs ? 'orange' : 'ghost'} contbtn`} onClick={() => start(true)} autoFocus={prefFs}><Sticker name="expand" size={24} tone={prefFs ? 'orange' : 'navy'} /> Start in full screen</button>}
+                  </div>
+                  {ios && <p className="small muted sg-tip"><Tr en="Full screen on iPhone: tap Share, then “Add to Home Screen”, and open Fixe Learning from there." pt="Ecrã inteiro no iPhone: toca em Partilhar e depois em «Adicionar ao ecrã principal», e abre a Fixe Learning a partir daí." block /></p>}
+                </div>)
+              : celebrate ? (
                 <div className="celebrate" role="status">
                   <div className="confetti" aria-hidden>{Array.from({ length: 22 }, (_, i) => <i key={i} style={{ left: `${(i * 37) % 100}%`, animationDelay: `${(i % 6) * 0.08}s` }} />)}</div>
                   <div className="cel-block" lang="en-GB"><Sticker name="check" size={40} tone="ok" /> {celebrate.block}</div>
@@ -278,7 +332,9 @@ export default function Player(p: Props) {
           <section className="stage" aria-labelledby="stage-title">
             <div className="stage-head">
               <button className="paneltoggle" onClick={togglePanel} aria-expanded={panel} aria-label={panel ? 'Hide activity list' : 'Show activity list'}><span aria-hidden>{panel ? '⟨' : '☰'}</span></button>
+              {headTools}
               <div className="stage-title"><h1 id="stage-title" tabIndex={-1}>{coreComplete ? <Tr en="Session completed!" /> : <Tr en="What’s next?" />}</h1></div>
+              {fsBtn}
             </div>
             <div className="stage-body stack">
               {coreComplete ? <div className="celebrate end">

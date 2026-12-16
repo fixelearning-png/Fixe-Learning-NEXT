@@ -34,6 +34,8 @@ export default function Toolbar({ lessonId, refreshKey, grammar }: { lessonId: s
   const [mistakes, setMistakes] = useState<Mistake[] | null>(null);
   const [qy, setQy] = useState('');
   const [open, setOpen] = useState(false); // telemóvel: botão que abre/fecha a barra
+  // O botão das ferramentas no telemóvel está na barra de cima do cartão (ao lado do ☰): nunca tapa o microfone.
+  useEffect(() => { const t = () => setOpen((o) => !o); window.addEventListener('fl-dock-toggle', t); return () => window.removeEventListener('fl-dock-toggle', t); }, []);
   const [dq, setDq] = useState(''); const [hits, setHits] = useState<DictHit[] | null>(null); const [busy, setBusy] = useState(false);
   const { support, on, toggle } = useLang();
   const { slow, toggleSlow, playUrl } = useAudio();
@@ -53,6 +55,7 @@ export default function Toolbar({ lessonId, refreshKey, grammar }: { lessonId: s
 
   const n = qy.trim().toLowerCase();
   const filter = (l: [string, string][]) => (n ? l.filter(([en, pt]) => en.toLowerCase().includes(n) || pt.toLowerCase().includes(n)) : l);
+  useEffect(() => { window.dispatchEvent(new CustomEvent('fl-dock-state', { detail: { open, mistakes: mistakes?.length ?? 0 } })); }, [open, mistakes]);
   const btn = (k: Tab, icon: StickerName, label: string, badge?: number) => (
     <button type="button" className={`lbtn ${tab === k ? 'on' : ''}`} aria-expanded={tab === k} onClick={() => { setTab(tab === k ? null : k); setOpen(false); }}>
       <Sticker name={icon} size={36} tone={tab === k ? 'orange' : 'light'} />

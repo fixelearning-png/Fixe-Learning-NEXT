@@ -204,13 +204,20 @@ try {
     throw new Error(`actividade sem fim: ${a.slug} (${start})`);
   }
 
-  async function study(page, code, { stopAfter, startAt = 0 } = {}) {
+  // Cada aula abre com «Start» / «Start in full screen»: nos testes começa-se no formato básico.
+async function startLesson(page) {
+  const g = page.locator('.startgate button:has-text("Start")').first();
+  await g.waitFor({ timeout: 15000 }).catch(() => {});
+  if (await g.count()) await g.click();
+}
+async function study(page, code, { stopAfter, startAt = 0 } = {}) {
     const acts = (await db.query("SELECT slug, type, title, content, required FROM activities WHERE lesson_id=$1 AND status='published' AND required ORDER BY position", [L[code].id])).rows;
     for (let i = startAt; i < acts.length; i++) {
       const a = acts[i];
       console.log(`   · ${code} ${a.slug} (${a.type})`);
       await page.goto(`${BASE}/aula/${L[code].id}?a=${a.slug}`);
       await page.locator('#stage-title').waitFor();
+      await startLesson(page);
       await doActivity(page, a, { wrong: ['quem-e', 'dialogos-b-a', 'registar-convidado', 'paises'].includes(a.slug) && code !== 'L02', watchVideo: a.slug === 'video-lugares' });
       const st = (await db.query("SELECT p.status FROM activity_progress p JOIN activities x ON x.id=p.activity_id JOIN users u ON u.id=p.user_id WHERE u.email=$1 AND x.slug=$2 AND x.lesson_id=$3", [studentEmail, a.slug, L[code].id])).rows[0];
       for (let w = 0; w < 20 && st?.status !== 'completed'; w++) { await page.waitForTimeout(250); const r = (await db.query("SELECT p.status FROM activity_progress p JOIN activities x ON x.id=p.activity_id JOIN users u ON u.id=p.user_id WHERE u.email=$1 AND x.slug=$2 AND x.lesson_id=$3", [studentEmail, a.slug, L[code].id])).rows[0]; if (r?.status === 'completed') break; }
@@ -237,7 +244,7 @@ try {
   await s2.locator('#stage-title').waitFor();
   const title = await s2.locator('#stage-title').innerText();
   check('Retoma: depois de sair e entrar noutro dispositivo abre a última actividade', /Who is this\?/.test(title) && s2.url().includes('beatriz-mateus'), s2.url().split('?')[1]);
-  await s2.goto(`${BASE}/aula/${L.L01.id}?a=video-lugares`); await s2.waitForSelector('text=Resuming at');
+  await s2.goto(`${BASE}/aula/${L.L01.id}?a=video-lugares`); await startLesson(s2); await s2.waitForSelector('text=Resuming at');
   check('AC-04 Vídeo retoma no ponto anterior (noutro dispositivo)', true);
   await snap(s2, 'desktop-video-retoma');
   const done1 = (await db.query(`SELECT count(*)::int n FROM activity_progress p JOIN activities a ON a.id=p.activity_id JOIN users u ON u.id=p.user_id WHERE u.email=$1 AND a.lesson_id=$2 AND p.status='completed'`, [studentEmail, L.L01.id])).rows[0].n;
@@ -288,7 +295,7 @@ try {
   await snap(m2, 'mobile-sc01-concluido');
   check('Social Club 1 concluído; extensão bloqueada antes e libertada depois da prática principal', extLockedBefore === 1 && (await m2.locator('button:has-text("Optional extension")').count()) === 1);
   await m2.click('button:has-text("Optional extension")');
-  await m2.goto(`${BASE}/aula/${L.SC01.id}?a=extra-cartoes-conversa`); await m2.locator('.bigword').waitFor();
+  await m2.goto(`${BASE}/aula/${L.SC01.id}?a=extra-cartoes-conversa`); await startLesson(m2); await m2.locator('.bigword').waitFor();
   await m2.click('section.stage button:has-text("speak now")');
   await m2.locator('.answerline').waitFor();
   await snap(m2, 'mobile-sc01-cartoes-conversa');

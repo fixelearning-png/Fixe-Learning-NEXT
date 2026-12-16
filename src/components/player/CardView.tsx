@@ -585,40 +585,36 @@ function SpeakCard({ card, media, check, onDone, activityId }: Props) {
   else if (after_ && res?.say && card.step === 'me') mine_ = <><span className="frame">{frameOf(card.frame)}</span><span className="eg"><Say text={res.say} media={media} /></span></>;
   else mine_ = <span className="frame">{frameOf(card.frame)}</span>;
   const recording = phase === 'rec';
-  const canTalk = phase === 'ready' || phase === 'again' || phase === 'rec';
+  // O microfone está colado ao balão do aluno (o balão aponta para ele): toca-se no microfone e diz-se aquela frase.
+  // Depois de responder continua lá, para tentar outra vez (menos na tarefa final já enviada).
+  const canTalk = phase !== 'wait' && phase !== 'sent';
   const done = phase === 'ok' || phase === 'sent';
-  // Cada balão aponta para quem fala: a pergunta para a fotografia pequena de quem pergunta (à direita);
-  // a resposta para o cartão do aluno (ao lado no computador, por baixo no telemóvel) ou para «YOU».
   const idcard = !!card.image && /\/g?card_/.test(card.image);
-  const meMsg = (
-    <div className={`msg me ${done ? 'done' : ''} ${recording ? 'live' : ''}`}>
-      {mine_}{done && <Sticker name="tick" size={22} tone="ok" />}
+  const convo = (
+    <div className="convo">
+      {card.bubbles?.map((b, i) => <Them key={i} b={b} media={media} />)}
+      <div className="answerrow">
+        {recd.supported && canTalk ? (
+          <button type="button" className={`micround ${recording ? 'on' : ''}`} onClick={talk} aria-label={recording ? 'Stop' : 'Speak'} title={recording ? 'Stop' : 'Speak'}>
+            <Sticker name="mic" size={34} tone={recording ? 'orange' : 'light'} />
+          </button>)
+          : phase === 'wait' ? <span className="micround waiting" aria-hidden><span className="loading" /></span>
+          : <span className="micround still" aria-hidden><Sticker name="mic" size={34} tone="line" /></span>}
+        <div className={`msg me ${done ? 'done' : ''} ${recording ? 'live' : ''}`}>
+          {mine_}{done && <Sticker name="tick" size={22} tone="ok" />}
+        </div>
+      </div>
     </div>);
   return (
     <div className="cardbody speakcard" lang="en-GB">
-      {card.bubbles && card.bubbles.length > 0 && <div className="asks">{card.bubbles.map((b, i) => <Them key={i} b={b} media={media} />)}</div>}
-      {idcard ? (
-        <div className="speakrow">
-          <div className="media"><Picture card={card} media={media} /></div>
-          {meMsg}
-        </div>
-      ) : (
-        <>
-          {side && <div className="media scene"><Picture card={card} media={media} />{card.card && <RoleCard c={card.card} />}</div>}
-          <div className="speakrow you"><span className="youav" aria-hidden>YOU</span>{meMsg}</div>
-        </>
-      )}
+      {idcard ? <div className="speakgrid"><div className="media"><Picture card={card} media={media} /></div>{convo}</div>
+        : <>{side && <div className="media scene"><Picture card={card} media={media} />{card.card && <RoleCard c={card.card} />}</div>}{convo}</>}
       <div className="chatbar">
         {(phase === 'ready' || phase === 'again' || !recd.supported) && <button type="button" className="iconbtn skipbtn" onClick={skip}
           aria-label={final ? 'I can’t record now' : 'I can’t speak now'} title={final ? 'I can’t record now · Agora não posso gravar' : 'I can’t speak now · Agora não posso falar'}>
           <Sticker name="mic" size={24} tone="line" /><span aria-hidden className="slash" /></button>}
         <span className="grow" />
         {mine && !recording && phase !== 'wait' && <button type="button" className="iconbtn" onClick={() => playUrl(mine, 'mine')} aria-label="Hear my voice" title="Hear my voice"><Sticker name="audio" size={28} tone="line" /></button>}
-        {phase === 'wait' && <span className="loading" aria-hidden />}
-        {recd.supported && canTalk && (
-          <button type="button" className={`micround ${recording ? 'on' : ''}`} onClick={talk} aria-label={recording ? 'Stop' : 'Speak'} title={recording ? 'Stop' : 'Speak'}>
-            <Sticker name="mic" size={36} tone={recording ? 'orange' : 'navy'} />
-          </button>)}
         {(phase === 'ok' || phase === 'show' || phase === 'heard' || phase === 'sent') && <button className="btn orange contbtn" onClick={finish} autoFocus>Continue</button>}
       </div>
       {err && <p className="small" style={{ color: 'var(--bad)', margin: 0 }}>{err}</p>}
