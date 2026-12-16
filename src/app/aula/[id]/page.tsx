@@ -1,3 +1,4 @@
+import { AVATAR_REFS } from '@/lib/people';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { requireUser, canAccessLesson } from '@/lib/authz';
@@ -44,7 +45,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const lesson = await lessonContext(id);
   const acts = await lessonActivities(id);
   const pr = await progressFor(u.id, id);
-  const refs = [...new Set(acts.flatMap((x) => mediaRefs(x.content)))];
+  const refs = [...new Set([...acts.flatMap((x) => mediaRefs(x.content)), ...AVATAR_REFS])];
   const media = await resolveMedia(refs, u.id, !!u.prefs?.lowData);
   const lastSlug = pr.last ? acts.find((x) => x.id === pr.last)?.slug ?? null : null;
   const next = await q1<{ id: string; title: string }>(

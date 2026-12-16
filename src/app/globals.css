@@ -683,3 +683,44 @@ body:has(.player) main.page { max-width: 1320px; }
   .speakcard .cardpic.portrait { max-width: 46%; }
   .speakcard .cardpic.wide img { max-height: 24vh !important; }
 }
+
+/* ---------- Cartões de fala v2: cada balão aponta para quem fala ---------- */
+.speakcard { display: flex; flex-direction: column; gap: 16px; max-width: 900px; margin: 0 auto; width: 100%; }
+.speakcard .asks { display: flex; flex-direction: column; gap: 10px; align-items: flex-end; }
+.askrow { display: flex; align-items: flex-end; gap: 10px; justify-content: flex-end; max-width: 92%; }
+.askrow .msg.them { border-bottom-left-radius: 18px; border-bottom-right-radius: 6px; }
+.askrow .msg.them::after { left: auto; right: -9px; border: 8px solid transparent; border-left-color: var(--navy); border-right: 0; }
+.avatar { width: 52px; height: 52px; flex: 0 0 52px; border-radius: 50%; overflow: hidden; background: var(--navy); box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--navy); display: inline-flex; align-items: center; justify-content: center; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.avatar img[src*="logo"] { width: 70%; height: auto; object-fit: contain; }
+.speakrow { display: flex; align-items: center; gap: 22px; }
+.speakrow .media { flex: 0 0 min(46%, 400px); }
+.speakrow .msg.me { align-self: center; max-width: none; flex: 1; border-bottom-right-radius: 18px; border-bottom-left-radius: 6px; }
+.speakrow .msg.me::after { right: auto; left: -9px; border: 8px solid transparent; border-right-color: var(--orange); border-left: 0; }
+.speakrow .msg.me.done::after { border-right-color: var(--ok); border-left-color: transparent; }
+.speakrow.you { align-items: flex-end; }
+.youav { width: 52px; height: 52px; flex: 0 0 52px; border-radius: 50%; background: #fff1e6; border: 2px solid var(--orange); color: var(--orange-text); font-weight: 800; font-size: .8rem; display: inline-flex; align-items: center; justify-content: center; letter-spacing: .04em; }
+.speakrow.you .msg.me { flex: 0 1 auto; }
+.speakcard .media.scene { max-width: 560px; margin: 0 auto; width: 100%; }
+.speakcard .media.scene .cardpic.wide img { max-height: 34vh !important; }
+.msg { font-size: 1.4rem; }
+.msg .who { font-size: .8rem; }
+.chatbar { display: flex; align-items: center; gap: 12px; min-height: 48px; }
+.chatbar .grow { flex: 1; }
+.speakcard .micround { width: 50px; height: 50px; }
+.speakcard .micround .sticker { width: 36px; height: 36px; }
+/* Continue pequeno em toda a plataforma */
+.btn.contbtn { min-height: 40px; padding: 7px 22px; font-size: 1rem; border-radius: 12px; min-width: 0; }
+.cardfoot:has(.contbtn) { justify-content: flex-end; margin-top: 12px; }
+@media (max-width: 760px) {
+  .speakrow { flex-direction: column; align-items: stretch; gap: 14px; }
+  .speakrow .media { flex: none; max-width: 100%; }
+  .speakrow .msg.me { align-self: flex-start; border-bottom-left-radius: 18px; border-top-left-radius: 6px; }
+  .speakrow .msg.me::after { left: 26px; top: -9px; bottom: auto; border: 8px solid transparent; border-bottom-color: var(--orange); border-top: 0; }
+  .speakrow .msg.me.done::after { border-bottom-color: var(--ok); border-right-color: transparent; }
+  .speakrow.you { flex-direction: row; align-items: flex-end; }
+  .speakrow.you .msg.me::after { left: -9px; top: auto; bottom: 8px; border: 8px solid transparent; border-right-color: var(--orange); border-left: 0; }
+  .msg { font-size: 1.2rem; }
+  .avatar, .youav { width: 42px; height: 42px; flex-basis: 42px; }
+  .speakcard .media.scene .cardpic.wide img { max-height: 24vh !important; }
+}

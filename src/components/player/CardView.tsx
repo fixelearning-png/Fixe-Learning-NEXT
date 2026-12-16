@@ -9,6 +9,7 @@ import type { Card, CheckResult } from '@/lib/cards';
 import { Tr } from '@/components/i18n';
 import Sticker from '@/components/Sticker';
 import { hasPhrase, voiceFor } from '@/lib/phrases';
+import { avatarFor } from '@/lib/people';
 import { Img, useAudio, VideoPlayer } from './media';
 import { sfx } from './sfx';
 import Mic from './Mic';
@@ -118,7 +119,7 @@ function Bubbles({ list, media, progressive, onFinished }: { list: NonNullable<C
 }
 
 function ContinueBtn({ onClick, disabled, label = 'Continue' }: { onClick: () => void; disabled?: boolean; label?: string }) {
-  return <div className="cardfoot"><button className="btn orange big" onClick={onClick} disabled={disabled} autoFocus>{label}</button></div>;
+  return <div className="cardfoot"><button className="btn orange contbtn" onClick={onClick} disabled={disabled} autoFocus>{label}</button></div>;
 }
 
 /** Linha fina na base do cartão: vai esvaziando até passar ao seguinte. */
@@ -586,31 +587,42 @@ function SpeakCard({ card, media, check, onDone, activityId }: Props) {
   const recording = phase === 'rec';
   const canTalk = phase === 'ready' || phase === 'again' || phase === 'rec';
   const done = phase === 'ok' || phase === 'sent';
+  // Cada balão aponta para quem fala: a pergunta para a fotografia pequena de quem pergunta (à direita);
+  // a resposta para o cartão do aluno (ao lado no computador, por baixo no telemóvel) ou para «YOU».
+  const idcard = !!card.image && /\/g?card_/.test(card.image);
+  const meMsg = (
+    <div className={`msg me ${done ? 'done' : ''} ${recording ? 'live' : ''}`}>
+      {mine_}{done && <Sticker name="tick" size={22} tone="ok" />}
+    </div>);
   return (
-    <div className="cardbody speakcard">
-      <div className={side ? 'split' : 'solo'}>
-        {side && <div className="media"><Picture card={card} media={media} />{card.card && <RoleCard c={card.card} />}</div>}
-        <div className="qa chat" lang="en-GB">
-          {card.bubbles?.map((b, i) => <Them key={i} b={b} media={media} />)}
-          <div className={`msg me ${done ? 'done' : ''} ${recording ? 'live' : ''}`}>
-            {mine_}{done && <Sticker name="tick" size={22} tone="ok" />}
-          </div>
-          <div className="chatbar">
-            {recd.supported && canTalk && (
-              <button type="button" className={`micround ${recording ? 'on' : ''}`} onClick={talk} aria-label={recording ? 'Stop' : 'Speak'} title={recording ? 'Stop' : 'Speak'}>
-                <Sticker name="mic" size={40} tone={recording ? 'orange' : 'navy'} />
-              </button>)}
-            {phase === 'wait' && <span className="loading" aria-hidden />}
-            {mine && !recording && phase !== 'wait' && <button type="button" className="iconbtn" onClick={() => playUrl(mine, 'mine')} aria-label="Hear my voice" title="Hear my voice"><Sticker name="audio" size={30} tone="line" /></button>}
-          </div>
-          {err && <p className="small" style={{ color: 'var(--bad)', margin: 0 }}>{err}</p>}
-          {recd.state === 'denied' && <p className="small muted" style={{ margin: 0 }}><Tr en="Allow the microphone in your browser." pt="Autoriza o microfone no navegador." /></p>}
+    <div className="cardbody speakcard" lang="en-GB">
+      {card.bubbles && card.bubbles.length > 0 && <div className="asks">{card.bubbles.map((b, i) => <Them key={i} b={b} media={media} />)}</div>}
+      {idcard ? (
+        <div className="speakrow">
+          <div className="media"><Picture card={card} media={media} /></div>
+          {meMsg}
         </div>
+      ) : (
+        <>
+          {side && <div className="media scene"><Picture card={card} media={media} />{card.card && <RoleCard c={card.card} />}</div>}
+          <div className="speakrow you"><span className="youav" aria-hidden>YOU</span>{meMsg}</div>
+        </>
+      )}
+      <div className="chatbar">
+        {(phase === 'ready' || phase === 'again' || !recd.supported) && <button type="button" className="iconbtn skipbtn" onClick={skip}
+          aria-label={final ? 'I can’t record now' : 'I can’t speak now'} title={final ? 'I can’t record now · Agora não posso gravar' : 'I can’t speak now · Agora não posso falar'}>
+          <Sticker name="mic" size={24} tone="line" /><span aria-hidden className="slash" /></button>}
+        <span className="grow" />
+        {mine && !recording && phase !== 'wait' && <button type="button" className="iconbtn" onClick={() => playUrl(mine, 'mine')} aria-label="Hear my voice" title="Hear my voice"><Sticker name="audio" size={28} tone="line" /></button>}
+        {phase === 'wait' && <span className="loading" aria-hidden />}
+        {recd.supported && canTalk && (
+          <button type="button" className={`micround ${recording ? 'on' : ''}`} onClick={talk} aria-label={recording ? 'Stop' : 'Speak'} title={recording ? 'Stop' : 'Speak'}>
+            <Sticker name="mic" size={36} tone={recording ? 'orange' : 'navy'} />
+          </button>)}
+        {(phase === 'ok' || phase === 'show' || phase === 'heard' || phase === 'sent') && <button className="btn orange contbtn" onClick={finish} autoFocus>Continue</button>}
       </div>
-      {(phase === 'ok' || phase === 'show' || phase === 'heard' || phase === 'sent') ? <ContinueBtn onClick={finish} />
-        : (phase === 'ready' || phase === 'again' || !recd.supported) && <div className="cardfoot"><button type="button" className="iconbtn skipbtn" onClick={skip}
-            aria-label={final ? 'I can’t record now' : 'I can’t speak now'} title={final ? 'I can’t record now · Agora não posso gravar' : 'I can’t speak now · Agora não posso falar'}>
-            <Sticker name="mic" size={26} tone="line" /><span aria-hidden className="slash" /></button></div>}
+      {err && <p className="small" style={{ color: 'var(--bad)', margin: 0 }}>{err}</p>}
+      {recd.state === 'denied' && <p className="small muted" style={{ margin: 0 }}><Tr en="Allow the microphone in your browser." pt="Autoriza o microfone no navegador." /></p>}
     </div>
   );
 }
@@ -621,15 +633,19 @@ function frameOf(f?: string) {
   return f.split(/(_+)/).map((x, i) => (/_+/.test(x) ? <span key={i} className="slot">&nbsp;</span> : <span key={i}>{x}</span>));
 }
 
-/** Balão de quem fala com o aluno: toca a fala ao abrir (se for a única) e de novo ao tocar. */
+/** Balão de quem fala com o aluno: aponta para a fotografia pequena de quem fala; toca ao abrir e de novo ao tocar. */
 function Them({ b, media }: { b: NonNullable<Card['bubbles']>[number]; media: Record<string, MediaInfo> }) {
   const { play, say, playing } = useAudio();
   const m = aud(media, b.audio);
+  const av = img(media, avatarFor(b.s));
   useEffect(() => { const t = setTimeout(() => { if (m) play(m, b.cue); else say(b.t, b.t, voiceFor(b.s)); }, 250); return () => clearTimeout(t); /* eslint-disable-next-line */ }, []);
   const on = m ? playing === `${m.id}:${b.cue ?? 'all'}` : playing === `tts:${b.t}`;
   return (
-    <button type="button" className={`msg them ${on ? 'playing' : ''}`} onClick={() => (m ? play(m, b.cue) : say(b.t, b.t, voiceFor(b.s)))} aria-label={`Listen: ${b.t}`}>
-      {b.s && <span className="who">{b.s}</span>}{b.t}
-    </button>
+    <div className="askrow">
+      <button type="button" className={`msg them ${on ? 'playing' : ''}`} onClick={() => (m ? play(m, b.cue) : say(b.t, b.t, voiceFor(b.s)))} aria-label={`Listen: ${b.t}`}>
+        {b.s && <span className="who">{b.s}</span>}{b.t}
+      </button>
+      <span className="avatar">{av ? <Img m={av} alt={b.s ?? ''} /> : <img src="/brand/logo-white.png" alt="" />}</span>
+    </div>
   );
 }
