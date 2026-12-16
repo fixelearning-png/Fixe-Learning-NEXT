@@ -65,7 +65,7 @@ export default function Player(p: Props) {
   const [ci, setCi] = useState(() => startCard(act));
   useEffect(() => () => { if (advance.current) clearTimeout(advance.current); }, []);
   const answers = useRef<Record<string, unknown>>({});
-  const [celebrate, setCelebrate] = useState<{ pct: number; block: string; next: string | null } | null>(null);
+  const [celebrate, setCelebrate] = useState<{ pct: number | null; block: string; next: string | null } | null>(null);
   const [stepDone, setStepDone] = useState(false);
   const [tick, setTick] = useState(0);
   const advance = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -108,14 +108,15 @@ export default function Player(p: Props) {
     if (!act) return { correct: true, expected: '' };
     const r: CheckResult = await post({ activityId: act.id, action: 'check', cardId, answer, practice: p.practice || undefined });
     const kind = act.cards.find((c) => c.id === cardId)?.kind;
-    const free = r.correct && !!r.expected && kind === 'type';
-    setProgress((pr) => {
-      const cur = pr[act.id] ?? { status: 'in_progress', score: null, max_score: null, attempts: 0, state: {} };
-      const f = p.practice ? 'retry' : 'results';
-      const n = { ...pr, [act.id]: { ...cur, state: { ...(cur.state ?? {}), [f]: { ...((cur.state as any)?.[f] ?? {}), [cardId]: kind === 'speak' ? { c: null, o: r.oral ?? null } : { c: free ? null : r.correct, g: answer } } } } };
-      progressRef.current = n;
-      return n;
-    });
+    // Mesma regra do servidor: só não conta a escrita livre (e a fala, que tem a sua própria contagem).
+    const free = r.graded === false;
+    // Regista a resposta já (e não só no próximo render): a percentagem do bloco é calculada logo a seguir à última resposta.
+    const pr = progressRef.current;
+    const cur = pr[act.id] ?? { status: 'in_progress', score: null, max_score: null, attempts: 0, state: {} };
+    const f = p.practice ? 'retry' : 'results';
+    const n = { ...pr, [act.id]: { ...cur, state: { ...(cur.state ?? {}), [f]: { ...((cur.state as any)?.[f] ?? {}), [cardId]: kind === 'speak' ? { c: null, o: r.oral ?? null } : { c: free ? null : r.correct, g: answer } } } } };
+    progressRef.current = n;
+    setProgress(n);
     return r;
   }, [act]);
 
@@ -131,10 +132,10 @@ export default function Player(p: Props) {
     try {
       if (a.scored) {
         const r = await post({ activityId: a.id, action: 'submit', answers: answers.current, state: { card: 0 } });
-        setProgress((pr) => ({ ...pr, [a.id]: { status: 'completed', score: r.score, max_score: r.max, attempts: (pr[a.id]?.attempts ?? 0) + 1, state: { answers: answers.current } } }));
+        setProgress((pr) => ({ ...pr, [a.id]: { status: 'completed', score: r.score, max_score: r.max, attempts: (pr[a.id]?.attempts ?? 0) + 1, state: { ...((pr[a.id]?.state as any) ?? {}), answers: answers.current } } }));
         if (r.lessonCompleted) setToast(sessionDone);
       } else {
-        setProgress((pr) => ({ ...pr, [a.id]: { ...(pr[a.id] as any), status: 'completed', state: { card: 0 } } }));
+        setProgress((pr) => ({ ...pr, [a.id]: { ...(pr[a.id] as any), status: 'completed', state: { ...((pr[a.id]?.state as any) ?? {}), card: 0 } } }));
         const r = await post({ activityId: a.id, action: 'complete', state: { card: 0 } });
         if (r.lessonCompleted) setToast(sessionDone);
       }
@@ -151,7 +152,7 @@ export default function Player(p: Props) {
     const acts = block ? p.activities.filter((x) => x.block === block) : [p.activities[i]];
     let c = 0, t = 0;
     for (const a of acts) { const res = progressRef.current[a.id]?.state?.results ?? {}; for (const k of a.cards) { const v: any = (res as any)[k.id]; if (v && v.c != null) { t++; if (v.c) c++; } } }
-    return t ? Math.round((c / t) * 100) : 100;
+    return t ? Math.round((c / t) * 100) : null; // bloco sem perguntas com correcção: não mostra percentagem
   }
   /** Percentagem de um exercício: respostas certas / perguntas com correcção (100% quando não há perguntas). */
   function pctOf(a: Act) {
@@ -319,8 +320,8 @@ export default function Player(p: Props) {
                 <div className="celebrate" role="status">
                   <div className="confetti" aria-hidden>{Array.from({ length: 22 }, (_, i) => <i key={i} style={{ left: `${(i * 37) % 100}%`, animationDelay: `${(i % 6) * 0.08}s` }} />)}</div>
                   <div className="cel-block" lang="en-GB"><Sticker name="check" size={40} tone="ok" /> {celebrate.block}</div>
-                  <div className="cel-title">{celebrate.pct >= 80 ? 'Well done!' : celebrate.pct >= 50 ? 'Good job!' : 'Keep practising!'}</div>
-                  <div className={`cel-pct ${celebrate.pct >= 80 ? 'hi' : celebrate.pct >= 50 ? 'mid' : 'lo'}`}>{celebrate.pct}%</div>
+                  <div className="cel-title">{celebrate.pct === null || celebrate.pct >= 80 ? 'Well done!' : celebrate.pct >= 50 ? 'Good job!' : 'Keep practising!'}</div>
+                  {celebrate.pct !== null && <div className={`cel-pct ${celebrate.pct >= 80 ? 'hi' : celebrate.pct >= 50 ? 'mid' : 'lo'}`} data-pct={celebrate.pct}>{celebrate.pct}%</div>}
                   {celebrate.next && <div className="cel-next" lang="en-GB">Next: <b>{celebrate.next}</b></div>}
                   <button className="btn orange big" onClick={next} autoFocus>Continue</button>
                 </div>)
@@ -340,7 +341,7 @@ export default function Player(p: Props) {
               {coreComplete ? <div className="celebrate end">
                   <div className="confetti" aria-hidden>{Array.from({ length: 24 }, (_, i) => <i key={i} style={{ left: `${(i * 29) % 100}%`, animationDelay: `${(i % 8) * 0.07}s` }} />)}</div>
                   <div className="cel-title">Session completed!</div>
-                  {unlockPct !== null && <div className={`cel-pct ${unlockPct >= 80 ? 'hi' : unlockPct >= PASS ? 'mid' : 'lo'}`}>{unlockPct}%</div>}
+                  {unlockPct !== null && <div className={`cel-pct ${unlockPct >= 80 ? 'hi' : unlockPct >= PASS ? 'mid' : 'lo'}`} data-pct={unlockPct}>{unlockPct}%</div>}
                   {unlockPct !== null && unlockPct < PASS && <p className="passmsg" lang="en-GB"><Tr en={`You need ${PASS}% to unlock the next lesson. Practise your mistakes!`} pt={`Precisas de ${PASS}% para desbloquear a aula seguinte. Pratica os teus erros!`} block /></p>}
                   {speakStat.t > 0 && <div className="speakstat" lang="en-GB"><Sticker name="mic" size={34} tone="orange" /> <b>Speaking:</b> {speakStat.d} / {speakStat.t} <Tr en="sentences" pt="frases" /></div>}
                   {speakStat.t > speakStat.d && <p className="passmsg"><Tr en={`You have ${speakStat.t - speakStat.d} sentences to say. Practise now?`} pt={`Tens ${speakStat.t - speakStat.d} frases por dizer. Queres praticar agora?`} block /></p>}

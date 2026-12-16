@@ -145,7 +145,18 @@ try {
     for (let guard = 0; guard < 1500; guard++) {
       if ((await slugNow()) !== a.slug) return; // avançou sozinho para a actividade seguinte
       if (await stage.locator('.flashdone, .stepdone').count()) { await page.waitForTimeout(300); continue; }
-      if (await stage.locator('.celebrate button:has-text("Continue")').count()) { await stage.locator('.celebrate button:has-text("Continue")').click(); await page.waitForTimeout(400); continue; } // parabéns no fim do bloco
+      if (await stage.locator('.celebrate button:has-text("Continue")').count()) { // parabéns no fim do bloco
+        // A percentagem mostrada tem de ser igual às respostas certas registadas no servidor para esse bloco (erros contam).
+        const shown = (await stage.locator('.celebrate .cel-pct').count()) ? Number(await stage.locator('.celebrate .cel-pct').getAttribute('data-pct')) : null;
+        const blk = a.content?.block ?? null;
+        const r = (await db.query(`SELECT count(*) FILTER (WHERE r.value->>'c'='true')::int ok, count(*) FILTER (WHERE r.value->>'c' IN ('true','false'))::int t
+             FROM activity_progress p JOIN activities x ON x.id=p.activity_id JOIN users u ON u.id=p.user_id, jsonb_each(coalesce(p.state->'results','{}'::jsonb)) r
+            WHERE u.email=$1 AND x.lesson_id=$2 AND (CASE WHEN $3::text IS NULL THEN x.slug=$4 ELSE x.content->>'block'=$3 END)`, [studentEmail, opts.lessonId, blk, a.slug])).rows[0];
+        const expect = r.t ? Math.round((r.ok / r.t) * 100) : null;
+        blockScores.push({ block: blk ?? a.slug, shown, expect, wrong: r.t - r.ok });
+        if (shown !== expect) console.log(`   ✘ bloco «${blk ?? a.slug}»: mostra ${shown}% · certo ${expect}% (${r.t - r.ok} erros)`);
+        await stage.locator('.celebrate button:has-text("Continue")').click(); await page.waitForTimeout(400); continue;
+      }
       const body = stage.locator('.cardbody');
       if (!(await body.count())) { await page.waitForTimeout(200); continue; }
       if (await body.locator('.timeline').count() && !(await body.locator('button:has-text("Continue"):not([disabled])').count())) { await page.waitForTimeout(250); continue; } // a aguardar o avanço automático
@@ -204,7 +215,8 @@ try {
     throw new Error(`actividade sem fim: ${a.slug} (${start})`);
   }
 
-  // Cada aula abre com «Start» / «Start in full screen»: nos testes começa-se no formato básico.
+  const blockScores = [];
+// Cada aula abre com «Start» / «Start in full screen»: nos testes começa-se no formato básico.
 async function startLesson(page) {
   const g = page.locator('.startgate button:has-text("Start")').first();
   await g.waitFor({ timeout: 15000 }).catch(() => {});
@@ -218,7 +230,7 @@ async function study(page, code, { stopAfter, startAt = 0 } = {}) {
       await page.goto(`${BASE}/aula/${L[code].id}?a=${a.slug}`);
       await page.locator('#stage-title').waitFor();
       await startLesson(page);
-      await doActivity(page, a, { wrong: ['quem-e', 'dialogos-b-a', 'registar-convidado', 'paises'].includes(a.slug) && code !== 'L02', watchVideo: a.slug === 'video-lugares' });
+      await doActivity(page, a, { lessonId: L[code].id, wrong: ['quem-e', 'dialogos-b-a', 'registar-convidado', 'paises'].includes(a.slug) && code !== 'L02', watchVideo: a.slug === 'video-lugares' });
       const st = (await db.query("SELECT p.status FROM activity_progress p JOIN activities x ON x.id=p.activity_id JOIN users u ON u.id=p.user_id WHERE u.email=$1 AND x.slug=$2 AND x.lesson_id=$3", [studentEmail, a.slug, L[code].id])).rows[0];
       for (let w = 0; w < 20 && st?.status !== 'completed'; w++) { await page.waitForTimeout(250); const r = (await db.query("SELECT p.status FROM activity_progress p JOIN activities x ON x.id=p.activity_id JOIN users u ON u.id=p.user_id WHERE u.email=$1 AND x.slug=$2 AND x.lesson_id=$3", [studentEmail, a.slug, L[code].id])).rows[0]; if (r?.status === 'completed') break; }
       if (stopAfter && a.slug === stopAfter) return i;
@@ -376,6 +388,8 @@ async function study(page, code, { stopAfter, startAt = 0 } = {}) {
   await ap.goto(`${BASE}/admin/auditoria`); await snap(ap, 'desktop-admin-auditoria');
   const aud = (await db.query("SELECT count(*)::int n FROM audit_log")).rows[0].n;
   check('ADM-03 Registo de auditoria das operações sensíveis', aud > 5, `${aud} registos`);
+  { const bad = blockScores.filter((b) => b.shown !== b.expect); const withErr = blockScores.filter((b) => b.wrong > 0).length;
+    check('Percentagem de cada bloco = respostas certas registadas (os erros contam)', bad.length === 0 && blockScores.length > 0, `${blockScores.length} blocos verificados, ${withErr} com erros${bad.length ? ' · diferentes: ' + bad.map((b) => `${b.block} ${b.shown}≠${b.expect}`).join(', ') : ''}`); }
 } catch (e) {
   log('ERRO', false, String(e.message ?? e).slice(0, 400));
   for (const [i, c] of browser.contexts().entries()) for (const [j, pg2] of c.pages().entries()) await pg2.screenshot({ path: `${OUT}/erro-${i}-${j}.png`, fullPage: true }).catch(() => {});

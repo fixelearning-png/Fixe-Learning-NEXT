@@ -55,7 +55,9 @@ export type Card = {
 /** say: frase completa e certa que se ouve depois de responder (nunca a opção errada). */
 export type CheckResult = { correct: boolean; expected: string; explain?: string; explain_pt?: string; fixed?: string; say?: string;
   /** fala: true (percebido), false (tentou, não percebido), 'rec' (gravado sem reconhecimento), 'skip' (não falou) */
-  oral?: boolean | 'rec' | 'skip'; marks?: OralMark[] };
+  oral?: boolean | 'rec' | 'skip'; marks?: OralMark[];
+  /** conta para a nota (falso: escrita livre e fala) — vem do servidor */
+  graded?: boolean };
 
 const NAMES = ['Alex', 'Mia', 'Teacher Carlos', 'Nia', 'Beatriz', 'Mateus'];
 const hash = (s: string) => { let h = 2166136261; for (const ch of s) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return h >>> 0; };

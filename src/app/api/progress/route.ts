@@ -54,7 +54,8 @@ export async function POST(req: Request) {
       await q(`INSERT INTO activity_progress(user_id, activity_id, status, state, activity_version) VALUES ($1,$2,'in_progress',jsonb_build_object($5::text,$3::jsonb),$4)
                ON CONFLICT (user_id, activity_id) DO UPDATE SET state = activity_progress.state || jsonb_build_object($5::text, coalesce(activity_progress.state->$5,'{}'::jsonb) || $3::jsonb), updated_at=now()`,
         [u.id, a.id, rec, a.version, field]);
-      return NextResponse.json(r);
+      // graded: o cliente usa exactamente a mesma regra do servidor para a percentagem do bloco.
+      return NextResponse.json({ ...r, graded: card.kind !== 'speak' && graded });
     }
     if (b.action === 'visit') {
       await upsert(null, null);

@@ -13,7 +13,9 @@ export const REPORTS: Record<string, { title: string; roles: string[]; sql: stri
            count(a.id) FILTER (WHERE a.required) AS required,
            count(p.activity_id) FILTER (WHERE a.required AND p.status='completed') AS completed,
            round(100.0 * count(p.activity_id) FILTER (WHERE a.required AND p.status='completed') / nullif(count(a.id) FILTER (WHERE a.required),0)) AS percent_complete,
-           round(100.0 * sum(p.score) FILTER (WHERE a.scored) / nullif(sum(p.max_score) FILTER (WHERE a.scored),0)) AS exercise_percent,
+           -- Mesma nota que o aluno vê (respostas certas / perguntas com correcção; contam as correcções de «Practise my mistakes»)
+           (SELECT round(100.0 * count(*) FILTER (WHERE r.value->>'c'='true' OR p2.state->'retry'->r.key->>'c'='true') / nullif(count(*) FILTER (WHERE r.value->>'c' IN ('true','false')),0))
+              FROM activity_progress p2 JOIN activities a2 ON a2.id=p2.activity_id AND a2.required, jsonb_each(coalesce(p2.state->'results','{}'::jsonb)) r WHERE a2.lesson_id=l.id AND p2.user_id=u.id) AS exercise_percent,
            to_char(max(lp.completed_at),'YYYY-MM-DD HH24:MI') AS completed_at, to_char(max(p.updated_at),'YYYY-MM-DD HH24:MI') AS last_activity
       FROM users u JOIN enrolments e ON e.user_id=u.id AND e.status IN ('active','completed')
       JOIN units un ON un.course_id=e.course_id JOIN lessons l ON l.unit_id=un.id JOIN activities a ON a.lesson_id=l.id AND a.status='published'

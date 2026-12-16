@@ -18,7 +18,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
       (SELECT max(at) FROM learning_events e WHERE e.user_id=u.id) last_seen,
       (SELECT json_object_agg(l.id, json_build_object('done', (SELECT count(*) FROM activity_progress p JOIN activities a ON a.id=p.activity_id WHERE a.lesson_id=l.id AND a.required AND p.user_id=u.id AND p.status='completed'),
                                                   'total', (SELECT count(*) FROM activities a WHERE a.lesson_id=l.id AND a.required AND a.status='published'),
-                                                  'score', (SELECT round(100.0*sum(p.score)/nullif(sum(p.max_score),0)) FROM activity_progress p JOIN activities a ON a.id=p.activity_id WHERE a.lesson_id=l.id AND a.scored AND p.user_id=u.id),
+                                                  'score', (SELECT round(100.0 * count(*) FILTER (WHERE r.value->>'c'='true' OR p2.state->'retry'->r.key->>'c'='true') / nullif(count(*) FILTER (WHERE r.value->>'c' IN ('true','false')),0))               FROM activity_progress p2 JOIN activities a2 ON a2.id=p2.activity_id AND a2.required, jsonb_each(coalesce(p2.state->'results','{}'::jsonb)) r WHERE a2.lesson_id=l.id AND p2.user_id=u.id),
                                                   'unlocked', EXISTS (SELECT 1 FROM lesson_unlocks x WHERE x.lesson_id=l.id AND x.user_id=u.id),
                                                   'spoken', (SELECT count(*) FROM activity_progress p JOIN activities a ON a.id=p.activity_id, jsonb_each(coalesce(p.state->'results','{}'::jsonb)) r
                                                               WHERE a.lesson_id=l.id AND a.required AND p.user_id=u.id AND r.value->>'o' IN ('true','rec')),
