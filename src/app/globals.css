@@ -543,3 +543,43 @@ a.pathcard:hover { border-color: #b9c8e6; transform: translateY(-1px); }
 .headtask + h1 { margin-left: auto !important; font-size: .95rem !important; }
 @media (max-width: 640px) { .headtask { font-size: 1.05rem; } .headtask + h1 { font-size: .8rem !important; margin-left: 0 !important; width: 100%; } }
 .opts.cols .opt { padding-left: 14px; padding-right: 30px; }
+/* Cartões Fixe Learning (nome, país…): inteiros, sem recorte */
+.cardpic.idcard { background: none; box-shadow: none; border-radius: 0; max-width: 560px; width: 100%; margin: 0 auto; }
+.cardpic.idcard img { width: 100%; height: auto; object-fit: contain; aspect-ratio: auto; filter: drop-shadow(0 8px 18px rgba(10, 26, 54, .18)); }
+.cardpic.idcard img { filter: none; }
+.cardpic.idcard { max-width: 600px; }
+/* Diálogos com muitas falas: mais compactos para caberem no ecrã */
+.bubbles:has(> :nth-child(5)) .bubble { font-size: 1.05rem; padding: 7px 14px; margin: 4px 0; }
+.bubbles:has(> :nth-child(5)) .bubble .who { font-size: .7rem; }
+/* ---- Barra de estudo recolhível: aba fina à direita (computador), botão redondo (telemóvel) ---- */
+body:has(.lessonbar) { padding-bottom: 0; }
+@media (min-width: 980px) { .player .stage { max-height: calc(100vh - 96px); } }
+.lessonbar.dock { position: fixed; left: auto; right: 0; top: 50%; bottom: auto; transform: translateY(-50%); flex-direction: column; justify-content: flex-start; gap: 2px;
+  width: 64px; padding: 10px 6px; border-radius: 18px 0 0 18px; overflow: hidden; transition: width .2s ease, box-shadow .2s; box-shadow: -4px 0 18px rgba(9, 22, 41, .2); z-index: 29; }
+.lessonbar.dock .lbtn { flex-direction: row; justify-content: flex-start; gap: 12px; min-width: 0; width: 100%; padding: 6px; white-space: nowrap; font-size: .95rem; }
+.lessonbar.dock .lbtn span { opacity: 0; transition: opacity .15s; }
+.lessonbar.dock .lbadge { top: 2px; left: 34px; right: auto; }
+.lessonbar.dock:hover, .lessonbar.dock:focus-within { width: 210px; }
+.lessonbar.dock:hover .lbtn span, .lessonbar.dock:focus-within .lbtn span { opacity: 1; }
+.dockfab { display: none; }
+.sheet { bottom: auto; top: 50%; left: auto; right: 84px; transform: translateY(-50%); width: min(520px, calc(100vw - 110px)); max-height: 78vh; }
+@media (max-width: 979px) {
+  .dockfab { display: block; position: fixed; right: 14px; bottom: 14px; z-index: 30; border: 0; background: none; padding: 0; line-height: 0; cursor: pointer; filter: drop-shadow(0 4px 10px rgba(0,0,0,.25)); }
+  .dockfab .lbadge { top: -4px; right: -4px; }
+  .lessonbar.dock { top: auto; bottom: 78px; transform: none; right: 14px; border-radius: 18px; width: 200px; display: none; }
+  .lessonbar.dock.open { display: flex; }
+  .lessonbar.dock .lbtn span { opacity: 1; font-size: .95rem; }
+  .lessonbar.dock .lbtn .sticker { width: 34px; height: 34px; }
+  .sheet { top: auto; bottom: 12px; right: 50%; transform: translateX(50%); width: calc(100vw - 20px); max-height: 75vh; }
+}
+.dictform { display: flex; gap: 8px; margin-bottom: 10px; }
+.dictform input { flex: 1; }
+.dicthit { padding: 10px 0; border-bottom: 1px solid #eef1f6; }
+.dictword { font-size: 1.5rem; color: var(--navy); }
+.dictpt { font-size: 1.2rem; font-weight: 700; color: var(--orange-text); }
+.lessonbar.dock:focus-within:not(:hover) { width: 64px; }
+.lessonbar.dock:focus-within:not(:hover) .lbtn span { opacity: 0; }
+.lessonbar.dock:has(:focus-visible) { width: 210px; }
+.lessonbar.dock:has(:focus-visible) .lbtn span { opacity: 1; }
+.sheet { z-index: 31; }
+@media (max-width: 979px) { .lessonbar.dock:focus-within:not(:hover) { width: 200px; } .lessonbar.dock .lbtn span { opacity: 1 !important; } }

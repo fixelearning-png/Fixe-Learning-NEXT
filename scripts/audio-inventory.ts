@@ -12,7 +12,7 @@ import manifest from '../content/audio/phrases.json';
 type Item = { key: string; text: string; voice: 'F' | 'M'; where: string[] };
 const out = new Map<string, Item>();
 // Fora: instruções (Ask…, Tell…, «Nationality?»), etiquetas («You:») e fragmentos de gramática («’re»).
-const english = (t?: string) => !!t && /[a-z]/i.test(t) && !/[·_…]|^\d+$|^[A-Z] – |:$|^[’']/.test(t.trim()) && !/^(Student|Card|Form|Ask|Tell|Introduce|Now you|Check:|Nationality\?)/.test(t.trim()) && t.length < 140;
+const english = (t?: string) => !!t && /[a-z]/i.test(t) && !/[·_…]|^\d+$|:$|^[’']/.test(t.trim()) && !/^(Student|Card|Form|Ask|Tell|Introduce|Now you|Check:|Nationality\?)/.test(t.trim()) && t.length < 140;
 // Voz: perguntas numa voz (F) e respostas noutra (M); palavras e vocabulário sempre na mesma voz (F).
 const voiceOf = (t: string): 'F' | 'M' => (/\?$/.test(t.trim()) || !/\s/.test(t.trim()) || t.split(' ').length <= 2 ? 'F' : 'M');
 const add = (t: string | undefined, where: string): void => {

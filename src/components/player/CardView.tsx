@@ -63,8 +63,9 @@ function AudioFab({ m, cue, corner, autoplay }: { m?: MediaInfo; cue?: number; c
 function Picture({ card, media, audioCorner }: { card: Card; media: Record<string, MediaInfo>; audioCorner?: boolean }) {
   if (!card.image) return null;
   const portrait = PORTRAIT.test(card.image) || card.image.includes('flag');
+  const idcard = /\/g?card_/.test(card.image); // cartão Fixe Learning (nome, país…): mostra-se inteiro
   return (
-    <div className={`cardpic ${portrait ? 'portrait' : 'wide'}`}>
+    <div className={`cardpic ${idcard ? 'idcard' : portrait ? 'portrait' : 'wide'}`}>
       <Img m={img(media, card.image)} alt="" eager />
       {audioCorner && <AudioFab m={aud(media, card.audio)} cue={card.cue} corner autoplay={card.autoplay ?? true} />}
     </div>
@@ -143,7 +144,7 @@ export default function CardView({ card, media, check, onDone }: Props) {
   // Ao abrir, ouve-se o conteúdo principal (a palavra grande ou a pergunta), nunca a instrução.
   useEffect(() => {
     if ((card.kind !== 'choice' && card.kind !== 'type') || card.audio || card.bubbles?.length) return;
-    const t = setTimeout(() => { if (card.big) say(card.big, card.big); else if (card.prompt && !card.gap) say(card.prompt, card.prompt); }, 350);
+    const t = setTimeout(() => { if (card.big) say(card.big, card.big); else if (card.prompt && (!card.gap || /\?$/.test(card.prompt))) say(card.prompt, card.prompt); }, 350); // num espaço por completar só se lê a pergunta (a frase daria a resposta)
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

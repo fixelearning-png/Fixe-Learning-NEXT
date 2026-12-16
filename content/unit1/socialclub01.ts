@@ -1,6 +1,6 @@
 import type { GuestCard, LessonSeed } from '../../src/lib/content-types';
 
-const card = (key: string, first: string, surname: string, country: string): GuestCard => ({ key, image: `SC01/card_${key}`, first, surname, country });
+const card = (key: string, first: string, surname: string, country: string): GuestCard => ({ key, image: `SC01/gcard_${key}`, first, surname, country });
 const C = {
   sara: card('sara_dias', 'Sara', 'DIAS', 'Cape Verde'),
   ines: card('ines_costa', 'Inês', 'COSTA', 'Portugal'),
@@ -184,7 +184,7 @@ export const socialClub01: LessonSeed = {
       slug: 'desafio-final', title: 'Final challenge', stage: 'review', slides: '26',
       instructions_en: '60 seconds: register Inês Costa.', instructions_pt: '60 segundos: inscreve a Inês Costa.',
       content: { block: 'Final challenge',
-        type: 'checklist', image: 'SC01/card_ines_costa', timer_s: 60,
+        type: 'checklist', image: 'SC01/gcard_ines_costa', timer_s: 60,
         items: ['Ask the surname.', 'Spell it.', 'Ask: Can you say that again, please?', 'Check: C – O – S – T – A. Is that right?'],
       },
     },
@@ -203,7 +203,7 @@ export const socialClub01: LessonSeed = {
       slug: 'extra-2-ficha', title: 'Extra 2 · Check the guest form', stage: 'extension', required: false, slides: '32–33',
       instructions_en: 'Find the mistake.', instructions_pt: 'Encontra o erro.',
       content: {
-        type: 'choice', image: 'SC01/card_alex_lima',
+        type: 'choice', image: 'SC01/gcard_alex_lima',
         items: [
           { id: 'mistake', prompt: 'Alex · LEMA · Angola. What’s the mistake?', options: ['The first name', 'The surname', 'The country'], answer: 'The surname' },
           { id: 'correct', prompt: 'L – E – M – A. Is that right?', options: ['Yes, that’s right.', 'No, it’s L – I – M – A.'], answer: 'No, it’s L – I – M – A.' },
@@ -227,7 +227,7 @@ export const socialClub01: LessonSeed = {
       slug: 'extra-4-meu-convidado', title: 'Extra 4 · Meet my guest', stage: 'extension', required: false, slides: '35',
       instructions_en: 'Introduce Joana.', instructions_pt: 'Apresenta a Joana.',
       content: {
-        type: 'speak', image: 'SC01/alex_mia_joana', card: { title: 'Your form', lines: ['Joana', 'MOTA', 'Mozambique'] },
+        type: 'speak', image: 'SC01/gcard_joana_mota',
         steps: [
           { speaker: 'You', prompt: 'Introduce your guest.', prompt_pt: 'Apresenta o convidado da tua ficha.', model: 'This is Joana. She’s from Mozambique.', options: ['This is Joana. She’s from Mozambique.', 'This is Joana. He’s from Mozambique.', 'This is Joana. She’s Mozambique.'] },
           { speaker: 'Partner', prompt: 'How do you spell her surname?', model: 'M – O – T – A.', options: ['M – O – T – A.', 'M – O – T – T – A.', 'M – A – T – O.'] },

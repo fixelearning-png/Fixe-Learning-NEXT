@@ -1673,6 +1673,244 @@
     "width": 1145,
     "height": 1294
    }
+  },
+  {
+   "lesson": "SC01",
+   "key": "gcard_sara_dias",
+   "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
+   "lg": {
+    "path": "SC01/img/gcard_sara_dias.lg.webp",
+    "bytes": 35722,
+    "width": 1100,
+    "height": 760
+   },
+   "sm": {
+    "path": "SC01/img/gcard_sara_dias.sm.webp",
+    "bytes": 16982,
+    "width": 550,
+    "height": 380
+   }
+  },
+  {
+   "lesson": "SC01",
+   "key": "gcard_ines_costa",
+   "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
+   "lg": {
+    "path": "SC01/img/gcard_ines_costa.lg.webp",
+    "bytes": 31428,
+    "width": 1100,
+    "height": 760
+   },
+   "sm": {
+    "path": "SC01/img/gcard_ines_costa.sm.webp",
+    "bytes": 16088,
+    "width": 550,
+    "height": 380
+   }
+  },
+  {
+   "lesson": "SC01",
+   "key": "gcard_joana_mota",
+   "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
+   "lg": {
+    "path": "SC01/img/gcard_joana_mota.lg.webp",
+    "bytes": 37200,
+    "width": 1100,
+    "height": 760
+   },
+   "sm": {
+    "path": "SC01/img/gcard_joana_mota.sm.webp",
+    "bytes": 18272,
+    "width": 550,
+    "height": 380
+   }
+  },
+  {
+   "lesson": "SC01",
+   "key": "gcard_paulo_melo",
+   "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
+   "lg": {
+    "path": "SC01/img/gcard_paulo_melo.lg.webp",
+    "bytes": 35820,
+    "width": 1100,
+    "height": 760
+   },
+   "sm": {
+    "path": "SC01/img/gcard_paulo_melo.sm.webp",
+    "bytes": 17590,
+    "width": 550,
+    "height": 380
+   }
+  },
+  {
+   "lesson": "SC01",
+   "key": "gcard_daniel_pires",
+   "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
+   "lg": {
+    "path": "SC01/img/gcard_daniel_pires.lg.webp",
+    "bytes": 31370,
+    "width": 1100,
+    "height": 760
+   },
+   "sm": {
+    "path": "SC01/img/gcard_daniel_pires.sm.webp",
+    "bytes": 15920,
+    "width": 550,
+    "height": 380
+   }
+  },
+  {
+   "lesson": "SC01",
+   "key": "gcard_alex_lima",
+   "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
+   "lg": {
+    "path": "SC01/img/gcard_alex_lima.lg.webp",
+    "bytes": 33000,
+    "width": 1100,
+    "height": 760
+   },
+   "sm": {
+    "path": "SC01/img/gcard_alex_lima.sm.webp",
+    "bytes": 16406,
+    "width": 550,
+    "height": 380
+   }
+  },
+  {
+   "lesson": "SC01",
+   "key": "gcard_sara_costa",
+   "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
+   "lg": {
+    "path": "SC01/img/gcard_sara_costa.lg.webp",
+    "bytes": 32886,
+    "width": 1100,
+    "height": 760
+   },
+   "sm": {
+    "path": "SC01/img/gcard_sara_costa.sm.webp",
+    "bytes": 15950,
+    "width": 550,
+    "height": 380
+   }
+  },
+  {
+   "lesson": "L01",
+   "key": "card_secret_sara",
+   "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
+   "lg": {
+    "path": "L01/img/card_secret_sara.lg.webp",
+    "bytes": 15954,
+    "width": 1100,
+    "height": 760
+   },
+   "sm": {
+    "path": "L01/img/card_secret_sara.sm.webp",
+    "bytes": 7766,
+    "width": 550,
+    "height": 380
+   }
+  },
+  {
+   "lesson": "L01",
+   "key": "card_role_mateus",
+   "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
+   "lg": {
+    "path": "L01/img/card_role_mateus.lg.webp",
+    "bytes": 25486,
+    "width": 1100,
+    "height": 760
+   },
+   "sm": {
+    "path": "L01/img/card_role_mateus.sm.webp",
+    "bytes": 12110,
+    "width": 550,
+    "height": 380
+   }
+  },
+  {
+   "lesson": "L02",
+   "key": "card_you_ana",
+   "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
+   "lg": {
+    "path": "L02/img/card_you_ana.lg.webp",
+    "bytes": 17486,
+    "width": 1100,
+    "height": 760
+   },
+   "sm": {
+    "path": "L02/img/card_you_ana.sm.webp",
+    "bytes": 8572,
+    "width": 550,
+    "height": 380
+   }
+  },
+  {
+   "lesson": "L02",
+   "key": "card_beatriz",
+   "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
+   "lg": {
+    "path": "L02/img/card_beatriz.lg.webp",
+    "bytes": 29240,
+    "width": 1100,
+    "height": 760
+   },
+   "sm": {
+    "path": "L02/img/card_beatriz.sm.webp",
+    "bytes": 13896,
+    "width": 550,
+    "height": 380
+   }
+  },
+  {
+   "lesson": "L02",
+   "key": "card_mateus",
+   "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
+   "lg": {
+    "path": "L02/img/card_mateus.lg.webp",
+    "bytes": 27298,
+    "width": 1100,
+    "height": 760
+   },
+   "sm": {
+    "path": "L02/img/card_mateus.sm.webp",
+    "bytes": 13010,
+    "width": 550,
+    "height": 380
+   }
+  },
+  {
+   "lesson": "L02",
+   "key": "card_ana_brazil",
+   "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
+   "lg": {
+    "path": "L02/img/card_ana_brazil.lg.webp",
+    "bytes": 28884,
+    "width": 1100,
+    "height": 760
+   },
+   "sm": {
+    "path": "L02/img/card_ana_brazil.sm.webp",
+    "bytes": 13698,
+    "width": 550,
+    "height": 380
+   }
+  },
+  {
+   "lesson": "L02",
+   "key": "card_you_rita",
+   "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
+   "lg": {
+    "path": "L02/img/card_you_rita.lg.webp",
+    "bytes": 17964,
+    "width": 1100,
+    "height": 760
+   },
+   "sm": {
+    "path": "L02/img/card_you_rita.sm.webp",
+    "bytes": 8772,
+    "width": 550,
+    "height": 380
+   }
   }
  ],
  "audio": [

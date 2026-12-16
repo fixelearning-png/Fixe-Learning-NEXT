@@ -105,9 +105,9 @@ export const lesson02: LessonSeed = {
       content: { block: 'Countries and nationalities',
         type: 'choice', audio: 'L02_A02D_Words',
         items: [
-          { id: 'angola', prompt: 'Angola', audio: 'L02_A02D_Words', cue: 0, options: ['AN·go·la', 'An·GO·la', 'An·go·LA'], answer: 'An·GO·la' },
-          { id: 'portuguese', prompt: 'Portuguese', audio: 'L02_A02D_Words', cue: 1, options: ['POR·tu·guese', 'Por·TU·guese', 'Por·tu·GUESE'], answer: 'Por·tu·GUESE' },
-          { id: 'brazil', prompt: 'Brazil', audio: 'L02_A02D_Words', cue: 2, options: ['BRA·zil', 'Bra·ZIL'], answer: 'Bra·ZIL' },
+          { id: 'angola', prompt: 'Angola', audio: 'L02_A02D_Words', cue: 0, options: ['AN·go·la', 'An·GO·la', 'An·go·LA'], answer: 'An·GO·la', model: 'Angola' },
+          { id: 'portuguese', prompt: 'Portuguese', audio: 'L02_A02D_Words', cue: 1, options: ['POR·tu·guese', 'Por·TU·guese', 'Por·tu·GUESE'], answer: 'Por·tu·GUESE', model: 'Portuguese' },
+          { id: 'brazil', prompt: 'Brazil', audio: 'L02_A02D_Words', cue: 2, options: ['BRA·zil', 'Bra·ZIL'], answer: 'Bra·ZIL', model: 'Brazil' },
         ],
       },
     },
@@ -258,7 +258,7 @@ export const lesson02: LessonSeed = {
       slug: 'encontra-par', title: 'Find your match', stage: 'practice', slides: '28–29',
       instructions_en: 'Your card: Ana · Angola.', instructions_pt: 'O teu cartão: Ana · Angola.',
       content: { block: 'Speaking and writing',
-        type: 'speak', image: 'L02/group', card: { title: 'Private card', lines: ['Ana', 'Angola'] },
+        type: 'speak', image: 'L02/card_you_ana',
         steps: [
           { speaker: 'Samuel', prompt: 'Hi! Where are you from?', model: 'I’m from Angola. And you?', options: ['I’m from Angola. And you?', 'I’m Angola. And you?', 'I’m from Angolan. And you?'] },
           { speaker: 'Samuel', prompt: 'I’m from Angola, too!', model: 'Nice to meet you!', options: ['Nice to meet you!', 'Yes, I am.', 'I’m from Portugal.'] },
@@ -287,9 +287,9 @@ export const lesson02: LessonSeed = {
       content: { block: 'Speaking and writing',
         type: 'typed',
         items: [
-          { id: 'beatriz', card: { title: 'New classmate', lines: ['Beatriz', 'Cape Verde'] }, image: 'L02/beatriz', answer: ['This is Beatriz. She’s from Cape Verde.', 'This is Beatriz. She is from Cape Verde.', 'This is Beatriz, from Cape Verde.'], placeholder: 'This is …' },
-          { id: 'mateus', card: { title: 'New classmate', lines: ['Mateus', 'Mozambique'] }, answer: ['This is Mateus. He’s from Mozambique.', 'This is Mateus. He is from Mozambique.', 'This is Mateus, from Mozambique.'], placeholder: 'This is …' },
-          { id: 'ana', card: { title: 'New classmate', lines: ['Ana', 'Brazil'] }, answer: ['This is Ana. She’s from Brazil.', 'This is Ana. She is from Brazil.', 'This is Ana, from Brazil.'], placeholder: 'This is …' },
+          { id: 'beatriz', image: 'L02/card_beatriz', answer: ['This is Beatriz. She’s from Cape Verde.', 'This is Beatriz. She is from Cape Verde.', 'This is Beatriz, from Cape Verde.'], placeholder: 'This is …' },
+          { id: 'mateus', image: 'L02/card_mateus', answer: ['This is Mateus. He’s from Mozambique.', 'This is Mateus. He is from Mozambique.', 'This is Mateus, from Mozambique.'], placeholder: 'This is …' },
+          { id: 'ana', image: 'L02/card_ana_brazil', answer: ['This is Ana. She’s from Brazil.', 'This is Ana. She is from Brazil.', 'This is Ana, from Brazil.'], placeholder: 'This is …' },
         ],
       },
     },
@@ -346,7 +346,7 @@ export const lesson02: LessonSeed = {
       slug: 'extra-x3', title: 'Extra · Meet and Introduce', stage: 'extension', required: false, slides: '45',
       instructions_en: 'New card: Rita · Portugal.', instructions_pt: 'Cartão novo: Rita · Portugal.',
       content: {
-        type: 'speak', image: 'L02/group', card: { title: 'New card', lines: ['Rita', 'Portugal'] },
+        type: 'speak', image: 'L02/card_you_rita',
         steps: [
           { speaker: 'A', prompt: 'What’s your name? Where are you from?', model: 'I’m Rita. I’m from Portugal.', options: ['I’m Rita. I’m from Portugal.', 'I’m Rita. I’m from Brazil.', 'I’m Rita. I’m Portugal.'] },
           { speaker: 'You', prompt: 'Introduce Rita.', prompt_pt: 'Apresenta a Rita.', model: 'This is Rita. She’s from Portugal.', options: ['This is Rita. She’s from Portugal.', 'This is Rita. He’s from Portugal.', 'This is Rita. She’s Portugal.'] },

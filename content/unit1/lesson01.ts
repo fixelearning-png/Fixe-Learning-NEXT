@@ -73,7 +73,7 @@ export const lesson01: LessonSeed = {
       slug: 'nome-secreto', title: 'Your secret name', stage: 'practice', slides: '8',
       instructions_en: 'Your secret name is Sara.', instructions_pt: 'O teu nome secreto é Sara.',
       content: { block: 'Meet the characters',
-        type: 'speak', image: 'L01/secret_name', card: { title: 'Secret name', lines: ['Sara'] },
+        type: 'speak', image: 'L01/card_secret_sara',
         steps: [
           { speaker: 'Mia', prompt: 'What’s your name?', audio: 'L01_Repeat_01D', cue: 0, model: 'I’m Sara.', options: ['I’m Sara.', 'I’m Mia.', 'You’re Sara.'] },
           { speaker: 'You', prompt: 'Ask Mia.', prompt_pt: 'Pergunta o nome à Mia.', model: 'What’s your name?', options: ['What’s your name?', 'What’s my name?', 'What your name is?'] },
@@ -92,9 +92,9 @@ export const lesson01: LessonSeed = {
         type: 'choice', transcriptAfter: true,
         items: [
           { id: 'b-name', task: 'listen', prompt: 'Name?', audio: 'L01_Dialogue_B', options: ['Alex', 'Paulo'], answer: 'Alex' },
-          { id: 'b-class', task: 'listen', prompt: 'Class?', audio: 'L01_Dialogue_B', options: ['1', '2'], answer: '2' },
+          { id: 'b-class', task: 'listen', prompt: 'Class?', audio: 'L01_Dialogue_B', options: ['1', '2'], answer: '2', model: 'Class Two.' },
           { id: 'a-name', task: 'listen', prompt: 'Who is the receptionist?', audio: 'L01_Dialogue_A', options: ['Nia', 'Mia'], answer: 'Nia' },
-          { id: 'a-class', task: 'listen', prompt: 'Class?', audio: 'L01_Dialogue_A', image: 'L01/nia_alex_reception', options: ['1', '2'], answer: '2', explain: 'Nia: “Are you in Class Two?” – Alex: “Yes, I am.”' },
+          { id: 'a-class', task: 'listen', prompt: 'Class?', audio: 'L01_Dialogue_A', image: 'L01/nia_alex_reception', options: ['1', '2'], answer: '2', model: 'Class Two.', explain: 'Nia: “Are you in Class Two?” – Alex: “Yes, I am.”' },
         ],
       },
     },
@@ -227,7 +227,7 @@ export const lesson01: LessonSeed = {
       slug: 'encontra-turma', title: 'Find your class', stage: 'practice', slides: '29',
       instructions_en: 'Your card: Mateus · Class 2.', instructions_pt: 'O teu cartão: Mateus · Class 2.',
       content: { block: 'Speaking',
-        type: 'speak', image: 'L01/beatriz_mateus', card: { title: 'Role card', lines: ['Name: Mateus', 'Class: 2'] },
+        type: 'speak', image: 'L01/card_role_mateus',
         steps: [
           { speaker: 'Partner', prompt: 'Hi! What’s your name?', model: 'I’m Mateus. Nice to meet you.', options: ['I’m Mateus. Nice to meet you.', 'I’m Alex. Nice to meet you.', 'You’re Mateus.'] },
           { speaker: 'Partner', prompt: 'Are you in Class Two?', model: 'Yes, I am.', options: ['Yes, I am.', 'Yes, I’m.', 'No, I’m not.'] },
