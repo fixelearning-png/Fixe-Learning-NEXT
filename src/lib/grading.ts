@@ -18,6 +18,17 @@ export function norm(s: unknown): string {
     .trim();
 }
 /** Soletração: ignora espaços, travessões e pontos entre letras ("L – I – M – A" = "lima"). */
+/**
+ * Resposta de escolha: igual sem contar maiúsculas, espaços e apóstrofos tipográficos —
+ * excepto quando as opções só diferem em maiúsculas (sílaba forte: «BRA·zil» / «Bra·ZIL»): aí tem de ser a opção exacta.
+ */
+export function choiceMatch(given: unknown, answer: unknown, options?: unknown[]): boolean {
+  const soft = (x: unknown) => String(x ?? '').replace(APOS, "'").replace(/\s+/g, ' ').trim();
+  const opts = (options ?? []).map((o: any) => norm(o?.label ?? o));
+  const caseOnly = new Set(opts).size < opts.length;
+  return caseOnly ? soft(given) === soft(answer) : norm(given) === norm(answer);
+}
+
 export const normSpelling = (s: unknown) => norm(s).replace(/[\s\-–—.·]/g, '');
 const normSentence = (s: unknown) => norm(s).replace(/[.!?,]/g, '').replace(/\s+/g, ' ');
 
@@ -34,7 +45,7 @@ function gradeChoice(items: ChoiceItem[], answers: Record<string, unknown>): Ite
       const got = (Array.isArray(given) ? given : []).map(norm).sort();
       return { id: it.id, correct: JSON.stringify(exp) === JSON.stringify(got), expected: it.answer, given };
     }
-    return { id: it.id, correct: norm(given) === norm(it.answer), expected: it.answer, given };
+    return { id: it.id, correct: choiceMatch(given, it.answer, (it as any).options), expected: it.answer, given };
   });
 }
 

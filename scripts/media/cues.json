@@ -1,845 +1,845 @@
 {
- "L01_Dialogue_A": {
-  "file": "Final_Lesson_01/05_Media/Audio/Dialogue_A.mp3",
-  "duration": 15.93,
-  "ok": true,
-  "cues": [
-   {
-    "start": 0.4,
-    "end": 3.7,
-    "text": "Nia: Hi! I’m Nia. What’s your name?"
-   },
-   {
-    "start": 4.25,
-    "end": 6.13,
-    "text": "Alex: I’m Alex. Nice to meet you."
-   },
-   {
-    "start": 6.68,
-    "end": 10.03,
-    "text": "Nia: Nice to meet you, too. Are you in Class Two?"
-   },
-   {
-    "start": 10.58,
-    "end": 11.76,
-    "text": "Alex: Yes, I am."
-   },
-   {
-    "start": 12.31,
-    "end": 13.92,
-    "text": "Nia: Great. See you!"
-   },
-   {
-    "start": 14.47,
-    "end": 15.04,
-    "text": "Alex: Bye!"
-   }
-  ],
-  "method": "silence-detection"
- },
- "L01_Dialogue_B": {
-  "file": "Final_Lesson_01/05_Media/Audio/Dialogue_B.mp3",
-  "duration": 15.46,
-  "ok": true,
-  "cues": [
-   {
-    "start": 0.4,
-    "end": 3.28,
-    "text": "Mia: Good morning! I’m Mia. What’s your name?"
-   },
-   {
-    "start": 3.83,
-    "end": 4.87,
-    "text": "Alex: My name’s Alex."
-   },
-   {
-    "start": 5.42,
-    "end": 8.15,
-    "text": "Mia: Nice to meet you. Are you in Class Two?"
-   },
-   {
-    "start": 8.7,
-    "end": 11.42,
-    "text": "Alex: Yes, I am. I’m in Class Two."
-   },
-   {
-    "start": 11.97,
-    "end": 13.46,
-    "text": "Mia: See you, Alex."
-   },
-   {
-    "start": 14.01,
-    "end": 14.58,
-    "text": "Alex: Bye!"
-   }
-  ],
-  "method": "silence-detection"
- },
- "L01_Dialogue_C": {
-  "file": "Final_Lesson_01/05_Media/Audio/Dialogue_C.mp3",
-  "duration": 7.65,
-  "ok": true,
-  "cues": [
-   {
-    "start": 0.4,
-    "end": 1.72,
-    "text": "Mia: Hi, Alex!"
-   },
-   {
-    "start": 2.27,
-    "end": 4.69,
-    "text": "Alex: Hi, Mia! Are you in Class Two?"
-   },
-   {
-    "start": 5.24,
-    "end": 6.76,
-    "text": "Mia: Yes, I am."
-   }
-  ],
-  "method": "silence-detection"
- },
- "L01_Dialogue_D": {
-  "file": "Final_Lesson_01/05_Media/Audio/Dialogue_D.mp3",
-  "duration": 8.67,
-  "ok": true,
-  "cues": [
-   {
-    "start": 0.4,
-    "end": 2.4,
-    "text": "Mia: Alex, are you in Class One?"
-   },
-   {
-    "start": 2.95,
-    "end": 4.64,
-    "text": "Alex: No. I’m in Class Two."
-   },
-   {
-    "start": 5.19,
-    "end": 6.68,
-    "text": "Mia: OK. See you!"
-   },
-   {
-    "start": 7.23,
-    "end": 7.8,
-    "text": "Alex: Bye!"
-   }
-  ],
-  "method": "silence-detection"
- },
- "L01_Dialogue_E": {
-  "file": "Final_Lesson_01/05_Media/Audio/Dialogue_E.mp3",
-  "duration": 12.41,
-  "ok": true,
-  "cues": [
-   {
-    "start": 0.4,
-    "end": 2.46,
-    "text": "Nia: Good morning! What’s your name?"
-   },
-   {
-    "start": 3.01,
-    "end": 4.07,
-    "text": "Alex: I’m Alex."
-   },
-   {
-    "start": 4.62,
-    "end": 6.07,
-    "text": "Nia: Are you in Class Two?"
-   },
-   {
-    "start": 6.62,
-    "end": 7.79,
-    "text": "Alex: Yes, I am."
-   },
-   {
-    "start": 8.34,
-    "end": 10.22,
-    "text": "Nia: Thank you. See you!"
-   },
-   {
-    "start": 10.77,
-    "end": 11.52,
-    "text": "Alex: See you!"
-   }
-  ],
-  "method": "silence-detection"
- },
- "L01_Dialogue_F": {
-  "file": "Final_Lesson_01/05_Media/Audio/Dialogue_F.mp3",
-  "duration": 10.45,
-  "ok": true,
-  "cues": [
-   {
-    "start": 0.4,
-    "end": 2.83,
-    "text": "Alex: Hi, Mia! Are you in Class Two?"
-   },
-   {
-    "start": 3.38,
-    "end": 4.89,
-    "text": "Mia: Yes, I am."
-   },
-   {
-    "start": 5.44,
-    "end": 7.77,
-    "text": "Alex: Great! I’m in Class Two, too."
-   },
-   {
-    "start": 8.32,
-    "end": 9.57,
-    "text": "Mia: See you in class!"
-   }
-  ],
-  "method": "silence-detection"
- },
- "L01_Extra_A": {
-  "file": "Final_Lesson_01/05_Media/Audio/Extra_A_New_Face.mp3",
-  "duration": 9.98,
-  "ok": true,
-  "cues": [
-   {
-    "start": 0.4,
-    "end": 3.5,
-    "text": "Mia: Hi! I’m Mia. What’s your name?"
-   },
-   {
-    "start": 4.05,
-    "end": 5.19,
-    "text": "Beatriz: I’m Beatriz."
-   },
-   {
-    "start": 5.74,
-    "end": 7.06,
-    "text": "Mia: Nice to meet you!"
-   },
-   {
-    "start": 7.61,
-    "end": 9.08,
-    "text": "Beatriz: Nice to meet you, too!"
-   }
-  ],
-  "method": "silence-detection"
- },
- "L01_Extra_B": {
-  "file": "Final_Lesson_01/05_Media/Audio/Extra_B_Class_One_or_Two.mp3",
-  "duration": 8.72,
-  "ok": true,
-  "cues": [
-   {
-    "start": 0.41,
-    "end": 2.73,
-    "text": "Alex: Hi! Are you in Class Two?"
-   },
-   {
-    "start": 3.28,
-    "end": 4.99,
-    "text": "Mateus: No, I’m in Class One."
-   },
-   {
-    "start": 5.54,
-    "end": 6.64,
-    "text": "Alex: OK. See you!"
-   },
-   {
-    "start": 7.19,
-    "end": 7.83,
-    "text": "Mateus: Bye!"
-   }
-  ],
-  "method": "silence-detection"
- },
- "L01_Repeat_01D": {
-  "file": "Final_Lesson_01/05_Media/Audio/Repeat_01D.mp3",
-  "duration": 16.25,
-  "ok": true,
-  "cues": [
-   {
-    "start": 0.4,
-    "end": 1.62,
-    "text": "Mia: What’s your name?"
-   },
-   {
-    "start": 4.37,
-    "end": 5.41,
-    "text": "Alex: My name’s Alex."
-   },
-   {
-    "start": 8.16,
-    "end": 9.45,
-    "text": "Mia: Are you in Class Two?"
-   },
-   {
-    "start": 12.2,
-    "end": 13.38,
-    "text": "Alex: Yes, I am."
-   }
-  ],
-  "method": "silence-detection"
- },
- "L01_Pronunciation_Name": {
-  "file": "Final_Lesson_01/05_Media/Audio/Pronunciation_Name.mp3",
-  "duration": 13.82,
-  "ok": true,
-  "cues": [
-   {
-    "start": 0.4,
-    "end": 1.05,
-    "text": "Teacher: Name."
-   },
-   {
-    "start": 3.3,
-    "end": 4.17,
-    "text": "Teacher: What’s your name?"
-   },
-   {
-    "start": 6.42,
-    "end": 7.83,
-    "text": "Teacher: My name’s Carlos."
-   },
-   {
-    "start": 10.08,
-    "end": 10.95,
-    "text": "Teacher: What’s your name?"
-   }
-  ],
-  "method": "silence-detection"
- },
- "L01_Numbers": {
-  "file": "Final_Lesson_01/05_Media/Audio/Numbers_0_10.mp3",
-  "duration": 22.36,
-  "ok": true,
-  "cues": [
-   {
-    "start": 0.4,
-    "end": 1.25,
-    "text": "Teacher: Zero."
-   },
-   {
-    "start": 2.6,
-    "end": 3.19,
-    "text": "Teacher: One."
-   },
-   {
-    "start": 4.54,
-    "end": 5.23,
-    "text": "Teacher: Two."
-   },
-   {
-    "start": 6.58,
-    "end": 7.17,
-    "text": "Teacher: Three."
-   },
-   {
-    "start": 8.52,
-    "end": 9.07,
-    "text": "Teacher: Four."
-   },
-   {
-    "start": 10.42,
-    "end": 11.09,
-    "text": "Teacher: Five."
-   },
-   {
-    "start": 12.44,
-    "end": 13.29,
-    "text": "Teacher: Six."
-   },
-   {
-    "start": 14.64,
-    "end": 15.4,
-    "text": "Teacher: Seven."
-   },
-   {
-    "start": 16.75,
-    "end": 17.33,
-    "text": "Teacher: Eight."
-   },
-   {
-    "start": 18.68,
-    "end": 19.48,
-    "text": "Teacher: Nine."
-   },
-   {
-    "start": 20.83,
-    "end": 21.47,
-    "text": "Teacher: Ten."
-   }
-  ],
-  "method": "silence-detection"
- },
- "L01_Dictation": {
-  "file": "Final_Lesson_01/05_Media/Audio/Dictation_01.mp3",
-  "duration": 17.11,
-  "ok": true,
-  "cues": [
-   {
-    "start": 0.9,
-    "end": 1.75,
-    "text": "Teacher: Zero."
-   },
-   {
-    "start": 4.5,
-    "end": 5.09,
-    "text": "Teacher: Three."
-   },
-   {
-    "start": 7.84,
-    "end": 8.52,
-    "text": "Teacher: Five."
-   },
-   {
-    "start": 11.27,
-    "end": 11.85,
-    "text": "Teacher: Eight."
-   },
-   {
-    "start": 14.6,
-    "end": 15.23,
-    "text": "Teacher: Ten."
-   }
-  ],
-  "method": "silence-detection"
- },
- "L02_A02A": {
-  "file": "Final_Lesson_02/05_Media/Audio/A02A_Classroom_Two.mp3",
-  "duration": 13.79,
-  "ok": true,
-  "cues": [
-   {
-    "start": 0.32,
-    "end": 3.35,
-    "text": "Teacher Carlos: Good morning! Come in, please. What’s your name?"
-   },
-   {
-    "start": 4.05,
-    "end": 6.45,
-    "text": "Alex: Good morning! I’m Alex."
-   },
-   {
-    "start": 7.2,
-    "end": 9.44,
-    "text": "Mia: Hello! I’m Mia."
-   },
-   {
-    "start": 10.12,
-    "end": 13.28,
-    "text": "Teacher Carlos: Nice to meet you. I’m Carlos. Where are you from?"
-   }
-  ],
-  "method": "silence-detection"
- },
- "L02_A02C": {
-  "file": "Final_Lesson_02/05_Media/Audio/A02C_Core_Pairs.mp3",
-  "duration": 22.96,
-  "ok": true,
-  "cues": [
-   {
-    "start": 0.31,
-    "end": 2.83,
-    "text": "Narrator: Angola. Angolan."
-   },
-   {
-    "start": 4.8,
-    "end": 7.88,
-    "text": "Narrator: Portugal. Portuguese."
-   },
-   {
-    "start": 9.64,
-    "end": 12.83,
-    "text": "Narrator: Mozambique. Mozambican."
-   },
-   {
-    "start": 14.81,
-    "end": 17.92,
-    "text": "Narrator: Cape Verde. Cape Verdean."
-   },
-   {
-    "start": 19.82,
-    "end": 22.56,
-    "text": "Narrator: Brazil. Brazilian."
-   }
-  ],
-  "method": "silence-detection"
- },
- "L02_A02D_Words": {
-  "file": "Final_Lesson_02/05_Media/Audio/A02D_Words.mp3",
-  "duration": 9.85,
-  "ok": true,
-  "cues": [
-   {
-    "start": 0.31,
-    "end": 1.14,
-    "text": "Narrator: Angola."
-   },
-   {
-    "start": 4.03,
-    "end": 5.43,
-    "text": "Narrator: Portuguese."
-   },
-   {
-    "start": 8.2,
-    "end": 8.85,
-    "text": "Narrator: Brazil."
-   }
-  ],
-  "method": "silence-detection"
- },
- "L02_A02D_Dialogue": {
-  "file": "Final_Lesson_02/05_Media/Audio/A02D_Dialogue.mp3",
-  "duration": 8.2,
-  "ok": true,
-  "cues": [
-   {
-    "start": 0.31,
-    "end": 1.66,
-    "text": "Mia: Where are you from?"
-   },
-   {
-    "start": 2.33,
-    "end": 3.64,
-    "text": "Alex: I’m from Angola."
-   },
-   {
-    "start": 4.09,
-    "end": 5.41,
-    "text": "Alex: Are you Portuguese?"
-   },
-   {
-    "start": 6.14,
-    "end": 7.67,
-    "text": "Mia: Yes, I am."
-   }
-  ],
-  "method": "silence-detection"
- },
- "L02_A02F": {
-  "file": "Final_Lesson_02/05_Media/Audio/A02F_Listen_and_Identify.mp3",
-  "duration": 23.77,
-  "ok": true,
-  "cues": [
-   {
-    "start": 0.32,
-    "end": 0.86,
-    "text": "Narrator: One."
-   },
-   {
-    "start": 1.36,
-    "end": 3.94,
-    "text": "Joana: Hi. I’m Joana. I’m from Mozambique."
-   },
-   {
-    "start": 6.33,
-    "end": 6.83,
-    "text": "Narrator: Two."
-   },
-   {
-    "start": 7.35,
-    "end": 10.2,
-    "text": "Paulo: Hello. I’m Paulo. I’m from Brazil."
-   },
-   {
-    "start": 12.58,
-    "end": 13.17,
-    "text": "Narrator: Three."
-   },
-   {
-    "start": 13.63,
-    "end": 16.63,
-    "text": "Sara: Hi. I’m Sara. I’m from Cape Verde."
-   },
-   {
-    "start": 19.0,
-    "end": 19.64,
-    "text": "Narrator: Four."
-   },
-   {
-    "start": 20.15,
-    "end": 22.76,
-    "text": "Daniel: Hello. I’m Daniel. I’m from Portugal."
-   }
-  ],
-  "method": "silence-detection"
- },
- "L02_A02F_a": {
-  "file": "Final_Lesson_02/05_Media/Audio/A02F_a_Follow_up.mp3",
-  "duration": 27.82,
-  "ok": true,
-  "cues": [
-   {
-    "start": 0.32,
-    "end": 1.63,
-    "text": "Narrator: Where is she from?"
-   },
-   {
-    "start": 3.54,
-    "end": 4.87,
-    "text": "Teacher Carlos: She’s from Mozambique."
-   },
-   {
-    "start": 7.76,
-    "end": 8.97,
-    "text": "Narrator: Where is he from?"
-   },
-   {
-    "start": 10.98,
-    "end": 12.05,
-    "text": "Teacher Carlos: He’s from Brazil."
-   },
-   {
-    "start": 14.96,
-    "end": 16.17,
-    "text": "Narrator: Where is she from?"
-   },
-   {
-    "start": 18.18,
-    "end": 19.53,
-    "text": "Teacher Carlos: She’s from Cape Verde."
-   },
-   {
-    "start": 22.43,
-    "end": 23.64,
-    "text": "Narrator: Where is he from?"
-   },
-   {
-    "start": 25.65,
-    "end": 26.81,
-    "text": "Teacher Carlos: He’s from Portugal."
-   }
-  ],
-  "method": "silence-detection"
- },
- "L02_X1": {
-  "file": "Final_Lesson_02/05_Media/Audio/A02X1_A_New_Classmate.mp3",
-  "duration": 15.07,
-  "ok": true,
-  "cues": [
-   {
-    "start": 0.32,
-    "end": 3.38,
-    "text": "Mia: Hi! I’m Mia. What’s your name?"
-   },
-   {
-    "start": 4.07,
-    "end": 5.32,
-    "text": "Beatriz: I’m Beatriz."
-   },
-   {
-    "start": 6.02,
-    "end": 7.35,
-    "text": "Mia: Where are you from?"
-   },
-   {
-    "start": 8.05,
-    "end": 10.53,
-    "text": "Beatriz: I’m from Cape Verde. And you?"
-   },
-   {
-    "start": 11.22,
-    "end": 12.47,
-    "text": "Mia: I’m from Portugal."
-   },
-   {
-    "start": 13.16,
-    "end": 14.55,
-    "text": "Beatriz: Nice to meet you!"
-   }
-  ],
-  "method": "silence-detection"
- },
- "L02_X2": {
-  "file": "Final_Lesson_02/05_Media/Audio/A02X2_Same_Country.mp3",
-  "duration": 9.64,
-  "ok": true,
-  "cues": [
-   {
-    "start": 0.32,
-    "end": 1.95,
-    "text": "Teacher Carlos: Are you Angolan, Alex?"
-   },
-   {
-    "start": 2.63,
-    "end": 5.32,
-    "text": "Alex: Yes, I am. Where are you from?"
-   },
-   {
-    "start": 6.12,
-    "end": 7.53,
-    "text": "Teacher Carlos: I’m from Angola, too."
-   },
-   {
-    "start": 8.22,
-    "end": 9.06,
-    "text": "Alex: Great!"
-   }
-  ],
-  "method": "silence-detection"
- },
- "L02_X4": {
-  "file": "Final_Lesson_02/05_Media/Audio/A02X4_Ask_and_Answer.mp3",
-  "duration": 12.28,
-  "ok": true,
-  "cues": [
-   {
-    "start": 0.32,
-    "end": 1.71,
-    "text": "Beatriz: Where is she from?"
-   },
-   {
-    "start": 2.39,
-    "end": 3.54,
-    "text": "Teacher Carlos: She’s from Portugal."
-   },
-   {
-    "start": 4.24,
-    "end": 5.8,
-    "text": "Beatriz: And where is he from?"
-   },
-   {
-    "start": 6.49,
-    "end": 7.8,
-    "text": "Teacher Carlos: He’s from Angola."
-   },
-   {
-    "start": 8.5,
-    "end": 9.91,
-    "text": "Teacher Carlos: Where is it from?"
-   },
-   {
-    "start": 10.61,
-    "end": 11.76,
-    "text": "Beatriz: It’s from China."
-   }
-  ],
-  "method": "silence-detection"
- },
- "SC01_Joana": {
-  "file": "Final_Social_Club_01/05_Media/Audio/SC01_01_Where_Is_She_From_Joana.mp3",
-  "duration": 3.11,
-  "ok": true,
-  "cues": [
-   {
-    "start": 0,
-    "end": 2.73,
-    "text": "Joana: Hi, I’m Joana. I’m from Mozambique."
-   }
-  ],
-  "method": "silence-detection"
- },
- "SC01_Paulo": {
-  "file": "Final_Social_Club_01/05_Media/Audio/SC01_02_Where_Is_He_From_Paulo.mp3",
-  "duration": 3.16,
-  "ok": true,
-  "cues": [
-   {
-    "start": 0,
-    "end": 2.76,
-    "text": "Paulo: Hi, I’m Paulo. I’m from Brazil."
-   }
-  ],
-  "method": "silence-detection"
- },
- "SC01_Lima": {
-  "file": "Final_Social_Club_01/05_Media/Audio/SC01_03_Listen_and_Choose_Lima.mp3",
-  "duration": 3.94,
-  "ok": true,
-  "cues": [
-   {
-    "start": 0.22,
-    "end": 3.75,
-    "text": "Alex: L – I – M – A."
-   }
-  ],
-  "method": "silence-detection"
- },
- "SC01_Registration": {
-  "file": "Final_Social_Club_01/05_Media/Audio/SC01_04_Registration_Dialogue.mp3",
-  "duration": 25.6,
-  "ok": true,
-  "cues": [
-   {
-    "start": 0.0,
-    "end": 3.05,
-    "text": "Mia: Hi! What’s your first name?"
-   },
-   {
-    "start": 3.25,
-    "end": 4.05,
-    "text": "Alex: Alex."
-   },
-   {
-    "start": 4.3,
-    "end": 5.65,
-    "text": "Mia: What’s your surname?"
-   },
-   {
-    "start": 5.9,
-    "end": 6.6,
-    "text": "Alex: Lima."
-   },
-   {
-    "start": 6.8,
-    "end": 8.9,
-    "text": "Mia: How do you spell your surname?"
-   },
-   {
-    "start": 9.1,
-    "end": 12.55,
-    "text": "Alex: L – I – M – A."
-   },
-   {
-    "start": 12.75,
-    "end": 14.85,
-    "text": "Mia: Can you say that again, please?"
-   },
-   {
-    "start": 15.05,
-    "end": 18.5,
-    "text": "Alex: L – I – M – A."
-   },
-   {
-    "start": 18.75,
-    "end": 23.85,
-    "text": "Mia: L – I – M – A. Thank you. Where are you from?"
-   },
-   {
-    "start": 24.05,
-    "end": 25.6,
-    "text": "Alex: I’m from Angola."
-   }
-  ],
-  "method": "silence-detection + manual boundaries from speech segments"
- },
- "SC01_Introduce": {
-  "file": "Final_Social_Club_01/05_Media/Audio/SC01_05_Introduce_Someone.mp3",
-  "duration": 11.18,
-  "ok": true,
-  "cues": [
-   {
-    "start": 0.0,
-    "end": 1.6,
-    "text": "Mia: This is Joana."
-   },
-   {
-    "start": 1.95,
-    "end": 4.6,
-    "text": "Alex: Hi, Joana! Nice to meet you."
-   },
-   {
-    "start": 5.15,
-    "end": 6.4,
-    "text": "Joana: Nice to meet you, too."
-   },
-   {
-    "start": 7.5,
-    "end": 8.9,
-    "text": "Alex: Where is she from?"
-   },
-   {
-    "start": 9.3,
-    "end": 10.85,
-    "text": "Mia: She’s from Mozambique."
-   }
-  ],
-  "method": "silence-detection + manual boundaries from speech segments"
- }
+  "L01_Dialogue_A": {
+    "file": "Final_Lesson_01/05_Media/Audio/Dialogue_A.mp3",
+    "duration": 15.1,
+    "ok": true,
+    "cues": [
+      {
+        "start": 0.35,
+        "end": 3.42,
+        "text": "Nia: Hi! I’m Nia. What’s your name?"
+      },
+      {
+        "start": 3.97,
+        "end": 5.78,
+        "text": "Alex: I’m Alex. Nice to meet you."
+      },
+      {
+        "start": 6.33,
+        "end": 9.68,
+        "text": "Nia: Nice to meet you, too. Are you in Class Two?"
+      },
+      {
+        "start": 10.23,
+        "end": 11.0,
+        "text": "Alex: Yes, I am."
+      },
+      {
+        "start": 11.55,
+        "end": 13.39,
+        "text": "Nia: Great. See you!"
+      },
+      {
+        "start": 13.94,
+        "end": 14.55,
+        "text": "Alex: Bye!"
+      }
+    ],
+    "method": "elevenlabs-assembled"
+  },
+  "L01_Dialogue_B": {
+    "file": "Final_Lesson_01/05_Media/Audio/Dialogue_B.mp3",
+    "duration": 15.18,
+    "ok": true,
+    "cues": [
+      {
+        "start": 0.35,
+        "end": 3.78,
+        "text": "Mia: Good morning! I’m Mia. What’s your name?"
+      },
+      {
+        "start": 4.33,
+        "end": 5.45,
+        "text": "Alex: My name’s Alex."
+      },
+      {
+        "start": 6.0,
+        "end": 9.17,
+        "text": "Mia: Nice to meet you. Are you in Class Two?"
+      },
+      {
+        "start": 9.72,
+        "end": 11.63,
+        "text": "Alex: Yes, I am. I’m in Class Two."
+      },
+      {
+        "start": 12.18,
+        "end": 13.47,
+        "text": "Mia: See you, Alex."
+      },
+      {
+        "start": 14.02,
+        "end": 14.63,
+        "text": "Alex: Bye!"
+      }
+    ],
+    "method": "elevenlabs-assembled"
+  },
+  "L01_Dialogue_C": {
+    "file": "Final_Lesson_01/05_Media/Audio/Dialogue_C.mp3",
+    "duration": 6.24,
+    "ok": true,
+    "cues": [
+      {
+        "start": 0.35,
+        "end": 1.56,
+        "text": "Mia: Hi, Alex!"
+      },
+      {
+        "start": 2.11,
+        "end": 4.04,
+        "text": "Alex: Hi, Mia! Are you in Class Two?"
+      },
+      {
+        "start": 4.59,
+        "end": 5.71,
+        "text": "Mia: Yes, I am."
+      }
+    ],
+    "method": "elevenlabs-assembled"
+  },
+  "L01_Dialogue_D": {
+    "file": "Final_Lesson_01/05_Media/Audio/Dialogue_D.mp3",
+    "duration": 9.4,
+    "ok": true,
+    "cues": [
+      {
+        "start": 0.35,
+        "end": 3.04,
+        "text": "Mia: Alex, are you in Class One?"
+      },
+      {
+        "start": 3.59,
+        "end": 5.05,
+        "text": "Alex: No. I’m in Class Two."
+      },
+      {
+        "start": 5.6,
+        "end": 7.7,
+        "text": "Mia: OK. See you!"
+      },
+      {
+        "start": 8.25,
+        "end": 8.86,
+        "text": "Alex: Bye!"
+      }
+    ],
+    "method": "elevenlabs-assembled"
+  },
+  "L01_Dialogue_E": {
+    "file": "Final_Lesson_01/05_Media/Audio/Dialogue_E.mp3",
+    "duration": 11.49,
+    "ok": true,
+    "cues": [
+      {
+        "start": 0.35,
+        "end": 2.34,
+        "text": "Nia: Good morning! What’s your name?"
+      },
+      {
+        "start": 2.89,
+        "end": 3.79,
+        "text": "Alex: I’m Alex."
+      },
+      {
+        "start": 4.34,
+        "end": 5.84,
+        "text": "Nia: Are you in Class Two?"
+      },
+      {
+        "start": 6.39,
+        "end": 7.16,
+        "text": "Alex: Yes, I am."
+      },
+      {
+        "start": 7.71,
+        "end": 9.69,
+        "text": "Nia: Thank you. See you!"
+      },
+      {
+        "start": 10.24,
+        "end": 10.95,
+        "text": "Alex: See you!"
+      }
+    ],
+    "method": "elevenlabs-assembled"
+  },
+  "L01_Dialogue_F": {
+    "file": "Final_Lesson_01/05_Media/Audio/Dialogue_F.mp3",
+    "duration": 9.22,
+    "ok": true,
+    "cues": [
+      {
+        "start": 0.35,
+        "end": 2.28,
+        "text": "Alex: Hi, Mia! Are you in Class Two?"
+      },
+      {
+        "start": 2.83,
+        "end": 3.95,
+        "text": "Mia: Yes, I am."
+      },
+      {
+        "start": 4.5,
+        "end": 6.51,
+        "text": "Alex: Great! I’m in Class Two, too."
+      },
+      {
+        "start": 7.06,
+        "end": 8.67,
+        "text": "Mia: See you in class!"
+      }
+    ],
+    "method": "elevenlabs-assembled"
+  },
+  "L01_Extra_A": {
+    "file": "Final_Lesson_01/05_Media/Audio/Extra_A_New_Face.mp3",
+    "duration": 10.0,
+    "ok": true,
+    "cues": [
+      {
+        "start": 0.35,
+        "end": 3.56,
+        "text": "Mia: Hi! I’m Mia. What’s your name?"
+      },
+      {
+        "start": 4.11,
+        "end": 5.45,
+        "text": "Beatriz: I’m Beatriz."
+      },
+      {
+        "start": 6.0,
+        "end": 7.34,
+        "text": "Mia: Nice to meet you!"
+      },
+      {
+        "start": 7.89,
+        "end": 9.48,
+        "text": "Beatriz: Nice to meet you, too!"
+      }
+    ],
+    "method": "elevenlabs-assembled"
+  },
+  "L01_Extra_B": {
+    "file": "Final_Lesson_01/05_Media/Audio/Extra_B_Class_One_or_Two.mp3",
+    "duration": 8.57,
+    "ok": true,
+    "cues": [
+      {
+        "start": 0.35,
+        "end": 2.53,
+        "text": "Alex: Hi! Are you in Class Two?"
+      },
+      {
+        "start": 3.08,
+        "end": 4.73,
+        "text": "Mateus: No, I’m in Class One."
+      },
+      {
+        "start": 5.28,
+        "end": 6.74,
+        "text": "Alex: OK. See you!"
+      },
+      {
+        "start": 7.29,
+        "end": 8.04,
+        "text": "Mateus: Bye!"
+      }
+    ],
+    "method": "elevenlabs-assembled"
+  },
+  "L01_Repeat_01D": {
+    "file": "Final_Lesson_01/05_Media/Audio/Repeat_01D.mp3",
+    "duration": 13.79,
+    "ok": true,
+    "cues": [
+      {
+        "start": 0.35,
+        "end": 1.51,
+        "text": "Mia: What’s your name?"
+      },
+      {
+        "start": 4.26,
+        "end": 5.38,
+        "text": "Alex: My name’s Alex."
+      },
+      {
+        "start": 8.13,
+        "end": 9.72,
+        "text": "Mia: Are you in Class Two?"
+      },
+      {
+        "start": 12.47,
+        "end": 13.24,
+        "text": "Alex: Yes, I am."
+      }
+    ],
+    "method": "elevenlabs-assembled"
+  },
+  "L01_Pronunciation_Name": {
+    "file": "Final_Lesson_01/05_Media/Audio/Pronunciation_Name.mp3",
+    "duration": 12.09,
+    "ok": true,
+    "cues": [
+      {
+        "start": 0.35,
+        "end": 0.92,
+        "text": "Teacher: Name."
+      },
+      {
+        "start": 3.17,
+        "end": 4.34,
+        "text": "Teacher: What’s your name?"
+      },
+      {
+        "start": 6.59,
+        "end": 8.14,
+        "text": "Teacher: My name’s Carlos."
+      },
+      {
+        "start": 10.39,
+        "end": 11.56,
+        "text": "Teacher: What’s your name?"
+      }
+    ],
+    "method": "elevenlabs-assembled"
+  },
+  "L01_Numbers": {
+    "file": "Final_Lesson_01/05_Media/Audio/Numbers_0_10.mp3",
+    "duration": 20.51,
+    "ok": true,
+    "cues": [
+      {
+        "start": 0.35,
+        "end": 0.99,
+        "text": "Teacher: Zero."
+      },
+      {
+        "start": 2.34,
+        "end": 2.82,
+        "text": "Teacher: One."
+      },
+      {
+        "start": 4.17,
+        "end": 4.58,
+        "text": "Teacher: Two."
+      },
+      {
+        "start": 5.93,
+        "end": 6.47,
+        "text": "Teacher: Three."
+      },
+      {
+        "start": 7.82,
+        "end": 8.53,
+        "text": "Teacher: Four."
+      },
+      {
+        "start": 9.88,
+        "end": 10.4,
+        "text": "Teacher: Five."
+      },
+      {
+        "start": 11.75,
+        "end": 12.42,
+        "text": "Teacher: Six."
+      },
+      {
+        "start": 13.77,
+        "end": 14.44,
+        "text": "Teacher: Seven."
+      },
+      {
+        "start": 15.79,
+        "end": 16.2,
+        "text": "Teacher: Eight."
+      },
+      {
+        "start": 17.55,
+        "end": 18.07,
+        "text": "Teacher: Nine."
+      },
+      {
+        "start": 19.42,
+        "end": 19.97,
+        "text": "Teacher: Ten."
+      }
+    ],
+    "method": "elevenlabs-assembled"
+  },
+  "L01_Dictation": {
+    "file": "Final_Lesson_01/05_Media/Audio/Dictation_01.mp3",
+    "duration": 14.55,
+    "ok": true,
+    "cues": [
+      {
+        "start": 0.35,
+        "end": 0.99,
+        "text": "Teacher: Zero."
+      },
+      {
+        "start": 3.74,
+        "end": 4.28,
+        "text": "Teacher: Three."
+      },
+      {
+        "start": 7.03,
+        "end": 7.54,
+        "text": "Teacher: Five."
+      },
+      {
+        "start": 10.29,
+        "end": 10.7,
+        "text": "Teacher: Eight."
+      },
+      {
+        "start": 13.45,
+        "end": 14.0,
+        "text": "Teacher: Ten."
+      }
+    ],
+    "method": "elevenlabs-assembled"
+  },
+  "L02_A02A": {
+    "file": "Final_Lesson_02/05_Media/Audio/A02A_Classroom_Two.mp3",
+    "duration": 12.7,
+    "ok": true,
+    "cues": [
+      {
+        "start": 0.35,
+        "end": 3.27,
+        "text": "Teacher Carlos: Good morning! Come in, please. What’s your name?"
+      },
+      {
+        "start": 3.97,
+        "end": 5.79,
+        "text": "Alex: Good morning! I’m Alex."
+      },
+      {
+        "start": 6.54,
+        "end": 8.5,
+        "text": "Mia: Hello! I’m Mia."
+      },
+      {
+        "start": 9.18,
+        "end": 12.15,
+        "text": "Teacher Carlos: Nice to meet you. I’m Carlos. Where are you from?"
+      }
+    ],
+    "method": "elevenlabs-assembled"
+  },
+  "L02_A02C": {
+    "file": "Final_Lesson_02/05_Media/Audio/A02C_Core_Pairs.mp3",
+    "duration": 21.97,
+    "ok": true,
+    "cues": [
+      {
+        "start": 0.35,
+        "end": 2.84,
+        "text": "Narrator: Angola. Angolan."
+      },
+      {
+        "start": 4.81,
+        "end": 6.93,
+        "text": "Narrator: Portugal. Portuguese."
+      },
+      {
+        "start": 8.69,
+        "end": 11.7,
+        "text": "Narrator: Mozambique. Mozambican."
+      },
+      {
+        "start": 13.68,
+        "end": 16.53,
+        "text": "Narrator: Cape Verde. Cape Verdean."
+      },
+      {
+        "start": 18.43,
+        "end": 21.43,
+        "text": "Narrator: Brazil. Brazilian."
+      }
+    ],
+    "method": "elevenlabs-assembled"
+  },
+  "L02_A02D_Words": {
+    "file": "Final_Lesson_02/05_Media/Audio/A02D_Words.mp3",
+    "duration": 9.74,
+    "ok": true,
+    "cues": [
+      {
+        "start": 0.35,
+        "end": 1.34,
+        "text": "Narrator: Angola."
+      },
+      {
+        "start": 4.23,
+        "end": 5.51,
+        "text": "Narrator: Portuguese."
+      },
+      {
+        "start": 8.28,
+        "end": 9.21,
+        "text": "Narrator: Brazil."
+      }
+    ],
+    "method": "elevenlabs-assembled"
+  },
+  "L02_A02D_Dialogue": {
+    "file": "Final_Lesson_02/05_Media/Audio/A02D_Dialogue.mp3",
+    "duration": 7.5,
+    "ok": true,
+    "cues": [
+      {
+        "start": 0.35,
+        "end": 1.55,
+        "text": "Mia: Where are you from?"
+      },
+      {
+        "start": 2.22,
+        "end": 3.34,
+        "text": "Alex: I’m from Angola."
+      },
+      {
+        "start": 3.84,
+        "end": 5.11,
+        "text": "Alex: Are you Portuguese?"
+      },
+      {
+        "start": 5.84,
+        "end": 6.96,
+        "text": "Mia: Yes, I am."
+      }
+    ],
+    "method": "elevenlabs-assembled"
+  },
+  "L02_A02F": {
+    "file": "Final_Lesson_02/05_Media/Audio/A02F_Listen_and_Identify.mp3",
+    "duration": 26.12,
+    "ok": true,
+    "cues": [
+      {
+        "start": 0.35,
+        "end": 1.1,
+        "text": "Narrator: One."
+      },
+      {
+        "start": 1.6,
+        "end": 5.24,
+        "text": "Joana: Hi. I’m Joana. I’m from Mozambique."
+      },
+      {
+        "start": 7.63,
+        "end": 8.34,
+        "text": "Narrator: Two."
+      },
+      {
+        "start": 8.86,
+        "end": 11.7,
+        "text": "Paulo: Hello. I’m Paulo. I’m from Brazil."
+      },
+      {
+        "start": 14.08,
+        "end": 14.89,
+        "text": "Narrator: Three."
+      },
+      {
+        "start": 15.39,
+        "end": 19.54,
+        "text": "Sara: Hi. I’m Sara. I’m from Cape Verde."
+      },
+      {
+        "start": 21.91,
+        "end": 22.67,
+        "text": "Narrator: Four."
+      },
+      {
+        "start": 23.18,
+        "end": 25.59,
+        "text": "Daniel: Hello. I’m Daniel. I’m from Portugal."
+      }
+    ],
+    "method": "elevenlabs-assembled"
+  },
+  "L02_A02F_a": {
+    "file": "Final_Lesson_02/05_Media/Audio/A02F_a_Follow_up.mp3",
+    "duration": 29.02,
+    "ok": true,
+    "cues": [
+      {
+        "start": 0.35,
+        "end": 1.76,
+        "text": "Narrator: Where is she from?"
+      },
+      {
+        "start": 3.67,
+        "end": 5.42,
+        "text": "Teacher Carlos: She’s from Mozambique."
+      },
+      {
+        "start": 8.31,
+        "end": 9.63,
+        "text": "Narrator: Where is he from?"
+      },
+      {
+        "start": 11.64,
+        "end": 12.83,
+        "text": "Teacher Carlos: He’s from Brazil."
+      },
+      {
+        "start": 15.74,
+        "end": 17.16,
+        "text": "Narrator: Where is she from?"
+      },
+      {
+        "start": 19.17,
+        "end": 20.91,
+        "text": "Teacher Carlos: She’s from Cape Verde."
+      },
+      {
+        "start": 23.81,
+        "end": 25.12,
+        "text": "Narrator: Where is he from?"
+      },
+      {
+        "start": 27.13,
+        "end": 28.49,
+        "text": "Teacher Carlos: He’s from Portugal."
+      }
+    ],
+    "method": "elevenlabs-assembled"
+  },
+  "L02_X1": {
+    "file": "Final_Lesson_02/05_Media/Audio/A02X1_A_New_Classmate.mp3",
+    "duration": 15.67,
+    "ok": true,
+    "cues": [
+      {
+        "start": 0.35,
+        "end": 3.56,
+        "text": "Mia: Hi! I’m Mia. What’s your name?"
+      },
+      {
+        "start": 4.25,
+        "end": 5.59,
+        "text": "Beatriz: I’m Beatriz."
+      },
+      {
+        "start": 6.29,
+        "end": 7.49,
+        "text": "Mia: Where are you from?"
+      },
+      {
+        "start": 8.19,
+        "end": 10.97,
+        "text": "Beatriz: I’m from Cape Verde. And you?"
+      },
+      {
+        "start": 11.66,
+        "end": 13.08,
+        "text": "Mia: I’m from Portugal."
+      },
+      {
+        "start": 13.77,
+        "end": 15.12,
+        "text": "Beatriz: Nice to meet you!"
+      }
+    ],
+    "method": "elevenlabs-assembled"
+  },
+  "L02_X2": {
+    "file": "Final_Lesson_02/05_Media/Audio/A02X2_Same_Country.mp3",
+    "duration": 8.78,
+    "ok": true,
+    "cues": [
+      {
+        "start": 0.35,
+        "end": 1.91,
+        "text": "Teacher Carlos: Are you Angolan, Alex?"
+      },
+      {
+        "start": 2.59,
+        "end": 4.4,
+        "text": "Alex: Yes, I am. Where are you from?"
+      },
+      {
+        "start": 5.2,
+        "end": 6.92,
+        "text": "Teacher Carlos: I’m from Angola, too."
+      },
+      {
+        "start": 7.61,
+        "end": 8.25,
+        "text": "Alex: Great!"
+      }
+    ],
+    "method": "elevenlabs-assembled"
+  },
+  "L02_X4": {
+    "file": "Final_Lesson_02/05_Media/Audio/A02X4_Ask_and_Answer.mp3",
+    "duration": 12.36,
+    "ok": true,
+    "cues": [
+      {
+        "start": 0.35,
+        "end": 1.71,
+        "text": "Beatriz: Where is she from?"
+      },
+      {
+        "start": 2.39,
+        "end": 3.75,
+        "text": "Teacher Carlos: She’s from Portugal."
+      },
+      {
+        "start": 4.45,
+        "end": 6.09,
+        "text": "Beatriz: And where is he from?"
+      },
+      {
+        "start": 6.78,
+        "end": 7.94,
+        "text": "Teacher Carlos: He’s from Angola."
+      },
+      {
+        "start": 8.64,
+        "end": 9.58,
+        "text": "Teacher Carlos: Where is it from?"
+      },
+      {
+        "start": 10.28,
+        "end": 11.81,
+        "text": "Beatriz: It’s from China."
+      }
+    ],
+    "method": "elevenlabs-assembled"
+  },
+  "SC01_Joana": {
+    "file": "Final_Social_Club_01/05_Media/Audio/SC01_01_Where_Is_She_From_Joana.mp3",
+    "duration": 4.36,
+    "ok": true,
+    "cues": [
+      {
+        "start": 0.35,
+        "end": 3.83,
+        "text": "Joana: Hi, I’m Joana. I’m from Mozambique."
+      }
+    ],
+    "method": "elevenlabs-assembled"
+  },
+  "SC01_Paulo": {
+    "file": "Final_Social_Club_01/05_Media/Audio/SC01_02_Where_Is_He_From_Paulo.mp3",
+    "duration": 3.16,
+    "ok": true,
+    "cues": [
+      {
+        "start": 0.35,
+        "end": 2.63,
+        "text": "Paulo: Hi, I’m Paulo. I’m from Brazil."
+      }
+    ],
+    "method": "elevenlabs-assembled"
+  },
+  "SC01_Lima": {
+    "file": "Final_Social_Club_01/05_Media/Audio/SC01_03_Listen_and_Choose_Lima.mp3",
+    "duration": 3.03,
+    "ok": true,
+    "cues": [
+      {
+        "start": 0.35,
+        "end": 2.5,
+        "text": "Alex: L – I – M – A."
+      }
+    ],
+    "method": "elevenlabs-assembled"
+  },
+  "SC01_Registration": {
+    "file": "Final_Social_Club_01/05_Media/Audio/SC01_04_Registration_Dialogue.mp3",
+    "duration": 26.85,
+    "ok": true,
+    "cues": [
+      {
+        "start": 0.35,
+        "end": 3.52,
+        "text": "Mia: Hi! What’s your first name?"
+      },
+      {
+        "start": 4.02,
+        "end": 4.73,
+        "text": "Alex: Alex."
+      },
+      {
+        "start": 5.23,
+        "end": 7.0,
+        "text": "Mia: What’s your surname?"
+      },
+      {
+        "start": 7.5,
+        "end": 8.44,
+        "text": "Alex: Lima."
+      },
+      {
+        "start": 8.94,
+        "end": 11.19,
+        "text": "Mia: How do you spell your surname?"
+      },
+      {
+        "start": 11.69,
+        "end": 13.84,
+        "text": "Alex: L – I – M – A."
+      },
+      {
+        "start": 14.34,
+        "end": 16.46,
+        "text": "Mia: Can you say that again, please?"
+      },
+      {
+        "start": 16.96,
+        "end": 19.11,
+        "text": "Alex: L – I – M – A."
+      },
+      {
+        "start": 19.61,
+        "end": 24.71,
+        "text": "Mia: L – I – M – A. Thank you. Where are you from?"
+      },
+      {
+        "start": 25.21,
+        "end": 26.32,
+        "text": "Alex: I’m from Angola."
+      }
+    ],
+    "method": "elevenlabs-assembled"
+  },
+  "SC01_Introduce": {
+    "file": "Final_Social_Club_01/05_Media/Audio/SC01_05_Introduce_Someone.mp3",
+    "duration": 11.68,
+    "ok": true,
+    "cues": [
+      {
+        "start": 0.35,
+        "end": 1.58,
+        "text": "Mia: This is Joana."
+      },
+      {
+        "start": 2.08,
+        "end": 4.14,
+        "text": "Alex: Hi, Joana! Nice to meet you."
+      },
+      {
+        "start": 4.69,
+        "end": 6.65,
+        "text": "Joana: Nice to meet you, too."
+      },
+      {
+        "start": 7.75,
+        "end": 8.7,
+        "text": "Alex: Where is she from?"
+      },
+      {
+        "start": 9.2,
+        "end": 11.15,
+        "text": "Mia: She’s from Mozambique."
+      }
+    ],
+    "method": "elevenlabs-assembled"
+  }
 }

@@ -2,7 +2,7 @@
 // Puro e determinístico: o servidor compila os cartões, retira as respostas antes de os enviar ao navegador
 // e volta a compilá-los para verificar cada resposta (as respostas nunca saem do servidor antes da tentativa).
 import type { ActivityContent, Line } from './content-types';
-import { norm, normSpelling } from './grading';
+import { norm, normSpelling , choiceMatch } from './grading';
 import type { TaskName } from '@/components/Sticker';
 import { oralCheck, type OralMark } from './oral';
 import { voiceFor } from './phrases';
@@ -308,7 +308,7 @@ function checkInner(card: Card, given: unknown): CheckResult {
       const g = (Array.isArray(given) ? given : []).map(norm).sort();
       return { correct: JSON.stringify(a) === JSON.stringify(g), expected: exp, ...base };
     }
-    return { correct: norm(given) === norm(card.answer), expected: exp, ...base };
+    return { correct: choiceMatch(given, card.answer, card.options), expected: exp, ...base };
   }
   if (card.kind === 'type') {
     const g = String(given ?? '').trim();

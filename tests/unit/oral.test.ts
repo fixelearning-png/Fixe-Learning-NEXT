@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { oralCheck, oralWords } from '../../src/lib/oral';
 import { buildCards, checkCard, publicCard } from '../../src/lib/cards';
 import { lesson01 } from '../../content/unit1/lesson01';
+import { lesson02 } from '../../content/unit1/lesson02';
+import { grade } from '../../src/lib/grading';
 
 test('palavras: contracções e números', () => {
   assert.deepEqual(oralWords('I’m in Class 2.'), ['i', 'am', 'in', 'class', 'two']);
@@ -39,4 +41,17 @@ test('L01: escada da fala e frase escondida nos degraus de produção', () => {
     { start: 2, end: 3, text: 'Nia: Are you in Class Two?' }, { start: 3, end: 4, text: 'Alex: Yes, I am.' }] } });
   assert.deepEqual(dc.filter((c) => c.kind === 'speak').map((c) => c.say), ['I’m Alex.', 'Yes, I am.']);
   assert.equal(dc.filter((c) => c.kind === 'speak')[0].voice, 'M');
+});
+
+test('sílaba forte: só a opção exacta é certa (antes as maiúsculas não contavam e qualquer opção dava certo)', () => {
+  const a = lesson02.activities.find((x) => x.slug === 'silaba-tonica')!;
+  const cards = buildCards({ slug: a.slug, content: a.content as any }, {});
+  const br = cards.find((c) => c.prompt === 'Brazil')!;
+  assert.equal(checkCard(br, 'BRA·zil').correct, false);
+  assert.equal(checkCard(br, 'Bra·ZIL').correct, true);
+  const an = cards.find((c) => c.prompt === 'Angola')!;
+  assert.equal(checkCard(an, 'AN·go·la').correct, false);
+  assert.equal(checkCard(an, 'An·go·LA').correct, false);
+  assert.equal(checkCard(an, 'An·GO·la').correct, true);
+  assert.equal(grade(a.content as any, { brazil: 'BRA·zil', angola: 'An·GO·la', portuguese: 'Por·tu·GUESE' })!.score, 2);
 });
