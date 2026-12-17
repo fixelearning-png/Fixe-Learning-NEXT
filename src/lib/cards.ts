@@ -24,7 +24,7 @@ export type Card = {
   image?: string;
   card?: { title: string; lines: string[] };
   goals?: string[];
-  rows?: string[]; note?: string; pics?: string[]; table?: { head: string[]; rows: (string | string[])[][] };
+  rows?: string[]; note?: string; note_pt?: string; pics?: string[]; table?: { head: string[]; rows: (string | string[])[][] };
   passage?: { image?: string; lines: string[] }[];
   bubbles?: Bubble[]; // contexto (falas) mostrado por cima da pergunta
   progressive?: boolean; // diálogo: as falas aparecem enquanto o áudio toca
@@ -198,9 +198,9 @@ export function buildCards(act: { slug: string; content: ActivityContent; title?
     }
     case 'grammar':
       if (c.table) out.push({ id: id('table'), kind: 'info', table: c.table });
-      (c.panels ?? []).forEach((p: any, i: number) => out.push({ id: id(`p${i}`), kind: 'info', title: p.title, rows: p.rows, note: p.note, image: p.image, pics: p.pics }));
-      if (c.example) out.push({ id: id('ex'), kind: 'info', bubbles: c.example, note: c.rule });
-      else if (c.rule && out.length) out[out.length - 1].note = [out[out.length - 1].note, c.rule].filter(Boolean).join(' · ');
+      (c.panels ?? []).forEach((p: any, i: number) => out.push({ id: id(`p${i}`), kind: 'info', title: p.title, rows: p.rows, note: p.note, note_pt: p.note_pt, image: p.image, pics: p.pics }));
+      if (c.example) out.push({ id: id('ex'), kind: 'info', bubbles: c.example, note: c.rule, note_pt: c.rule_pt });
+      else if (c.rule && out.length) { const l = out[out.length - 1]; l.note = [l.note, c.rule].filter(Boolean).join(' · '); l.note_pt = [l.note_pt, c.rule_pt].filter(Boolean).join(' · ') || undefined; }
       break;
     case 'flashcards': {
       const backs = c.cards.map((k: any) => k.back);

@@ -833,3 +833,13 @@ html.fl-fs .player .stage { max-width: 1500px; max-height: calc(100vh - 20px) !i
   .ggrid .gsubj { justify-content: flex-start; margin-top: 10px; }
   .ggrid .gcell::before { content: attr(data-col); font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted, #5b6b82); }
 }
+
+/* «i» de gramática: discreto, abre a explicação (EN, com botão PT) */
+.infotip { position: relative; display: flex; justify-content: flex-end; width: 100%; margin-top: 6px; }
+.infobtn { width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--navy); background: #fff; color: var(--navy); font: italic 800 15px/1 Georgia, serif; cursor: pointer; opacity: .75; }
+.infobtn:hover, .infotip.open .infobtn { opacity: 1; background: var(--navy); color: #fff; }
+.infopanel { position: absolute; right: 0; bottom: 38px; z-index: 20; width: min(420px, 86vw); padding: 14px 16px 10px; border-radius: 14px; background: #fff; border: 1px solid #dfe6f1; box-shadow: 0 12px 34px rgba(10, 26, 54, .18); text-align: left; animation: cardin .2s ease-out; }
+.infopanel p { margin: 0 0 10px; font-size: 1rem; line-height: 1.45; color: var(--ink); }
+.infoactions { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.infolang { border: 0; background: #eef3fb; color: var(--navy); font-weight: 700; font-size: .85rem; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
+.infoclose { border: 0; background: none; color: var(--muted, #5b6b82); font-size: 1rem; cursor: pointer; padding: 4px 6px; }

@@ -149,9 +149,9 @@ export const lesson01: LessonSeed = {
       instructions_en: 'I’m · You’re · Are you…?', instructions_pt: 'I’m · You’re · Are you…?',
       content: { block: 'Grammar: I’m · You’re',
         type: 'grammar', panels: [
-          { title: 'I’m', rows: ['Hi! I’m Alex.', 'My name’s Alex.'], note: 'I’m = I am' },
-          { title: 'You’re', rows: ['You’re in Class One.'], note: 'You’re = you are' },
-          { title: 'Are you…?', rows: ['Are you in Class Two?', 'Yes, I am.'], note: 'Short answer: «Yes, I am.» (not «Yes, I’m.»)' },
+          { title: 'I’m', rows: ['Hi! I’m Alex.', 'My name’s Alex.'], note: 'I’m = I am. We use the short form when we speak.', note_pt: 'I’m = I am (eu sou / eu estou). Na fala usamos a forma curta.' },
+          { title: 'You’re', rows: ['You’re in Class One.'], note: 'You’re = you are. «You» is for one person or more.', note_pt: 'You’re = you are (tu és / você é). «You» serve para uma pessoa ou várias.' },
+          { title: 'Are you…?', rows: ['Are you in Class Two?', 'Yes, I am.'], note: 'Short answer: «Yes, I am.» — never «Yes, I’m.» at the end.', note_pt: 'Resposta curta: «Yes, I am.» — nunca «Yes, I’m.» no fim da frase.' },
         ],
       },
     },
@@ -183,7 +183,7 @@ export const lesson01: LessonSeed = {
           ],
         },
         example: [{ s: 'Mia', t: 'Are you in Class One, Alex?' }, { s: 'Alex', t: 'No, I’m not. I’m in Class Two.' }],
-        rule: 'Negative = am / are + not. Question = verb first: Are you …?',
+        rule: 'Negative = am / are + not. Question = verb first: Are you …?', rule_pt: 'Negativa = am / are + not (I’m not, you aren’t). Pergunta = o verbo vem primeiro: Are you …? Resposta curta: Yes, I am. / No, I’m not.',
       },
     },
     {

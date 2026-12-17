@@ -108,7 +108,7 @@ export type ActivityContent = { block?: string } & (
       roles?: string[];
       speakAs?: string; // diálogo falado: o aluno diz as falas desta personagem
     }
-  | { type: 'grammar'; table?: { head: string[]; rows: (string | string[])[][] }; panels?: { title: string; rows: string[]; note?: string; image?: string; pics?: string[] }[]; example?: Line[]; rule?: string }
+  | { type: 'grammar'; table?: { head: string[]; rows: (string | string[])[][] }; panels?: { title: string; rows: string[]; note?: string; note_pt?: string; image?: string; pics?: string[] }[]; example?: Line[]; rule?: string; rule_pt?: string }
   | { type: 'flashcards'; audio?: string; cards: { image?: string; flag?: string; front: string; back: string; cue?: number; label?: string }[] }
   | { type: 'form'; image?: string; title: string; host: string; guest: string; steps: FormStep[]; swap?: { card: GuestCard; questions: { t: string; audio?: string; cue?: number; model: string }[] } }
   | { type: 'spell_cards'; model: Line[]; cards: GuestCard[]; hostTask?: { audio: string; cue: number; answer: string[]; prompt: string; prompt_pt?: string }; askAudio?: { audio: string; cues: number[] } }

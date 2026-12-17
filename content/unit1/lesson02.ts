@@ -156,6 +156,7 @@ export const lesson02: LessonSeed = {
           { title: 'it', image: 'L02/car', rows: ['The car is from China. → It’s from China.'], pics: ['L02/car_small', 'L02/flag_portugal'] },
           { title: 'Questions', rows: ['Where are you from?', 'Where is she from?'] },
         ],
+        rule: 'he = a man · she = a woman · it = a thing. He’s = he is · She’s = she is · It’s = it is.', rule_pt: 'he = ele (homem) · she = ela (mulher) · it = uma coisa (carro, bandeira…). He’s = he is · She’s = she is · It’s = it is.',
       },
     },
     {
@@ -199,6 +200,7 @@ export const lesson02: LessonSeed = {
           ],
         },
         example: [{ s: 'Teacher Carlos', t: 'Is Alex from Brazil?' }, { s: 'Mia', t: 'No, he isn’t. He’s from Angola.' }],
+        rule: 'Negative = is + not → isn’t. Question = verb first: Is he …? Short answers: Yes, he is. / No, he isn’t.', rule_pt: 'Negativa = is + not → isn’t (he isn’t). Pergunta = o verbo vem primeiro: Is he …? Resposta curta: Yes, he is. / No, he isn’t. (nunca «Yes, he’s.»)',
       },
     },
     {

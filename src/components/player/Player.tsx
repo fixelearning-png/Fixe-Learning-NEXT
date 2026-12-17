@@ -67,6 +67,13 @@ export default function Player(p: Props) {
   const answers = useRef<Record<string, unknown>>({});
   const [celebrate, setCelebrate] = useState<{ pct: number | null; block: string; next: string | null } | null>(null);
   const [stepDone, setStepDone] = useState(false);
+  // Passo de repetir: a barra de cima passa a «Repeat» (ícone e instrução), em vez de um ícone ao lado da frase.
+  const [repeating, setRepeating] = useState(false);
+  useEffect(() => {
+    const on = (e: Event) => setRepeating(!!(e as CustomEvent).detail?.on);
+    window.addEventListener('fl-repeat', on);
+    return () => window.removeEventListener('fl-repeat', on);
+  }, []);
   // Transição de cada cartão, decidida uma vez: com a mesma fotografia do anterior, a foto fica e só entram os balões.
   const fx = useRef<{ key: string; cls: string; img?: string }>({ key: '', cls: 'fresh' });
   const [tick, setTick] = useState(0);
@@ -305,8 +312,9 @@ export default function Player(p: Props) {
               <button className="paneltoggle" onClick={togglePanel} aria-expanded={panel} aria-label={panel ? 'Hide activity list' : 'Show activity list'}><span aria-hidden>{panel ? '⟨' : '☰'}</span></button>
               {headTools}
               <div className="stage-title">
-                {card.task && started && !celebrate && !stepDone && <p className="headtask" aria-live="polite"><Sticker name={TASKS[card.task].icon} size={36} /><Tr en={TASKS[card.task].en} pt={TASKS[card.task].pt} /></p>}
-                <h1 id="stage-title" tabIndex={-1} lang="en-GB">{p.practice && <span className="tag orange">Practise my mistakes</span>} {act.title} {isDone(act.id) && <span className="tag ok">✓</span>}</h1>
+                {repeating && started && !celebrate ? <p className="headtask" aria-live="polite"><Sticker name="mistakes" size={36} /><Tr en="Repeat." pt="Repete." /></p>
+                  : card.task && started && !celebrate && !stepDone && <p className="headtask" aria-live="polite"><Sticker name={TASKS[card.task].icon} size={36} /><Tr en={TASKS[card.task].en} pt={TASKS[card.task].pt} /></p>}
+                <h1 id="stage-title" tabIndex={-1} lang="en-GB">{p.practice && <span className="tag orange">Practise my mistakes</span>} {repeating ? 'Repeat' : act.title} {isDone(act.id) && <span className="tag ok">✓</span>}</h1>
                 {act.instructions_en && act.instructions_en.replace(/[.?!]$/, '') !== act.title.replace(/[.?!]$/, '') && <p className="instr"><Tr en={act.instructions_en} pt={act.instructions_pt} block /></p>}
               </div>
               {fsBtn}

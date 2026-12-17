@@ -199,7 +199,7 @@ function CardInner({ card, media, check, onDone }: Props) {
   // Quando o aluno sai do cartão (avança, muda de actividade pelo menu, vai ao painel), tudo o que estava pendente pára:
   // o som deixa de tocar e as sequências (frase certa, «Repeat», diálogo) não continuam no ecrã seguinte nem o fazem avançar.
   const alive = useRef(true);
-  useEffect(() => { alive.current = true; return () => { alive.current = false; stop(); }; /* eslint-disable-next-line */ }, []);
+  useEffect(() => { alive.current = true; return () => { alive.current = false; stop(); window.dispatchEvent(new CustomEvent('fl-repeat', { detail: { on: false } })); }; /* eslint-disable-next-line */ }, []);
   const finish = (r: CardDone, delay = 0) => { if (doneRef.current || !alive.current) return; doneRef.current = true; setTimeout(() => { if (!alive.current) return; stop(); onDone(r); }, delay); };
   useEffect(() => { if (left === null || left <= 0) return; const t = setTimeout(() => setLeft(left - 1), 1000); return () => clearTimeout(t); }, [left]);
 
@@ -264,7 +264,7 @@ function CardInner({ card, media, check, onDone }: Props) {
       await wait(Math.max(r.correct ? 500 : 1200, ms - (Date.now() - t0)));
       if (!alive.current) return;
       doneArgs.current = { given, correct: r.correct };
-      setRepeat({ line, hear }); setHold(0);
+      setRepeat({ line, hear }); setHold(0); window.dispatchEvent(new CustomEvent('fl-repeat', { detail: { on: true } }));
       await wait(350); if (!alive.current) return; await hear();
       if (!alive.current) return;
       const REPEAT_MS = 3800;
@@ -360,7 +360,7 @@ function CardInner({ card, media, check, onDone }: Props) {
             {card.pics && <div className="pics">{card.pics.map((k) => <span key={k} className="pic"><Img m={img(media, k)} alt="" /><b lang="en-GB">it</b></span>)}</div>}
             {card.bubbles && <Bubbles list={card.bubbles} media={media} progressive={card.progressive} onFinished={() => setReady(true)} />}
             {card.text && <p className="lead"><Tr en={card.text} pt={card.text_pt} block /></p>}
-            {card.note && <p className="note" lang="en-GB">{card.note}</p>}
+            {card.note && <InfoTip en={card.note} pt={card.note_pt} />}
             {card.kind === 'prompt' && card.model && !reveal && <Mic model={card.model} onStart={() => setMicOn(true)} onModel={async () => { await capped(say(card.model!, card.model), 7000); }} />}
             {card.kind === 'prompt' && reveal && card.model && <p className="answerline ok" lang="en-GB"><Say text={card.model} media={media} /></p>}
           </div>
@@ -389,7 +389,6 @@ function CardInner({ card, media, check, onDone }: Props) {
         <div className={side ? 'split' : 'solo'}>
           {media_}
           <div className="qa">
-            <p className="repeatlabel" aria-label="Repeat" title="Repeat · Repete"><Sticker name="mistakes" size={44} tone="navy" /></p>
             <div className="repeatrow">
               <Mic model={repeat.line} onStart={() => { micUsed.current = true; setMicOn(true); }} onModel={repeat.hear} compact iconOnly />
               <h2 className="msg me repeatline" lang="en-GB"><Say text={repeat.line} media={media} /></h2>
@@ -472,6 +471,26 @@ function CardInner({ card, media, check, onDone }: Props) {
 }
 
 /** Destaca o sujeito (a azul) e o verbo (a laranja): «The car is…» → «It’s…» mostra o padrão sem explicação. */
+/** Explicação de gramática escondida: um «i» discreto abre-a em inglês, com um botão para a ver em português. */
+function InfoTip({ en, pt }: { en: string; pt?: string }) {
+  const [open, setOpen] = useState(false);
+  const [lang, setLang] = useState<'en' | 'pt'>('en');
+  return (
+    <div className={`infotip ${open ? 'open' : ''}`}>
+      <button type="button" className="infobtn" aria-expanded={open} aria-label="Grammar help · Ajuda de gramática" title="Grammar help · Ajuda de gramática" onClick={() => setOpen(!open)}>i</button>
+      {open && (
+        <div className="infopanel" role="dialog" aria-label="Grammar help">
+          <p lang={lang === 'en' ? 'en-GB' : 'pt-PT'}>{lang === 'en' || !pt ? en : pt}</p>
+          <div className="infoactions">
+            {pt && <button type="button" className="infolang" onClick={() => setLang(lang === 'en' ? 'pt' : 'en')}>{lang === 'en' ? 'PT · Ver em português' : 'EN · See in English'}</button>}
+            <button type="button" className="infoclose" onClick={() => setOpen(false)} aria-label="Close">✕</button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function Hl({ t }: { t: string }) {
   const re = /(\b(?:am|are|is|isn’t|aren’t|isn't|aren't)\b|’m not|’m|’re|’s|'m|'re|'s)/i; // também «Am / Are / Is» no início das perguntas
   const m = re.exec(t);
