@@ -333,9 +333,9 @@ export const lesson02: LessonSeed = {
       content: { type: 'video', video: 'L02_Countries_Song', task_en: 'Watch and sing. No questions.', task_pt: 'Vê e canta. Sem perguntas.', questions: [], captionsNote_en: 'Lyrics and captions are not available yet.', captionsNote_pt: 'A letra e as legendas ainda não estão disponíveis.' },
     },
     {
-      slug: 'extra-x1', title: 'Extra · A New Classmate', stage: 'extension', required: false, slides: '41–42 (transcrição 54)',
+      slug: 'extra-x1', title: 'Extra · Mateus from Mozambique', stage: 'extension', required: false, slides: '41–42 (transcrição 54)',
       instructions_en: 'Listen. Then choose each line.', instructions_pt: 'Ouve. Depois escolhe cada fala.',
-      content: { type: 'dialogue', audio: 'L02_X1', image: 'L02/alex_mia_scene', roleplay: true, roles: ['Mia', 'Beatriz'] },
+      content: { type: 'dialogue', audio: 'L02_X1', image: 'L01/nia_mateus', roleplay: true, roles: ['Mia', 'Mateus'] },
     },
     {
       slug: 'extra-x2', title: 'Extra · Same Country?', stage: 'extension', required: false, slides: '43–44 (transcrição 55)',

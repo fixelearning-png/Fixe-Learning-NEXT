@@ -18,7 +18,7 @@ def font(w, s): return ImageFont.truetype(os.path.join(FONTS, f'Inter-{w}.otf'),
 def photo_into(card, src):
     x0, y0, x1, y1 = BOX; w, h = x1 - x0, y1 - y0
     mask = Image.new('L', (w, h), 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, w - 1, h - 1), 16, fill=255)
-    if src:
+    if src and src != 'GUEST':
         p = Image.open(src).convert('RGB')
         r = max(w / p.width, h / p.height); p = p.resize((round(p.width * r), round(p.height * r)), Image.LANCZOS)
         left = (p.width - w) // 2; top = max(0, min(p.height - h, int((p.height - h) * 0.25)))
@@ -26,7 +26,9 @@ def photo_into(card, src):
     else:  # «tu»: silhueta neutra nas cores da marca (sem inventar uma pessoa)
         p = Image.new('RGB', (w, h), (232, 238, 248)); d = ImageDraw.Draw(p)
         d.ellipse((w * .3, h * .18, w * .7, h * .5), fill=(160, 178, 210)); d.rounded_rectangle((w * .15, h * .55, w * .85, h * 1.05), 80, fill=(160, 178, 210))
-        f = font('Bold', 38); t = 'YOU'; tw = d.textlength(t, font=f); d.text(((w - tw) / 2, h * .62), t, font=f, fill=NAVY)
+        if src == 'GUEST': t = ''  # convidado sem fotografia aprovada: silhueta neutra, sem «YOU»
+        else: t = 'YOU'
+        f = font('Bold', 38); tw = d.textlength(t, font=f); d.text(((w - tw) / 2, h * .62), t, font=f, fill=NAVY)
     card.paste(p, (x0, y0), mask)
     ImageDraw.Draw(card).rounded_rectangle((x0 - 2, y0 - 2, x1 + 1, y1 + 1), 18, outline=(200, 208, 224), width=3)
 
@@ -68,6 +70,10 @@ CARDS = [
     ('SC01', 'gcard_daniel_pires', img('SC01', 'card_daniel_pires'), [('First name', 'Daniel'), ('Surname', 'PIRES'), ('Country', 'Portugal')]),
     ('SC01', 'gcard_alex_lima', img('SC01', 'card_alex_lima'), [('First name', 'Alex'), ('Surname', 'LIMA'), ('Country', 'Angola')]),
     ('SC01', 'gcard_sara_costa', img('SC01', 'card_sara_costa'), [('First name', 'Sara'), ('Surname', 'COSTA'), ('Country', 'Portugal')]),
+    ('SC01', 'gcard_rui_neto', 'GUEST', [('First name', 'Rui'), ('Surname', 'NETO'), ('Country', 'Angola')]),
+    ('SC01', 'gcard_lucia_faria', 'GUEST', [('First name', 'Lúcia'), ('Surname', 'FARIA'), ('Country', 'Brazil')]),
+    ('SC01', 'gcard_tomas_vaz', 'GUEST', [('First name', 'Tomás'), ('Surname', 'VAZ'), ('Country', 'Cape Verde')]),
+    ('SC01', 'gcard_ana_reis', 'GUEST', [('First name', 'Ana'), ('Surname', 'REIS'), ('Country', 'Mozambique')]),
     # Lesson 01
     ('L01', 'card_secret_sara', None, [('Secret name', 'Sara')]),
     ('L01', 'card_role_mateus', img('L01', 'mateus'), [('Name', 'Mateus'), ('Class', '2')]),

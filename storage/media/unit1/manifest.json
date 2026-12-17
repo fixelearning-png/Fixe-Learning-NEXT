@@ -1794,6 +1794,74 @@
       }
     },
     {
+      "lesson": "SC01",
+      "key": "gcard_rui_neto",
+      "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
+      "lg": {
+        "path": "SC01/img/gcard_rui_neto.lg.webp",
+        "bytes": 21454,
+        "width": 1100,
+        "height": 760
+      },
+      "sm": {
+        "path": "SC01/img/gcard_rui_neto.sm.webp",
+        "bytes": 10840,
+        "width": 550,
+        "height": 380
+      }
+    },
+    {
+      "lesson": "SC01",
+      "key": "gcard_lucia_faria",
+      "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
+      "lg": {
+        "path": "SC01/img/gcard_lucia_faria.lg.webp",
+        "bytes": 21970,
+        "width": 1100,
+        "height": 760
+      },
+      "sm": {
+        "path": "SC01/img/gcard_lucia_faria.sm.webp",
+        "bytes": 11014,
+        "width": 550,
+        "height": 380
+      }
+    },
+    {
+      "lesson": "SC01",
+      "key": "gcard_tomas_vaz",
+      "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
+      "lg": {
+        "path": "SC01/img/gcard_tomas_vaz.lg.webp",
+        "bytes": 25444,
+        "width": 1100,
+        "height": 760
+      },
+      "sm": {
+        "path": "SC01/img/gcard_tomas_vaz.sm.webp",
+        "bytes": 12574,
+        "width": 550,
+        "height": 380
+      }
+    },
+    {
+      "lesson": "SC01",
+      "key": "gcard_ana_reis",
+      "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
+      "lg": {
+        "path": "SC01/img/gcard_ana_reis.lg.webp",
+        "bytes": 23886,
+        "width": 1100,
+        "height": 760
+      },
+      "sm": {
+        "path": "SC01/img/gcard_ana_reis.sm.webp",
+        "bytes": 11740,
+        "width": 550,
+        "height": 380
+      }
+    },
+    {
       "lesson": "L01",
       "key": "card_secret_sara",
       "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
@@ -2255,12 +2323,12 @@
       "lesson": "L02",
       "key": "L02_X1",
       "source": "Final_Lesson_02/05_Media/Audio/A02X1_A_New_Classmate.mp3",
-      "source_md5": "ac86bf61703334dc09979d853ca95d4a",
-      "duration": 15.67,
+      "source_md5": "107ee876aadad4da87fd70ae239ebd6b",
+      "duration": 18.55,
       "original": "L02/audio/A02X1_A_New_Classmate.mp3",
-      "original_bytes": 251237,
+      "original_bytes": 297213,
       "low": "L02/audio/A02X1_A_New_Classmate.low.mp3",
-      "low_bytes": 94268,
+      "low_bytes": 111508,
       "captions": "L02/audio/A02X1_A_New_Classmate.vtt",
       "cue_method": "elevenlabs-assembled",
       "cues_verified_by_ear": false
@@ -2360,6 +2428,34 @@
       "low": "SC01/audio/SC01_05_Introduce_Someone.low.mp3",
       "low_bytes": 70287,
       "captions": "SC01/audio/SC01_05_Introduce_Someone.vtt",
+      "cue_method": "elevenlabs-assembled",
+      "cues_verified_by_ear": false
+    },
+    {
+      "lesson": "SC01",
+      "key": "SC01_Ines",
+      "source": "Final_Social_Club_01/05_Media/Audio/SC01_Ines.mp3",
+      "source_md5": "89a0693eb80bfecf0dd9acc790c913a1",
+      "duration": 3.68,
+      "original": "SC01/audio/SC01_Ines.mp3",
+      "original_bytes": 59394,
+      "low": "SC01/audio/SC01_Ines.low.mp3",
+      "low_bytes": 22326,
+      "captions": "SC01/audio/SC01_Ines.vtt",
+      "cue_method": "elevenlabs-assembled",
+      "cues_verified_by_ear": false
+    },
+    {
+      "lesson": "SC01",
+      "key": "SC01_Carlos",
+      "source": "Final_Social_Club_01/05_Media/Audio/SC01_Carlos.mp3",
+      "source_md5": "267ed9e8603423027d94e9acfd0630c3",
+      "duration": 3.0,
+      "original": "SC01/audio/SC01_Carlos.mp3",
+      "original_bytes": 48527,
+      "low": "SC01/audio/SC01_Carlos.low.mp3",
+      "low_bytes": 18251,
+      "captions": "SC01/audio/SC01_Carlos.vtt",
       "cue_method": "elevenlabs-assembled",
       "cues_verified_by_ear": false
     }

@@ -610,38 +610,38 @@
   },
   "L02_X1": {
     "file": "Final_Lesson_02/05_Media/Audio/A02X1_A_New_Classmate.mp3",
-    "duration": 15.67,
+    "duration": 18.55,
     "ok": true,
     "cues": [
       {
         "start": 0.35,
-        "end": 3.56,
-        "text": "Mia: Hi! I’m Mia. What’s your name?"
+        "end": 2.55,
+        "text": "Mia: Hi! Are you in Class Two?"
       },
       {
-        "start": 4.25,
-        "end": 5.59,
-        "text": "Beatriz: I’m Beatriz."
+        "start": 3.15,
+        "end": 5.0,
+        "text": "Mateus: Yes, I am. I’m Mateus."
       },
       {
-        "start": 6.29,
-        "end": 7.49,
-        "text": "Mia: Where are you from?"
+        "start": 5.6,
+        "end": 9.52,
+        "text": "Mia: Nice to meet you, Mateus. I’m Mia. Where are you from?"
       },
       {
-        "start": 8.19,
-        "end": 10.97,
-        "text": "Beatriz: I’m from Cape Verde. And you?"
+        "start": 10.12,
+        "end": 12.35,
+        "text": "Mateus: I’m from Mozambique. And you?"
       },
       {
-        "start": 11.66,
-        "end": 13.08,
-        "text": "Mia: I’m from Portugal."
+        "start": 12.95,
+        "end": 16.03,
+        "text": "Mia: I’m from Portugal. I’m Portuguese."
       },
       {
-        "start": 13.77,
-        "end": 15.12,
-        "text": "Beatriz: Nice to meet you!"
+        "start": 16.63,
+        "end": 18.01,
+        "text": "Mateus: Nice to meet you, too!"
       }
     ],
     "method": "elevenlabs-assembled"
@@ -841,5 +841,31 @@
       }
     ],
     "method": "elevenlabs-assembled"
+  },
+  "SC01_Ines": {
+    "file": "Final_Social_Club_01/05_Media/Audio/SC01_Ines.mp3",
+    "cues": [
+      {
+        "start": 0.35,
+        "end": 3.15,
+        "text": "Inês: Hi, I’m Inês. I’m from Portugal."
+      }
+    ],
+    "duration": 3.68,
+    "method": "elevenlabs-assembled",
+    "ok": true
+  },
+  "SC01_Carlos": {
+    "file": "Final_Social_Club_01/05_Media/Audio/SC01_Carlos.mp3",
+    "cues": [
+      {
+        "start": 0.35,
+        "end": 2.47,
+        "text": "Teacher Carlos: Hello, I’m Carlos. I’m from Angola."
+      }
+    ],
+    "duration": 3.0,
+    "method": "elevenlabs-assembled",
+    "ok": true
   }
 }

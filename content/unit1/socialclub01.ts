@@ -9,6 +9,10 @@ const C = {
   daniel: card('daniel_pires', 'Daniel', 'PIRES', 'Portugal'),
   alex: card('alex_lima', 'Alex', 'LIMA', 'Angola'),
   saraCosta: card('sara_costa', 'Sara', 'COSTA', 'Portugal'),
+  rui: card('rui_neto', 'Rui', 'NETO', 'Angola'),
+  lucia: card('lucia_faria', 'Lúcia', 'FARIA', 'Brazil'),
+  tomas: card('tomas_vaz', 'Tomás', 'VAZ', 'Cape Verde'),
+  ana: card('ana_reis', 'Ana', 'REIS', 'Mozambique'),
 };
 const REG = 'SC01_Registration'; // marcas: 0 first name? · 2 surname? · 4 spell? · 5 L–I–M–A · 6 say again? · 7 L–I–M–A · 8 read back + where from? · 9 Angola
 
@@ -54,8 +58,8 @@ export const socialClub01: LessonSeed = {
         type: 'choice', transcriptAfter: true,
         items: [
           { id: 'flag', prompt: 'What country is it?', image: 'SC01/flag_angola', options: ['Angola', 'Mozambique', 'Brazil'], answer: 'Angola', explain: 'It’s Angola. · I’m from Angola. / He’s from Angola.' },
-          { id: 'joana', prompt: 'Where is Joana from?', task: 'listen', image: 'SC01/joana', audio: 'SC01_Joana', options: ['She’s from Mozambique.', 'She’s from Cape Verde.', 'He’s from Mozambique.'], answer: 'She’s from Mozambique.', explain: 'Joana is Mozambican.' },
-          { id: 'paulo', prompt: 'Where is Paulo from?', task: 'listen', image: 'SC01/paulo', audio: 'SC01_Paulo', options: ['He’s from Portugal.', 'He’s from Brazil.', 'He’s from Cape Verde.'], answer: 'He’s from Brazil.', explain: 'Paulo is Brazilian.' },
+          { id: 'ines', prompt: 'Where is Inês from?', task: 'listen', image: 'SC01/card_ines_costa', audio: 'SC01_Ines', options: ['She’s from Portugal.', 'He’s from Portugal.', 'She’s from Brazil.'], answer: 'She’s from Portugal.', explain: 'Inês is Portuguese.' },
+          { id: 'carlos', prompt: 'Where is Teacher Carlos from?', task: 'listen', image: 'L02/teacher_carlos', audio: 'SC01_Carlos', options: ['He’s from Mozambique.', 'He’s from Angola.', 'She’s from Angola.'], answer: 'He’s from Angola.', explain: 'Teacher Carlos is Angolan.' },
         ],
       },
     },
@@ -89,6 +93,19 @@ export const socialClub01: LessonSeed = {
       },
     },
     {
+      slug: 'ouvir-apelido', title: 'Listen for the surname', stage: 'comprehension', slides: '14',
+      instructions_en: 'Listen and write the surname.', instructions_pt: 'Ouve e escreve o apelido.',
+      content: { block: 'Spelling',
+        type: 'typed', image: 'SC01/registration', audio: REG,
+        items: [{ id: 'surname', prompt: 'What’s his surname?', audio: REG, answer: ['Lima'], kind: 'comprehension' }],
+      },
+    },
+    {
+      slug: 'confirmar-soletracao', title: 'Check the spelling', stage: 'model', slides: '15 (transcrição 58)',
+      instructions_en: 'Listen. Then choose each line.', instructions_pt: 'Ouve. Depois escolhe cada fala.',
+      content: { block: 'Spelling', type: 'dialogue', audio: REG, image: 'SC01/registration', roleplay: true, roles: ['Mia', 'Alex'] },
+    },
+    {
       slug: 'soletrar-apelido', title: 'Spell your surname', stage: 'practice', slides: '9–13',
       instructions_en: 'Spell the surname.', instructions_pt: 'Soletra o apelido.',
       content: { block: 'Spelling',
@@ -102,19 +119,6 @@ export const socialClub01: LessonSeed = {
         cards: [C.joana, C.daniel, C.ines, C.paulo],
         hostTask: { audio: REG, cue: 5, answer: ['LIMA', 'L-I-M-A'], prompt: 'Now you are the host. Listen to Alex and type his surname.', prompt_pt: 'Agora és o anfitrião. Ouve o Alex e escreve o apelido.' },
       },
-    },
-    {
-      slug: 'ouvir-apelido', title: 'Listen for the surname', stage: 'comprehension', slides: '14',
-      instructions_en: 'Listen and write the surname.', instructions_pt: 'Ouve e escreve o apelido.',
-      content: { block: 'Spelling',
-        type: 'typed', image: 'SC01/registration', audio: REG,
-        items: [{ id: 'surname', prompt: 'What’s his surname?', audio: REG, answer: ['Lima'], kind: 'comprehension' }],
-      },
-    },
-    {
-      slug: 'confirmar-soletracao', title: 'Check the spelling', stage: 'model', slides: '15 (transcrição 58)',
-      instructions_en: 'Listen. Then choose each line.', instructions_pt: 'Ouve. Depois escolhe cada fala.',
-      content: { block: 'Spelling', type: 'dialogue', audio: REG, image: 'SC01/registration', roleplay: true, roles: ['Mia', 'Alex'] },
     },
     {
       slug: 'no-cafe', title: 'At the café', stage: 'context', slides: '16',
@@ -196,7 +200,7 @@ export const socialClub01: LessonSeed = {
         type: 'spell_cards',
         model: [{ s: 'A', t: 'How do you spell your surname?' }, { s: 'B', t: '… – … – … – …' }, { s: 'A', t: '… Is that right?' }, { s: 'B', t: 'Yes, that’s right. / No, it’s …' }],
         askAudio: { audio: REG, cues: [4, 6] },
-        cards: [C.daniel, C.sara, C.alex, C.paulo],
+        cards: [C.rui, C.lucia, C.tomas, C.ana],
       },
     },
     {
@@ -225,12 +229,12 @@ export const socialClub01: LessonSeed = {
     },
     {
       slug: 'extra-4-meu-convidado', title: 'Extra 4 · Meet my guest', stage: 'extension', required: false, slides: '35',
-      instructions_en: 'Introduce Joana.', instructions_pt: 'Apresenta a Joana.',
+      instructions_en: 'Introduce Lúcia.', instructions_pt: 'Apresenta a Lúcia.',
       content: {
-        type: 'speak', image: 'SC01/gcard_joana_mota',
+        type: 'speak', image: 'SC01/gcard_lucia_faria',
         steps: [
-          { speaker: 'You', prompt: 'Introduce your guest.', prompt_pt: 'Apresenta o convidado da tua ficha.', model: 'This is Joana. She’s from Mozambique.', options: ['This is Joana. She’s from Mozambique.', 'This is Joana. He’s from Mozambique.', 'This is Joana. She’s Mozambique.'] },
-          { speaker: 'Partner', prompt: 'How do you spell her surname?', model: 'M – O – T – A.', options: ['M – O – T – A.', 'M – O – T – T – A.', 'M – A – T – O.'] },
+          { speaker: 'You', prompt: 'Introduce your guest.', prompt_pt: 'Apresenta o convidado da tua ficha.', model: 'This is Lúcia. She’s from Brazil.', options: ['This is Lúcia. She’s from Brazil.', 'This is Lúcia. He’s from Brazil.', 'This is Lúcia. She’s Brazil.'] },
+          { speaker: 'Partner', prompt: 'How do you spell her surname?', model: 'F – A – R – I – A.', options: ['F – A – R – I – A.', 'F – A – R – R – I – A.', 'F – A – I – R – A.'] },
         ],
       },
     },
@@ -254,29 +258,6 @@ export const socialClub01: LessonSeed = {
           { s: 'Alex', t: 'Hi! I’m Alex. What’s your name?' }, { s: 'Mia', t: 'I’m Mia. Nice to meet you.' },
           { s: 'Alex', t: 'Nice to meet you, too. Are you in Class Two?' }, { s: 'Mia', t: 'Yes, I am. Are you in Class Two, too?' },
           { s: 'Alex', t: 'Yes, I am. See you in class!' }, { s: 'Mia', t: 'See you!' },
-        ],
-      },
-    },
-    {
-      slug: 'extra-d2', title: 'Model dialogue 2 · Two classmates look at a photo', stage: 'extension', required: false, slides: '39 (guião 61)',
-      instructions_en: 'Read. Then choose each line.', instructions_pt: 'Lê. Depois escolhe cada fala.',
-      content: {
-        type: 'dialogue', image: 'SC01/joana_photo', roleplay: true, roles: ['Mia', 'Alex'],
-        lines: [
-          { s: 'Mia', t: 'Alex, where are you from?' }, { s: 'Alex', t: 'I’m from Angola. And you?' }, { s: 'Mia', t: 'I’m from Portugal.' },
-          { s: 'Alex', t: 'Is that Joana?' }, { s: 'Mia', t: 'Yes, it is.' }, { s: 'Alex', t: 'Where is she from?' }, { s: 'Mia', t: 'She’s from Mozambique.' },
-        ],
-      },
-    },
-    {
-      slug: 'extra-d3', title: 'Model dialogue 3 · Mia registers Alex', stage: 'extension', required: false, slides: '40 (guião 61)',
-      instructions_en: 'Read. Then choose each line.', instructions_pt: 'Lê. Depois escolhe cada fala.',
-      content: {
-        type: 'dialogue', image: 'SC01/mia_registers_alex', roleplay: true, roles: ['Mia', 'Alex'],
-        lines: [
-          { s: 'Mia', t: 'Hi! What’s your first name?' }, { s: 'Alex', t: 'Alex.' }, { s: 'Mia', t: 'And what’s your surname?' }, { s: 'Alex', t: 'Lima.' },
-          { s: 'Mia', t: 'How do you spell it?' }, { s: 'Alex', t: 'L–I–M–A.' }, { s: 'Mia', t: 'Can you say that again, please?' }, { s: 'Alex', t: 'L–I–M–A.' },
-          { s: 'Mia', t: 'L–I–M–A. Is that right?' }, { s: 'Alex', t: 'Yes, that’s right.' }, { s: 'Mia', t: 'Great. Where are you from?' }, { s: 'Alex', t: 'I’m from Angola.' },
         ],
       },
     },
