@@ -28,6 +28,7 @@ export type Card = {
   passage?: { image?: string; lines: string[] }[];
   bubbles?: Bubble[]; // contexto (falas) mostrado por cima da pergunta
   progressive?: boolean; // diálogo: as falas aparecem enquanto o áudio toca
+  rollup?: boolean; // fim de diálogo completo: guião inteiro ao lado da foto, a subir devagar com o áudio
   prompt?: string; prompt_pt?: string;
   gap?: { before: string; after: string };
   big?: string; sub?: string; // palavra grande (números, países)
@@ -157,7 +158,12 @@ export function buildCards(act: { slug: string; content: ActivityContent; title?
       if (c.speak && (c.words || q.length)) {
         // Piloto da fala: ouvir o modelo e dizer (microfone é a tarefa principal, com correcção).
         if (c.words) c.words.forEach((w: any) => out.push({ id: id(`w${w.cue}`), kind: 'speak', step: 'repeat', big: w.label, sub: w.sub, say: w.sub ?? w.label, audio: c.audio, cue: w.cue, autoplay: true }));
-        else q.forEach((x, i) => { const l = splitLine(x.text); out.push({ id: id(i), kind: 'speak', step: 'repeat', image: c.image, sub: l.s || undefined, say: l.t, audio: c.audio, cue: i, autoplay: true }); });
+        else q.forEach((x, i) => {
+          // A fala é de outra pessoa (Teacher, Mia…): aparece no balão azul dela e o aluno repete no seu próprio balão.
+          const l = splitLine(x.text); const who = l.s && !/^narrator$/i.test(l.s) ? l.s : undefined;
+          out.push({ id: id(i), kind: 'speak', step: 'repeat', image: c.image, sub: who ? undefined : l.s || undefined, say: l.t, audio: c.audio, cue: i, autoplay: true,
+            bubbles: who ? [{ s: who, t: l.t, audio: c.audio, cue: i }] : undefined });
+        });
         break;
       }
       if (c.words) c.words.forEach((w: any) => out.push({ id: id(`w${w.cue}`), kind: 'listen', big: w.label, sub: w.sub, audio: c.audio, cue: w.cue, autoplay: true }));
@@ -185,6 +191,8 @@ export function buildCards(act: { slug: string; content: ActivityContent; title?
           out.push({ id: id(`r${i}`), kind: 'choice', image: c.image, bubbles: prev, prompt: `${l.s}:`, options: opts(l.t, pickDistractors(l.t, texts, 2, id(`r${i}`)), id(`r${i}o`)), answer: l.t, after: { audio: l.audio, cue: l.cue }, voice: voiceFor(l.s) });
         });
       }
+      // No fim da prática, a conversa completa em guião (só diálogos completos com áudio).
+      if (q.length >= 3) out.push({ id: id('rollup'), kind: 'info', rollup: true, image: c.image, bubbles: lines, audio: c.audio, task: 'listen' });
       break;
     }
     case 'grammar':
@@ -255,7 +263,24 @@ export function buildCards(act: { slug: string; content: ActivityContent; title?
         free: true, model: i === c.fields.length - 1 ? c.model.join(' ') : undefined }));
       break;
   }
+  // Escolhas sobre diálogos completos (ex.: Diálogos B e A): no fim, o guião de cada conversa.
+  if (c.type === 'choice' && c.transcriptAfter) {
+    const seen = new Set<string>();
+    for (const it of c.items ?? []) {
+      const a: string | undefined = it.audio; if (!a || seen.has(a)) continue; seen.add(a);
+      const q = cues(a); if (q.length < 3) continue;
+      const img = (c.items as any[]).find((x) => x.audio === a && x.image)?.image ?? c.image;
+      out.push({ id: id(`rollup-${a}`), kind: 'info', rollup: true, image: img, bubbles: q.map((x, i) => ({ ...splitLine(x.text), audio: a, cue: i })), audio: a, task: 'listen' });
+    }
+  }
   for (const k of out) if (!k.task) k.task = defaultTask(k, c.type);
+  // Na mesma conversa a fotografia fica: um degrau sem imagem mantém a do degrau anterior (só mudam os balões).
+  let lastImg: string | undefined;
+  for (const k of out) {
+    if (k.kind !== 'speak' || k.big) continue;
+    if (k.image) lastImg = k.image;
+    else if (lastImg && k.step !== 'final' && k.step !== 'me') k.image = lastImg;
+  }
   return out;
 }
 

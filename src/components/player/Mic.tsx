@@ -11,9 +11,9 @@ import { useAudio } from './media';
 
 const words = (t: string) => t.replace(/[’‘´]/g, "'").toLowerCase().replace(/[^a-z0-9' –-]/g, ' ').split(/[\s–-]+/).filter(Boolean);
 
-type Props = { model: string; onModel: () => Promise<void> | void; onStart?: () => void; onDone?: (ok: boolean | null) => void; compact?: boolean };
+type Props = { model: string; onModel: () => Promise<void> | void; onStart?: () => void; onDone?: (ok: boolean | null) => void; compact?: boolean; iconOnly?: boolean };
 
-export default function Mic({ model, onModel, onStart, onDone, compact }: Props) {
+export default function Mic({ model, onModel, onStart, onDone, compact, iconOnly }: Props) {
   const [state, setState] = useState<'idle' | 'rec' | 'play' | 'done' | 'denied'>('idle');
   const [heard, setHeard] = useState<string | null>(null);
   const { playUrl } = useAudio();
@@ -69,13 +69,13 @@ export default function Mic({ model, onModel, onStart, onDone, compact }: Props)
 
 
   return (
-    <div className={`mic ${compact ? 'compact' : ''}`}>
+    <div className={`mic ${compact ? 'compact' : ''} ${iconOnly ? 'icononly' : ''}`}>
       <button type="button" className={`micbtn ${state === 'rec' ? 'on' : ''}`} onClick={() => (state === 'rec' ? stop() : start())} disabled={state === 'play'}
         aria-label={state === 'rec' ? 'Stop recording' : 'Record your voice'}>
         <Sticker name="mic" size={64} tone={state === 'rec' ? 'orange' : 'navy'} />
-        <span>{state === 'rec' ? 'Stop' : state === 'done' ? 'Try again' : 'Record'}</span>
+        {!iconOnly && <span>{state === 'rec' ? 'Stop' : state === 'done' ? 'Try again' : 'Record'}</span>}
       </button>
-      {state === 'rec' && <span className="recdot" aria-live="polite">● REC</span>}
+      {state === 'rec' && !iconOnly && <span className="recdot" aria-live="polite">● REC</span>}
       {state === 'denied' && <p className="small muted"><Tr en="Microphone not allowed. You can continue without it." pt="O microfone não foi autorizado. Podes continuar sem ele." /></p>}
       {marks && state === 'done' && <p className="heard" lang="en-GB">{marks.map((m, i) => <span key={i} className={m.ok ? 'ok' : 'bad'}>{m.w} </span>)}</p>}
       {state === 'done' && !marks && <p className="small muted"><Tr en="Compare your voice with the model." pt="Compara a tua voz com o modelo." /></p>}

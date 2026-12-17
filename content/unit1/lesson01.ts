@@ -70,10 +70,10 @@ export const lesson01: LessonSeed = {
       content: { block: 'Listening',
         type: 'choice', transcriptAfter: true,
         items: [
-          { id: 'b-name', task: 'listen', prompt: 'Name?', audio: 'L01_Dialogue_B', options: ['Alex', 'Paulo'], answer: 'Alex' },
-          { id: 'b-class', task: 'listen', prompt: 'Class?', audio: 'L01_Dialogue_B', options: ['1', '2'], answer: '2', model: 'Class Two.' },
+          { id: 'b-name', task: 'listen', prompt: 'What’s his name?', audio: 'L01_Dialogue_B', image: 'L01/alex_mia_corridor', options: ['Alex', 'Paulo'], answer: 'Alex' },
+          { id: 'b-class', task: 'listen', prompt: 'Which class is Alex in?', audio: 'L01_Dialogue_B', options: ['Class One', 'Class Two'], answer: 'Class Two', model: 'Class Two.' },
           { id: 'a-name', task: 'listen', prompt: 'Who is the receptionist?', audio: 'L01_Dialogue_A', options: ['Nia', 'Mia'], answer: 'Nia' },
-          { id: 'a-class', task: 'listen', prompt: 'Class?', audio: 'L01_Dialogue_A', image: 'L01/nia_alex_reception', options: ['1', '2'], answer: '2', model: 'Class Two.', explain: 'Nia: “Are you in Class Two?” – Alex: “Yes, I am.”' },
+          { id: 'a-class', task: 'listen', prompt: 'Which class is Alex in?', audio: 'L01_Dialogue_A', image: 'L01/nia_alex_reception', options: ['Class One', 'Class Two'], answer: 'Class Two', model: 'Class Two.', explain: 'Nia: “Are you in Class Two?” – Alex: “Yes, I am.”' },
         ],
       },
     },
@@ -168,7 +168,7 @@ export const lesson01: LessonSeed = {
         items: [
           { id: '1', image: 'L01/alex', speaker: 'Alex', before: 'I', after: 'in Class One. I’m in Class Two.', answer: ['’m not', 'm not', 'am not'] },
           { id: '2', image: 'L01/mia', speaker: 'Mia', before: 'You', after: 'in Class One, Alex.', answer: ['aren’t', 'are not'] },
-          { id: '3', image: 'L01/mateus', speaker: 'Mateus', before: 'I', after: 'Alex. I’m Mateus.', answer: ['’m not', 'm not', 'am not'] },
+          { id: '3', image: 'L01/mateus', speaker: 'Mateus', before: 'I', after: 'Alex. I’m Mateus.', options: ['am not', 'am', 'are not'], answer: ['am not', '’m not', 'm not'] },
           { id: '4', image: 'L01/nia', speaker: 'Nia', before: '', after: 'you Beatriz?', answer: ['Are'] },
           { id: '5', image: 'L01/beatriz', speaker: 'Beatriz', before: 'Yes, I', after: '.', answer: ['am'] },
         ],

@@ -151,7 +151,7 @@ export function VideoPlayer({ m, onEnded }: { m?: MediaInfo; onEnded?: () => voi
   return (
     <div>
       <div className="media-frame">
-        <video ref={ref} controls playsInline preload="metadata" poster={m.poster} style={{ width: '100%', display: 'block' }}
+        <video ref={ref} controls playsInline preload="metadata" poster={m.poster} style={{ display: 'block' }}
           src={lowData && m.low ? m.low : m.url}
           onLoadedMetadata={() => { if (resumeAt && ref.current) ref.current.currentTime = resumeAt; }}
           onPlay={() => { setResumeAt(null); send('start'); }}

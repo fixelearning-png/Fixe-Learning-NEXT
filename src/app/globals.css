@@ -777,3 +777,45 @@ html.fl-fs .player .stage { max-width: 1500px; max-height: calc(100vh - 20px) !i
 /* Ecrã inteiro num monitor/TV grande: tudo um pouco maior, para se ler à distância. */
 @media (min-width: 1400px) { html.fl-fs .player .stage-body { zoom: 1.25; } }
 @media (min-width: 1900px) { html.fl-fs .player .stage-body { zoom: 1.5; } }
+
+/* ---------- revisão Plataforma.docx (17/12) ---------- */
+.say { text-decoration: none; }
+.piccap { margin: 8px 0 0; text-align: center; font-weight: 800; font-size: 1rem; color: var(--orange-text, #c45500); text-transform: uppercase; letter-spacing: .04em; }
+.gapline .who { display: block; margin-bottom: .6em; line-height: 1.2; }
+.opts.rows { grid-template-columns: 1fr; max-width: 420px; }
+.opts .opt { white-space: nowrap; }
+.opts.rows .opt { white-space: normal; }
+.repeatlabel { justify-content: center; width: 100%; }
+.repeatrow { display: flex; align-items: center; gap: 12px; justify-content: center; flex-wrap: nowrap; }
+.repeatrow .msg.me { margin: 0; font-size: clamp(1.15rem, 2.4vw, 1.6rem); }
+.mic.icononly { margin: 0; }
+.mic.icononly .micbtn { padding: 0; min-width: 0; background: none; border: 0; }
+.mic.icononly .micbtn .sticker { width: 52px; height: 52px; }
+.mevoice { display: inline-flex; align-items: center; margin-left: 8px; padding: 2px; border: 0; background: none; cursor: pointer; vertical-align: middle; opacity: .8; }
+.mevoice:hover { opacity: 1; }
+.cardpic.badgepic img { aspect-ratio: auto !important; object-fit: contain !important; background: #fff; max-height: 34vh; }
+.speakcard .media.scene + .convo.alone { margin-top: 28px; }
+.speakintro { display: flex; align-items: center; justify-content: center; min-height: 46vh; }
+.introcard { border: 0; background: none; padding: 0; cursor: pointer; width: min(560px, 92%); animation: pop .4s ease-out; }
+.introcard .cardpic { box-shadow: 0 10px 34px rgba(10, 26, 54, .16); }
+.introcard .cardpic img { max-height: none !important; width: 100%; }
+.videowrap .media-frame { width: fit-content; max-width: 100%; margin: 0 auto; overflow: hidden; background: transparent; }
+.videowrap video { display: block; width: auto; max-width: 100%; height: auto; background: transparent; }
+
+/* transições: sem «apagão» entre cartões; com a mesma fotografia, a foto fica e só entram os balões */
+@keyframes cardin { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes bubblesin { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+.cardfx.fresh > .cardbody { animation: cardin .35s ease-out; }
+.cardfx.same .convo, .cardfx.same .qa, .cardfx.same .bubbles { animation: bubblesin .3s ease-out; }
+.cardfx.same .media, .cardfx.same .cardpic { animation: none !important; }
+/* guião em rolagem no fim do diálogo */
+.rollup .split { align-items: center; }
+.rollbox { max-height: min(46vh, 380px); overflow: hidden; position: relative; padding: 8px 4px; scroll-behavior: smooth;
+  mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%); }
+.rollline { margin: 0 0 12px; padding: 8px 12px; border-radius: 12px; font-size: clamp(1.05rem, 2vw, 1.3rem); line-height: 1.35; color: var(--ink); opacity: .55; transition: opacity .3s, background .3s, color .3s; }
+.rollline b { display: block; font-size: .72em; text-transform: uppercase; letter-spacing: .04em; color: var(--orange-text, #c45500); }
+.rollline.past { opacity: .8; }
+.rollline.on { opacity: 1; background: var(--blue-soft, #eaf1ff); color: var(--navy); font-weight: 700; }
+.repeatrow .msg.me { position: relative; border-bottom-right-radius: 18px; border-bottom-left-radius: 6px; }
+.repeatrow .msg.me::after { right: auto; left: -9px; top: auto; bottom: 10px; border: 8px solid transparent; border-right-color: var(--orange); border-left: 0; }
+.rollup .solo .rollbox { width: min(560px, 100%); margin: 0 auto; }

@@ -94,7 +94,7 @@ export const lesson02: LessonSeed = {
       slug: 'pronuncia', title: 'Pronunciation', stage: 'model', slides: '12 (transcrição 51)',
       instructions_en: 'Listen and repeat.', instructions_pt: 'Ouve e repete.',
       content: { block: 'Countries and nationalities',
-        type: 'listen_repeat', audio: 'L02_A02D_Words',
+        type: 'listen_repeat', speak: true, audio: 'L02_A02D_Words',
         words: [{ label: 'Angola', cue: 0 }, { label: 'Portuguese', cue: 1 }, { label: 'Brazil', cue: 2 }],
         tip_en: 'Which part of each word is strong? Find out in the next activity.', tip_pt: 'Qual é a parte forte de cada palavra? Descobre na actividade seguinte.',
       },

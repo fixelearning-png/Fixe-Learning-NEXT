@@ -52,6 +52,12 @@ def make(lesson, key, src, fields):
         y += 142
     # retira a sombra dura semitransparente do modelo (fica cinzenta sobre fundo branco) e recorta à volta do cartão
     a = card.getchannel('A').point(lambda v: 255 if v >= 200 else 0); card.putalpha(a); card = card.crop(a.getbbox())
+    # sem a faixa vazia (pêssego) no fundo do cartão: corta-se onde acaba o branco e arredondam-se os cantos de baixo
+    cx = card.width // 2; y = card.height - 1
+    while y > card.height * .6 and (card.getpixel((cx, y))[3] < 200 or card.getpixel((cx, y))[:3] != (255, 255, 255)): y -= 1
+    card = card.crop((0, 0, card.width, y - 6))
+    rad = 26; m = Image.new('L', card.size, 0); ImageDraw.Draw(m).rounded_rectangle((0, -rad, card.width - 1, card.height - 1), rad, fill=255)
+    from PIL import ImageChops; card.putalpha(ImageChops.multiply(card.getchannel('A'), m))
     os.makedirs(os.path.join(ROOT, lesson, 'img'), exist_ok=True)
     out = {}
     for sz, width in (('lg', card.width), ('sm', card.width // 2)):

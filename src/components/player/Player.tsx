@@ -67,6 +67,8 @@ export default function Player(p: Props) {
   const answers = useRef<Record<string, unknown>>({});
   const [celebrate, setCelebrate] = useState<{ pct: number | null; block: string; next: string | null } | null>(null);
   const [stepDone, setStepDone] = useState(false);
+  // Transição de cada cartão, decidida uma vez: com a mesma fotografia do anterior, a foto fica e só entram os balões.
+  const fx = useRef<{ key: string; cls: string; img?: string }>({ key: '', cls: 'fresh' });
   const [tick, setTick] = useState(0);
   const advance = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -127,7 +129,7 @@ export default function Player(p: Props) {
     const nxt = typeof nextIdx === 'number' ? p.activities[nextIdx] : null;
     const endBlock = !a.block || !nxt || nxt.block !== a.block;
     if (endBlock) { setCelebrate({ pct: blockPct(a.block, i), block: a.block ?? a.title, next: nxt?.block ?? nxt?.title ?? null }); sfx.done(); }
-    else { setStepDone(true); sfx.correct(); }
+    else sfx.correct(); // sem ecrã ✓ entre actividades: passa logo à seguinte, com transição suave
     const sessionDone = 'Well done! You have completed this session.';
     try {
       if (a.scored) {
@@ -144,7 +146,11 @@ export default function Player(p: Props) {
       setProgress((pr) => ({ ...pr, [a.id]: { ...(pr[a.id] as any), status: 'completed' } }));
     }
     setTick((t) => t + 1);
-    if (!endBlock) advance.current = setTimeout(next, 900);
+    if (!endBlock) advance.current = setTimeout(next, 120);
+  };
+  const fxFor = (key: string, image?: string) => {
+    if (fx.current.key !== key) fx.current = { key, cls: image && image === fx.current.img ? 'same' : 'fresh', img: image };
+    return fx.current.cls;
   };
   const next = () => { if (advance.current) clearTimeout(advance.current); advance.current = null; setCelebrate(null); setStepDone(false); if (nextIdx !== null) go(nextIdx); };
   /** Percentagem do bloco: média das respostas certas das actividades do mesmo bloco. */
@@ -326,7 +332,7 @@ export default function Player(p: Props) {
                   <button className="btn orange big" onClick={next} autoFocus>Continue</button>
                 </div>)
                 : stepDone ? <div className="stepdone" role="status"><Sticker name="check" size={88} tone="ok" /></div>
-                : <CardView key={`${act.id}:${card.id}`} card={card} activityId={act.id} media={p.media} check={check} onDone={(r) => { if (curKey.current === `${act.id}:${card.id}`) onCardDone(r); }} />}
+                : <div key={`${act.id}:${card.id}`} className={`cardfx ${fxFor(`${act.id}:${card.id}`, card.image)}`}><CardView card={card} activityId={act.id} media={p.media} check={check} onDone={(r) => { if (curKey.current === `${act.id}:${card.id}`) onCardDone(r); }} /></div>}
             </div>
           </section>
         ) : (
