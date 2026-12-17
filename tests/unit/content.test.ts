@@ -56,3 +56,13 @@ test('SC01 extensão: três pares de cartões × oito perguntas', () => {
   assert.equal(c.cards.length, 6);
   for (const k of c.cards) { assert.equal(k.questions.length, 8); assert.equal(k.models.length, 8); }
 });
+
+test('grelhas de gramática: cada frase de exemplo tem áudio gravado', async () => {
+  const { hasPhrase } = await import('../../src/lib/phrases');
+  const miss: string[] = [];
+  for (const L of lessons) for (const a of L.activities as any[]) {
+    const t = a.content?.table; if (!t) continue;
+    for (const r of t.rows) for (const x of r.slice(1)) for (const s of Array.isArray(x) ? x : [x]) if (Array.isArray(x) && !hasPhrase(s)) miss.push(`${L.code} ${a.slug}: ${s}`);
+  }
+  assert.deepEqual(miss, []);
+});

@@ -340,7 +340,16 @@ function CardInner({ card, media, check, onDone }: Props) {
             {card.title && <h2 className="cardtitle" lang="en-GB">{card.title}</h2>}
             {card.big && <Say text={card.big} media={media} className="bigword"><b>{card.big}</b>{card.sub && <span>{card.sub}</span>}</Say>}
             {card.goals && <ul className="goals" lang="en-GB">{card.goals.map((g) => <li key={g}><Sticker name="check" size={30} /><Say text={g} media={media} /></li>)}</ul>}
-            {card.table && <div className="tablewrap"><table className="data big" lang="en-GB"><thead><tr>{card.table.head.map((h) => <th key={h}>{h}</th>)}</tr></thead><tbody>{card.table.rows.map((r, i) => <tr key={i}>{r.map((x, j) => <td key={j}><Say text={x} media={media}>{j === 0 ? <b>{x}</b> : <Hl t={x} />}</Say></td>)}</tr>)}</tbody></table></div>}
+            {card.table && (card.table.rows.some((r) => r.some(Array.isArray))
+              ? <div className="ggrid" lang="en-GB" style={{ ['--cols' as string]: card.table.head.length - 1 }}>
+                  {card.table.head.map((h, j) => <div key={`h${j}`} className={`gh ${j === 0 ? 'gcorner' : ''}`}>{h}</div>)}
+                  {card.table.rows.map((r, i) => r.map((x, j) => j === 0
+                    ? <div key={`${i}-${j}`} className="gsubj">{x as string}</div>
+                    : <div key={`${i}-${j}`} className="gcell" data-col={card.table!.head[j]}>
+                        {(Array.isArray(x) ? x : [x]).map((t) => <Say key={t} text={t} media={media} className="gex"><Hl t={t} /></Say>)}
+                      </div>))}
+                </div>
+              : <div className="tablewrap"><table className="data big" lang="en-GB"><thead><tr>{card.table.head.map((h) => <th key={h}>{h}</th>)}</tr></thead><tbody>{card.table.rows.map((r, i) => <tr key={i}>{r.map((x, j) => <td key={j}><Say text={x as string} media={media}>{j === 0 ? <b>{x as string}</b> : <Hl t={x as string} />}</Say></td>)}</tr>)}</tbody></table></div>)}
             {card.rows && <div className="rule" lang="en-GB">{card.rows.map((r) => {
               const [a, b] = r.split(' → ');
               return <div key={r} className="rulepair">
@@ -464,12 +473,12 @@ function CardInner({ card, media, check, onDone }: Props) {
 
 /** Destaca o sujeito (a azul) e o verbo (a laranja): «The car is…» → «It’s…» mostra o padrão sem explicação. */
 function Hl({ t }: { t: string }) {
-  const re = /(\b(?:am|are|is|isn’t|aren’t|isn't|aren't)\b|’m not|’m|’re|’s|'m|'re|'s)/;
+  const re = /(\b(?:am|are|is|isn’t|aren’t|isn't|aren't)\b|’m not|’m|’re|’s|'m|'re|'s)/i; // também «Am / Are / Is» no início das perguntas
   const m = re.exec(t);
   if (!m) return <>{t}</>;
   const subj = t.slice(0, m.index).trim();
   const rest = t.slice(m.index);
-  const parts = rest.split(new RegExp(re.source, 'g'));
+  const parts = rest.split(new RegExp(re.source, 'gi'));
   const lead = t.slice(0, m.index).match(/^\s*/)?.[0] ?? '';
   return <>{lead}{subj && <mark className="subj">{subj}</mark>}{t.slice(0, m.index).endsWith(' ') ? ' ' : ''}{parts.map((p, i) => (i % 2 ? <mark key={i} className="verb">{p}</mark> : <span key={i}>{p}</span>))}</>;
 }

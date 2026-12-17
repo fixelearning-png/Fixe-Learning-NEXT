@@ -193,9 +193,9 @@ export const lesson02: LessonSeed = {
         table: {
           head: ['', 'Positive', 'Negative', 'Question', 'Short answers'],
           rows: [
-            ['I', 'I’m', 'I’m not', 'Am I …?', 'Yes, I am. / No, I’m not.'],
-            ['you', 'You’re', 'You aren’t', 'Are you …?', 'Yes, I am. / No, I’m not.'],
-            ['he / she / it', 'He’s', 'He isn’t', 'Is he …?', 'Yes, he is. / No, he isn’t.'],
+            ['I', ['I’m from Angola.', 'I’m Angolan.'], ['I’m not from Brazil.', 'I’m not Portuguese.'], ['Am I in Class Two?', 'Am I in Class One?'], ['Yes, you are.', 'No, you aren’t.']],
+            ['you', ['You’re from Portugal.', 'You’re Portuguese.'], ['You aren’t from Angola.', 'You aren’t Brazilian.'], ['Are you from Brazil?', 'Are you Angolan?'], ['Yes, I am.', 'No, I’m not.']],
+            ['he / she / it', ['He’s from Angola.', 'She’s from Brazil.'], ['He isn’t from Portugal.', 'She isn’t Portuguese.'], ['Is he from Angola?', 'Is it from China?'], ['Yes, he is.', 'No, she isn’t.']],
           ],
         },
         example: [{ s: 'Teacher Carlos', t: 'Is Alex from Brazil?' }, { s: 'Mia', t: 'No, he isn’t. He’s from Angola.' }],

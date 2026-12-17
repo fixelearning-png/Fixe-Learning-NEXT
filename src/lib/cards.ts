@@ -24,7 +24,7 @@ export type Card = {
   image?: string;
   card?: { title: string; lines: string[] };
   goals?: string[];
-  rows?: string[]; note?: string; pics?: string[]; table?: { head: string[]; rows: string[][] };
+  rows?: string[]; note?: string; pics?: string[]; table?: { head: string[]; rows: (string | string[])[][] };
   passage?: { image?: string; lines: string[] }[];
   bubbles?: Bubble[]; // contexto (falas) mostrado por cima da pergunta
   progressive?: boolean; // diálogo: as falas aparecem enquanto o áudio toca
@@ -135,6 +135,7 @@ export function buildCards(act: { slug: string; content: ActivityContent; title?
         image: it.image ?? (i === 0 || c.feedbackOnly ? c.image : undefined) ?? c.image, audio: it.audio ?? c.audio, cue: it.cue,
         passage: c.passage,
         options: it.options.map((label: string) => ({ label, image: it.optionImages?.[label] })), answer: it.answer, model: it.model, task: it.task, explain: it.explain, explain_pt: it.explain_pt,
+        after: it.after, // depois de responder: o áudio da resposta (ex.: «Ten cars. Ten cars.»)
       }));
       break;
     case 'gapfill':

@@ -867,5 +867,63 @@
     "duration": 3.0,
     "method": "elevenlabs-assembled",
     "ok": true
+  },
+  "L01_HowMany": {
+    "file": "Final_Lesson_01/05_Media/Audio/HowMany.mp3",
+    "cues": [
+      {
+        "start": 0.35,
+        "end": 1.22,
+        "text": "Narrator: One bag."
+      },
+      {
+        "start": 2.12,
+        "end": 3.49,
+        "text": "Narrator: Two computers."
+      },
+      {
+        "start": 4.39,
+        "end": 5.62,
+        "text": "Narrator: Three phones."
+      },
+      {
+        "start": 6.52,
+        "end": 7.95,
+        "text": "Narrator: Four apples."
+      },
+      {
+        "start": 8.85,
+        "end": 10.11,
+        "text": "Narrator: Five books."
+      },
+      {
+        "start": 11.01,
+        "end": 12.36,
+        "text": "Narrator: Six chairs."
+      },
+      {
+        "start": 13.26,
+        "end": 14.56,
+        "text": "Narrator: Seven pens."
+      },
+      {
+        "start": 15.46,
+        "end": 16.62,
+        "text": "Narrator: Eight cups."
+      },
+      {
+        "start": 17.52,
+        "end": 18.93,
+        "text": "Narrator: Nine bananas."
+      },
+      {
+        "start": 19.83,
+        "end": 21.03,
+        "text": "Narrator: Ten cars."
+      }
+    ],
+    "duration": 21.58,
+    "method": "elevenlabs-assembled",
+    "ok": true
   }
 }

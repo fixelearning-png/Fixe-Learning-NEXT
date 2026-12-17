@@ -112,6 +112,25 @@ export const lesson01: LessonSeed = {
       },
     },
     {
+      slug: 'quantos', title: 'How many?', stage: 'practice', slides: '16',
+      instructions_en: 'Count and tap the number.', instructions_pt: 'Conta e toca no número.',
+      content: { block: 'Numbers 0–10',
+        type: 'choice',
+        items: [
+          { id: 'hm-car', prompt: 'How many?', image: 'L01/howmany_car', options: ['2', '3', '4', '10'], answer: '10', after: { audio: 'L01_HowMany', cue: 9 }, model: '10 cars' },
+          { id: 'hm-phone', prompt: 'How many?', image: 'L01/howmany_phone', options: ['1', '2', '3', '6'], answer: '3', after: { audio: 'L01_HowMany', cue: 2 }, model: '3 phones' },
+          { id: 'hm-computer', prompt: 'How many?', image: 'L01/howmany_computer', options: ['2', '3', '5', '6'], answer: '2', after: { audio: 'L01_HowMany', cue: 1 }, model: '2 computers' },
+          { id: 'hm-banana', prompt: 'How many?', image: 'L01/howmany_banana', options: ['5', '7', '9', '10'], answer: '9', after: { audio: 'L01_HowMany', cue: 8 }, model: '9 bananas' },
+          { id: 'hm-bag', prompt: 'How many?', image: 'L01/howmany_bag', options: ['1', '4', '7', '8'], answer: '1', after: { audio: 'L01_HowMany', cue: 0 }, model: '1 bag' },
+          { id: 'hm-apple', prompt: 'How many?', image: 'L01/howmany_apple', options: ['3', '4', '6', '9'], answer: '4', after: { audio: 'L01_HowMany', cue: 3 }, model: '4 apples' },
+          { id: 'hm-chair', prompt: 'How many?', image: 'L01/howmany_chair', options: ['4', '6', '8', '9'], answer: '6', after: { audio: 'L01_HowMany', cue: 5 }, model: '6 chairs' },
+          { id: 'hm-cup', prompt: 'How many?', image: 'L01/howmany_cup', options: ['6', '7', '8', '10'], answer: '8', after: { audio: 'L01_HowMany', cue: 7 }, model: '8 cups' },
+          { id: 'hm-book', prompt: 'How many?', image: 'L01/howmany_book', options: ['2', '5', '6', '7'], answer: '5', after: { audio: 'L01_HowMany', cue: 4 }, model: '5 books' },
+          { id: 'hm-pen', prompt: 'How many?', image: 'L01/howmany_pen', options: ['1', '5', '7', '9'], answer: '7', after: { audio: 'L01_HowMany', cue: 6 }, model: '7 pens' },
+        ],
+      },
+    },
+    {
       slug: 'ditado', title: 'Listen and write', stage: 'practice', slides: '17',
       instructions_en: 'Listen and write the number.', instructions_pt: 'Ouve e escreve o número.',
       content: { block: 'Numbers 0–10',
@@ -146,7 +165,7 @@ export const lesson01: LessonSeed = {
           { id: '2', before: 'What’s', after: 'name?', answer: ['your'] },
           { id: '3', before: '', after: 'you in Class Two?', answer: ['Are'] },
           { id: '4', before: 'Yes, I', after: '.', answer: ['am'] },
-          { id: '5', before: 'You', after: 'in Class One.', answer: ['’re', 're'] },
+          { id: '5', before: 'You', after: 'in Class One.', options: ['I’m', 'your', 'am', '’re'], answer: ['’re', 're'] }, // sem «Are»: «You are» também estaria certo
         ],
       },
     },
@@ -155,7 +174,14 @@ export const lesson01: LessonSeed = {
       instructions_en: 'Negative and questions.', instructions_pt: 'Negativa e perguntas.',
       content: { block: 'Grammar: I’m · You’re',
         type: 'grammar',
-        table: { head: ['', 'Positive', 'Negative', 'Question', 'Short answers'], rows: [['I', 'I’m', 'I’m not', 'Am I …?', 'Yes, I am. / No, I’m not.'], ['you', 'You’re', 'You aren’t', 'Are you …?', 'Yes, I am. / No, I’m not.']] },
+        // Grelha: dois exemplos por regra; cada frase toca quando o aluno lhe toca.
+        table: {
+          head: ['', 'Positive', 'Negative', 'Question', 'Short answers'],
+          rows: [
+            ['I', ['I’m Alex.', 'I’m in Class Two.'], ['I’m not Mia.', 'I’m not in Class One.'], ['Am I in Class Two?', 'Am I your teacher?'], ['Yes, you are.', 'No, you aren’t.']],
+            ['you', ['You’re Mia.', 'You’re in Class Two.'], ['You aren’t Alex.', 'You aren’t in Class One.'], ['Are you Alex?', 'Are you in Class Two?'], ['Yes, I am.', 'No, I’m not.']],
+          ],
+        },
         example: [{ s: 'Mia', t: 'Are you in Class One, Alex?' }, { s: 'Alex', t: 'No, I’m not. I’m in Class Two.' }],
         rule: 'Negative = am / are + not. Question = verb first: Are you …?',
       },

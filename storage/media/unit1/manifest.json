@@ -1,2589 +1,2773 @@
 {
- "images": [
-  {
-   "lesson": "L01",
-   "key": "cover",
-   "source": "L01 deck ppt/media/image-1-1.jpg",
-   "source_md5": "950d4ff20d303b08e0f683de432cdbd8",
-   "sm": {
-    "path": "L01/img/cover.sm.webp",
-    "bytes": 25596,
-    "width": 640,
-    "height": 360
-   },
-   "lg": {
-    "path": "L01/img/cover.lg.webp",
-    "bytes": 82076,
-    "width": 1280,
-    "height": 720
-   }
-  },
-  {
-   "lesson": "L01",
-   "key": "alex",
-   "source": "L01 deck ppt/media/image-2-3.jpg",
-   "source_md5": "899885f6099c4a352eb7852700252df3",
-   "sm": {
-    "path": "L01/img/alex.sm.webp",
-    "bytes": 11074,
-    "width": 288,
-    "height": 360
-   },
-   "lg": {
-    "path": "L01/img/alex.lg.webp",
-    "bytes": 11074,
-    "width": 288,
-    "height": 360
-   }
-  },
-  {
-   "lesson": "L01",
-   "key": "mia",
-   "source": "L01 deck ppt/media/image-3-3.jpg",
-   "source_md5": "61ea6decdc4359ea3ab68c53c0cfcaed",
-   "sm": {
-    "path": "L01/img/mia.sm.webp",
-    "bytes": 8264,
-    "width": 253,
-    "height": 316
-   },
-   "lg": {
-    "path": "L01/img/mia.lg.webp",
-    "bytes": 8264,
-    "width": 253,
-    "height": 316
-   }
-  },
-  {
-   "lesson": "L01",
-   "key": "teacher_carlos",
-   "source": "L01 deck ppt/media/image-4-3.jpg",
-   "source_md5": "80fb184f1a539f19e2ef303e7a88e0e2",
-   "sm": {
-    "path": "L01/img/teacher_carlos.sm.webp",
-    "bytes": 18412,
-    "width": 640,
-    "height": 800
-   },
-   "lg": {
-    "path": "L01/img/teacher_carlos.lg.webp",
-    "bytes": 29310,
-    "width": 800,
-    "height": 1000
-   }
-  },
-  {
-   "lesson": "L01",
-   "key": "hello_circle",
-   "source": "L01 deck ppt/media/image-5-3.jpg",
-   "source_md5": "540fcfcdb0da63706206240241d8c101",
-   "sm": {
-    "path": "L01/img/hello_circle.sm.webp",
-    "bytes": 24336,
-    "width": 640,
-    "height": 424
-   },
-   "lg": {
-    "path": "L01/img/hello_circle.lg.webp",
-    "bytes": 30756,
-    "width": 760,
-    "height": 504
-   }
-  },
-  {
-   "lesson": "L01",
-   "key": "video1_poster",
-   "source": "L01 deck ppt/media/image-6-5.png",
-   "source_md5": "0a957603a8a7e3c92d98f7e8a8e90ce7",
-   "sm": {
-    "path": "L01/img/video1_poster.sm.webp",
-    "bytes": 28244,
-    "width": 640,
-    "height": 360
-   },
-   "lg": {
-    "path": "L01/img/video1_poster.lg.webp",
-    "bytes": 74440,
-    "width": 1280,
-    "height": 720
-   }
-  },
-  {
-   "lesson": "L01",
-   "key": "scene_door",
-   "source": "L01 deck ppt/media/image-6-6.jpg",
-   "source_md5": "9bac324496b807bd26372b861ca8d7e3",
-   "sm": {
-    "path": "L01/img/scene_door.sm.webp",
-    "bytes": 15614,
-    "width": 640,
-    "height": 360
-   },
-   "lg": {
-    "path": "L01/img/scene_door.lg.webp",
-    "bytes": 35952,
-    "width": 1280,
-    "height": 720
-   }
-  },
-  {
-   "lesson": "L01",
-   "key": "scene_reception",
-   "source": "L01 deck ppt/media/image-6-7.jpg",
-   "source_md5": "726f7536522952dceaf3e4a517db57bf",
-   "sm": {
-    "path": "L01/img/scene_reception.sm.webp",
-    "bytes": 17700,
-    "width": 640,
-    "height": 360
-   },
-   "lg": {
-    "path": "L01/img/scene_reception.lg.webp",
-    "bytes": 41130,
-    "width": 1280,
-    "height": 720
-   }
-  },
-  {
-   "lesson": "L01",
-   "key": "scene_corridor",
-   "source": "L01 deck ppt/media/image-6-8.jpg",
-   "source_md5": "1b562ea069dd219fb75f3173c217f158",
-   "sm": {
-    "path": "L01/img/scene_corridor.sm.webp",
-    "bytes": 14402,
-    "width": 640,
-    "height": 360
-   },
-   "lg": {
-    "path": "L01/img/scene_corridor.lg.webp",
-    "bytes": 30282,
-    "width": 1280,
-    "height": 720
-   }
-  },
-  {
-   "lesson": "L01",
-   "key": "video2_poster",
-   "source": "L01 deck ppt/media/image-7-5.png",
-   "source_md5": "14d948caef3754710b87cca0ce9717a3",
-   "sm": {
-    "path": "L01/img/video2_poster.sm.webp",
-    "bytes": 13516,
-    "width": 640,
-    "height": 360
-   },
-   "lg": {
-    "path": "L01/img/video2_poster.lg.webp",
-    "bytes": 29310,
-    "width": 1280,
-    "height": 720
-   }
-  },
-  {
-   "lesson": "L01",
-   "key": "secret_name",
-   "source": "L01 deck ppt/media/image-8-3.jpg",
-   "source_md5": "627eab14d025addfd9b8a7449bee7266",
-   "sm": {
-    "path": "L01/img/secret_name.sm.webp",
-    "bytes": 27344,
-    "width": 640,
-    "height": 424
-   },
-   "lg": {
-    "path": "L01/img/secret_name.lg.webp",
-    "bytes": 34572,
-    "width": 760,
-    "height": 504
-   }
-  },
-  {
-   "lesson": "L01",
-   "key": "nia",
-   "source": "L01 deck ppt/media/image-9-3.jpg",
-   "source_md5": "aa3068adf3b7159edc8379ff876014af",
-   "sm": {
-    "path": "L01/img/nia.sm.webp",
-    "bytes": 10020,
-    "width": 265,
-    "height": 331
-   },
-   "lg": {
-    "path": "L01/img/nia.lg.webp",
-    "bytes": 10020,
-    "width": 265,
-    "height": 331
-   }
-  },
-  {
-   "lesson": "L01",
-   "key": "nia_alex_reception",
-   "source": "L01 deck ppt/media/image-13-6.jpg",
-   "source_md5": "f415f63e300ee816a05fb4e1905d3707",
-   "sm": {
-    "path": "L01/img/nia_alex_reception.sm.webp",
-    "bytes": 25524,
-    "width": 640,
-    "height": 427
-   },
-   "lg": {
-    "path": "L01/img/nia_alex_reception.lg.webp",
-    "bytes": 31176,
-    "width": 750,
-    "height": 500
-   }
-  },
-  {
-   "lesson": "L01",
-   "key": "alex_mia_corridor",
-   "source": "L01 deck ppt/media/image-15-3.jpg",
-   "source_md5": "8409ab3efd0ab6134d8800d32b40ebc1",
-   "sm": {
-    "path": "L01/img/alex_mia_corridor.sm.webp",
-    "bytes": 27810,
-    "width": 640,
-    "height": 427
-   },
-   "lg": {
-    "path": "L01/img/alex_mia_corridor.lg.webp",
-    "bytes": 35476,
-    "width": 750,
-    "height": 500
-   }
-  },
-  {
-   "lesson": "L01",
-   "key": "carlos_badge",
-   "source": "L01 deck ppt/media/image-18-3.jpg",
-   "source_md5": "1d109637f7575db6010346e3cac1491a",
-   "sm": {
-    "path": "L01/img/carlos_badge.sm.webp",
-    "bytes": 12468,
-    "width": 640,
-    "height": 427
-   },
-   "lg": {
-    "path": "L01/img/carlos_badge.lg.webp",
-    "bytes": 29942,
-    "width": 1280,
-    "height": 853
-   }
-  },
-  {
-   "lesson": "L01",
-   "key": "mia_badge",
-   "source": "L01 deck ppt/media/image-24-3.jpg",
-   "source_md5": "5a8e79d755fd9d4a6f6fa328c0fcac4a",
-   "sm": {
-    "path": "L01/img/mia_badge.sm.webp",
-    "bytes": 23136,
-    "width": 640,
-    "height": 360
-   },
-   "lg": {
-    "path": "L01/img/mia_badge.lg.webp",
-    "bytes": 65276,
-    "width": 1280,
-    "height": 720
-   }
-  },
-  {
-   "lesson": "L01",
-   "key": "classroom_door",
-   "source": "L01 deck ppt/media/image-25-3.jpg",
-   "source_md5": "b0e94705e3c98f5cbafb624a32d396a8",
-   "sm": {
-    "path": "L01/img/classroom_door.sm.webp",
-    "bytes": 28520,
-    "width": 640,
-    "height": 427
-   },
-   "lg": {
-    "path": "L01/img/classroom_door.lg.webp",
-    "bytes": 35444,
-    "width": 750,
-    "height": 500
-   }
-  },
-  {
-   "lesson": "L01",
-   "key": "welcome_desk",
-   "source": "L01 deck ppt/media/image-26-3.jpg",
-   "source_md5": "f415f63e300ee816a05fb4e1905d3707",
-   "sm": {
-    "path": "L01/img/welcome_desk.sm.webp",
-    "bytes": 25524,
-    "width": 640,
-    "height": 427
-   },
-   "lg": {
-    "path": "L01/img/welcome_desk.lg.webp",
-    "bytes": 31176,
-    "width": 750,
-    "height": 500
-   }
-  },
-  {
-   "lesson": "L01",
-   "key": "beatriz",
-   "source": "L01 deck ppt/media/image-27-3.jpg",
-   "source_md5": "5055b593f4d54ccbaab6497880d61ee5",
-   "sm": {
-    "path": "L01/img/beatriz.sm.webp",
-    "bytes": 5122,
-    "width": 196,
-    "height": 246
-   },
-   "lg": {
-    "path": "L01/img/beatriz.lg.webp",
-    "bytes": 5122,
-    "width": 196,
-    "height": 246
-   }
-  },
-  {
-   "lesson": "L01",
-   "key": "mateus",
-   "source": "L01 deck ppt/media/image-28-3.jpg",
-   "source_md5": "dd81d7d05c401decc5962f8927b4b765",
-   "sm": {
-    "path": "L01/img/mateus.sm.webp",
-    "bytes": 3472,
-    "width": 178,
-    "height": 223
-   },
-   "lg": {
-    "path": "L01/img/mateus.lg.webp",
-    "bytes": 3472,
-    "width": 178,
-    "height": 223
-   }
-  },
-  {
-   "lesson": "L01",
-   "key": "beatriz_mateus",
-   "source": "L01 deck ppt/media/image-29-3.jpg",
-   "source_md5": "8d8ff3a93483cb48ee575c363f8451af",
-   "sm": {
-    "path": "L01/img/beatriz_mateus.sm.webp",
-    "bytes": 30566,
-    "width": 640,
-    "height": 424
-   },
-   "lg": {
-    "path": "L01/img/beatriz_mateus.lg.webp",
-    "bytes": 39352,
-    "width": 760,
-    "height": 504
-   }
-  },
-  {
-   "lesson": "L01",
-   "key": "nia_mateus",
-   "source": "L01 deck ppt/media/image-30-3.jpg",
-   "source_md5": "bea601d63540654184dae5f56fb69dc0",
-   "sm": {
-    "path": "L01/img/nia_mateus.sm.webp",
-    "bytes": 20722,
-    "width": 640,
-    "height": 424
-   },
-   "lg": {
-    "path": "L01/img/nia_mateus.lg.webp",
-    "bytes": 26216,
-    "width": 760,
-    "height": 504
-   }
-  },
-  {
-   "lesson": "L01",
-   "key": "your_turn",
-   "source": "L01 deck ppt/media/image-31-3.jpg",
-   "source_md5": "594b66489bb67b2ddfabebf6f3735c37",
-   "sm": {
-    "path": "L01/img/your_turn.sm.webp",
-    "bytes": 26716,
-    "width": 640,
-    "height": 427
-   },
-   "lg": {
-    "path": "L01/img/your_turn.lg.webp",
-    "bytes": 33886,
-    "width": 750,
-    "height": 500
-   }
-  },
-  {
-   "lesson": "L01",
-   "key": "blank_badge",
-   "source": "L01 deck ppt/media/image-31-4.jpg",
-   "source_md5": "e8494fc307c1179c943c44354d19f5b5",
-   "sm": {
-    "path": "L01/img/blank_badge.sm.webp",
-    "bytes": 10446,
-    "width": 640,
-    "height": 427
-   },
-   "lg": {
-    "path": "L01/img/blank_badge.lg.webp",
-    "bytes": 26312,
-    "width": 1280,
-    "height": 853
-   }
-  },
-  {
-   "lesson": "L01",
-   "key": "after_class",
-   "source": "L01 deck ppt/media/image-37-3.jpg",
-   "source_md5": "fa181527a4064a88460517105e0ec4a0",
-   "sm": {
-    "path": "L01/img/after_class.sm.webp",
-    "bytes": 24204,
-    "width": 640,
-    "height": 427
-   },
-   "lg": {
-    "path": "L01/img/after_class.lg.webp",
-    "bytes": 29862,
-    "width": 750,
-    "height": 500
-   }
-  },
-  {
-   "lesson": "L01",
-   "key": "is_this_my_class",
-   "source": "L01 deck ppt/media/image-45-3.jpg",
-   "source_md5": "328efcdd95290e9387bc30ba0da004aa",
-   "sm": {
-    "path": "L01/img/is_this_my_class.sm.webp",
-    "bytes": 26734,
-    "width": 640,
-    "height": 427
-   },
-   "lg": {
-    "path": "L01/img/is_this_my_class.lg.webp",
-    "bytes": 33774,
-    "width": 750,
-    "height": 500
-   }
-  },
-  {
-   "lesson": "L01",
-   "key": "in_the_classroom",
-   "source": "L01 deck ppt/media/image-46-3.jpg",
-   "source_md5": "dbb3883d4065e46a74a14db5ab669768",
-   "sm": {
-    "path": "L01/img/in_the_classroom.sm.webp",
-    "bytes": 26488,
-    "width": 640,
-    "height": 427
-   },
-   "lg": {
-    "path": "L01/img/in_the_classroom.lg.webp",
-    "bytes": 34376,
-    "width": 750,
-    "height": 500
-   }
-  },
-  {
-   "lesson": "L02",
-   "key": "cover",
-   "source": "L02 deck ppt/media/image-1-1.jpg",
-   "source_md5": "950d4ff20d303b08e0f683de432cdbd8",
-   "sm": {
-    "path": "L02/img/cover.sm.webp",
-    "bytes": 25596,
-    "width": 640,
-    "height": 360
-   },
-   "lg": {
-    "path": "L02/img/cover.lg.webp",
-    "bytes": 82076,
-    "width": 1280,
-    "height": 720
-   }
-  },
-  {
-   "lesson": "L02",
-   "key": "classroom_two",
-   "source": "L02 deck ppt/media/image-2-3.jpg",
-   "source_md5": "49587557829cf2ab692b590aef3262f2",
-   "sm": {
-    "path": "L02/img/classroom_two.sm.webp",
-    "bytes": 33646,
-    "width": 640,
-    "height": 360
-   },
-   "lg": {
-    "path": "L02/img/classroom_two.lg.webp",
-    "bytes": 86616,
-    "width": 1280,
-    "height": 720
-   }
-  },
-  {
-   "lesson": "L02",
-   "key": "alex_mia_scene",
-   "source": "L02 deck ppt/media/image-3-3.jpg",
-   "source_md5": "9b0986b395a5acd128a9d30cac89e9db",
-   "sm": {
-    "path": "L02/img/alex_mia_scene.sm.webp",
-    "bytes": 15860,
-    "width": 640,
-    "height": 360
-   },
-   "lg": {
-    "path": "L02/img/alex_mia_scene.lg.webp",
-    "bytes": 38980,
-    "width": 1280,
-    "height": 720
-   }
-  },
-  {
-   "lesson": "L02",
-   "key": "video_poster",
-   "source": "L02 deck ppt/media/image-4-5.png",
-   "source_md5": "2e4c31e68ddee83cd3bae8b5c4b7df31",
-   "sm": {
-    "path": "L02/img/video_poster.sm.webp",
-    "bytes": 25068,
-    "width": 640,
-    "height": 360
-   },
-   "lg": {
-    "path": "L02/img/video_poster.lg.webp",
-    "bytes": 58050,
-    "width": 1280,
-    "height": 720
-   }
-  },
-  {
-   "lesson": "L02",
-   "key": "city_angola",
-   "source": "L02 deck ppt/media/image-6-3.jpg",
-   "source_md5": "4579ef0c3d2d73a78551174f91c52bac",
-   "sm": {
-    "path": "L02/img/city_angola.sm.webp",
-    "bytes": 20184,
-    "width": 640,
-    "height": 139
-   },
-   "lg": {
-    "path": "L02/img/city_angola.lg.webp",
-    "bytes": 71582,
-    "width": 1280,
-    "height": 278
-   }
-  },
-  {
-   "lesson": "L02",
-   "key": "city_portugal",
-   "source": "L02 deck ppt/media/image-7-3.jpg",
-   "source_md5": "703651d79d6d7219d0d8316ed8c5a96c",
-   "sm": {
-    "path": "L02/img/city_portugal.sm.webp",
-    "bytes": 14910,
-    "width": 640,
-    "height": 137
-   },
-   "lg": {
-    "path": "L02/img/city_portugal.lg.webp",
-    "bytes": 49030,
-    "width": 1280,
-    "height": 273
-   }
-  },
-  {
-   "lesson": "L02",
-   "key": "city_mozambique",
-   "source": "L02 deck ppt/media/image-8-3.jpg",
-   "source_md5": "2cb57edbe77ca77cad07a1d0923d0fb8",
-   "sm": {
-    "path": "L02/img/city_mozambique.sm.webp",
-    "bytes": 21118,
-    "width": 640,
-    "height": 139
-   },
-   "lg": {
-    "path": "L02/img/city_mozambique.lg.webp",
-    "bytes": 72394,
-    "width": 1280,
-    "height": 278
-   }
-  },
-  {
-   "lesson": "L02",
-   "key": "city_cape_verde",
-   "source": "L02 deck ppt/media/image-9-3.jpg",
-   "source_md5": "9ad4ab74dd2aa4218e6aeda48713700c",
-   "sm": {
-    "path": "L02/img/city_cape_verde.sm.webp",
-    "bytes": 26214,
-    "width": 640,
-    "height": 139
-   },
-   "lg": {
-    "path": "L02/img/city_cape_verde.lg.webp",
-    "bytes": 87956,
-    "width": 1280,
-    "height": 278
-   }
-  },
-  {
-   "lesson": "L02",
-   "key": "city_brazil",
-   "source": "L02 deck ppt/media/image-10-3.jpg",
-   "source_md5": "ff32e041b9e661d67f2a701e06532c5d",
-   "sm": {
-    "path": "L02/img/city_brazil.sm.webp",
-    "bytes": 19832,
-    "width": 640,
-    "height": 137
-   },
-   "lg": {
-    "path": "L02/img/city_brazil.lg.webp",
-    "bytes": 66320,
-    "width": 1280,
-    "height": 273
-   }
-  },
-  {
-   "lesson": "L02",
-   "key": "flag_angola",
-   "source": "L02 deck ppt/media/image-16-3.png",
-   "source_md5": "2217314b54a0aa9405fbf0408dbd9212",
-   "sm": {
-    "path": "L02/img/flag_angola.sm.webp",
-    "bytes": 5546,
-    "width": 640,
-    "height": 427
-   },
-   "lg": {
-    "path": "L02/img/flag_angola.lg.webp",
-    "bytes": 5546,
-    "width": 640,
-    "height": 427
-   }
-  },
-  {
-   "lesson": "L02",
-   "key": "flag_portugal",
-   "source": "L02 deck ppt/media/image-16-4.png",
-   "source_md5": "af337a5266c4d2a86a6d1979cfe71b78",
-   "sm": {
-    "path": "L02/img/flag_portugal.sm.webp",
-    "bytes": 11646,
-    "width": 640,
-    "height": 427
-   },
-   "lg": {
-    "path": "L02/img/flag_portugal.lg.webp",
-    "bytes": 11646,
-    "width": 640,
-    "height": 427
-   }
-  },
-  {
-   "lesson": "L02",
-   "key": "flag_mozambique",
-   "source": "L02 deck ppt/media/image-16-5.png",
-   "source_md5": "ad4fea9cf0bd0c421583f653e16e18ee",
-   "sm": {
-    "path": "L02/img/flag_mozambique.sm.webp",
-    "bytes": 6622,
-    "width": 640,
-    "height": 427
-   },
-   "lg": {
-    "path": "L02/img/flag_mozambique.lg.webp",
-    "bytes": 6622,
-    "width": 640,
-    "height": 427
-   }
-  },
-  {
-   "lesson": "L02",
-   "key": "flag_cape_verde",
-   "source": "L02 deck ppt/media/image-16-6.png",
-   "source_md5": "9ab36d493f764425e71b8d1dab3419f2",
-   "sm": {
-    "path": "L02/img/flag_cape_verde.sm.webp",
-    "bytes": 3942,
-    "width": 640,
-    "height": 376
-   },
-   "lg": {
-    "path": "L02/img/flag_cape_verde.lg.webp",
-    "bytes": 3942,
-    "width": 640,
-    "height": 376
-   }
-  },
-  {
-   "lesson": "L02",
-   "key": "flag_brazil",
-   "source": "L02 deck ppt/media/image-16-7.png",
-   "source_md5": "e289ceb7140bf9dfdcebe9d88a4ab2d8",
-   "sm": {
-    "path": "L02/img/flag_brazil.sm.webp",
-    "bytes": 9398,
-    "width": 640,
-    "height": 448
-   },
-   "lg": {
-    "path": "L02/img/flag_brazil.lg.webp",
-    "bytes": 9398,
-    "width": 640,
-    "height": 448
-   }
-  },
-  {
-   "lesson": "L02",
-   "key": "alex_mia_crop",
-   "source": "L02 deck ppt/media/image-14-3.jpg",
-   "source_md5": "130e7390031f378c6b47b525fcd493f9",
-   "sm": {
-    "path": "L02/img/alex_mia_crop.sm.webp",
-    "bytes": 25824,
-    "width": 640,
-    "height": 508
-   },
-   "lg": {
-    "path": "L02/img/alex_mia_crop.lg.webp",
-    "bytes": 54100,
-    "width": 1280,
-    "height": 1016
-   }
-  },
-  {
-   "lesson": "L02",
-   "key": "frame_alex",
-   "source": "L02 deck ppt/media/image-19-3.jpg",
-   "source_md5": "bcaecc37645b5cf94a7afc38da5856ed",
-   "sm": {
-    "path": "L02/img/frame_alex.sm.webp",
-    "bytes": 12082,
-    "width": 640,
-    "height": 480
-   },
-   "lg": {
-    "path": "L02/img/frame_alex.lg.webp",
-    "bytes": 26778,
-    "width": 1200,
-    "height": 900
-   }
-  },
-  {
-   "lesson": "L02",
-   "key": "frame_mia",
-   "source": "L02 deck ppt/media/image-20-3.jpg",
-   "source_md5": "499452c5afce208650eb3f353e358c8e",
-   "sm": {
-    "path": "L02/img/frame_mia.sm.webp",
-    "bytes": 12250,
-    "width": 640,
-    "height": 480
-   },
-   "lg": {
-    "path": "L02/img/frame_mia.lg.webp",
-    "bytes": 26222,
-    "width": 1200,
-    "height": 900
-   }
-  },
-  {
-   "lesson": "L02",
-   "key": "car",
-   "source": "L02 deck ppt/media/image-21-3.jpg",
-   "source_md5": "c716261e6e742dc2256bae7b3815eafa",
-   "sm": {
-    "path": "L02/img/car.sm.webp",
-    "bytes": 20964,
-    "width": 640,
-    "height": 480
-   },
-   "lg": {
-    "path": "L02/img/car.lg.webp",
-    "bytes": 53306,
-    "width": 1200,
-    "height": 900
-   }
-  },
-  {
-   "lesson": "L02",
-   "key": "flag_china",
-   "source": "L02 deck ppt/media/image-21-4.png",
-   "source_md5": "8da4a47d9a0a052c04584db43f72ab98",
-   "sm": {
-    "path": "L02/img/flag_china.sm.webp",
-    "bytes": 3374,
-    "width": 640,
-    "height": 427
-   },
-   "lg": {
-    "path": "L02/img/flag_china.lg.webp",
-    "bytes": 3374,
-    "width": 640,
-    "height": 427
-   }
-  },
-  {
-   "lesson": "L02",
-   "key": "frame_woman_brazil",
-   "source": "L02 deck ppt/media/image-35-4.jpg",
-   "source_md5": "75c6c5aa0cd3500cfe230b34c8603e70",
-   "sm": {
-    "path": "L02/img/frame_woman_brazil.sm.webp",
-    "bytes": 16066,
-    "width": 640,
-    "height": 480
-   },
-   "lg": {
-    "path": "L02/img/frame_woman_brazil.lg.webp",
-    "bytes": 33840,
-    "width": 1200,
-    "height": 900
-   }
-  },
-  {
-   "lesson": "L02",
-   "key": "frame_man_mozambique",
-   "source": "L02 deck ppt/media/image-35-5.jpg",
-   "source_md5": "b22cfd078fb514f41d5893d6753f08e0",
-   "sm": {
-    "path": "L02/img/frame_man_mozambique.sm.webp",
-    "bytes": 14874,
-    "width": 640,
-    "height": 480
-   },
-   "lg": {
-    "path": "L02/img/frame_man_mozambique.lg.webp",
-    "bytes": 30594,
-    "width": 1200,
-    "height": 900
-   }
-  },
-  {
-   "lesson": "L02",
-   "key": "car_small",
-   "source": "L02 deck ppt/media/image-35-3.jpg",
-   "source_md5": "c716261e6e742dc2256bae7b3815eafa",
-   "sm": {
-    "path": "L02/img/car_small.sm.webp",
-    "bytes": 20964,
-    "width": 640,
-    "height": 480
-   },
-   "lg": {
-    "path": "L02/img/car_small.lg.webp",
-    "bytes": 53306,
-    "width": 1200,
-    "height": 900
-   }
-  },
-  {
-   "lesson": "L02",
-   "key": "group",
-   "source": "L02 deck ppt/media/image-28-3.jpg",
-   "source_md5": "9f5c0b5956407a8480d8131b62e06698",
-   "sm": {
-    "path": "L02/img/group.sm.webp",
-    "bytes": 32680,
-    "width": 640,
-    "height": 360
-   },
-   "lg": {
-    "path": "L02/img/group.lg.webp",
-    "bytes": 78648,
-    "width": 1280,
-    "height": 720
-   }
-  },
-  {
-   "lesson": "L02",
-   "key": "portrait_alex",
-   "source": "L02 deck ppt/media/image-30-3.jpg",
-   "source_md5": "899885f6099c4a352eb7852700252df3",
-   "sm": {
-    "path": "L02/img/portrait_alex.sm.webp",
-    "bytes": 11074,
-    "width": 288,
-    "height": 360
-   },
-   "lg": {
-    "path": "L02/img/portrait_alex.lg.webp",
-    "bytes": 11074,
-    "width": 288,
-    "height": 360
-   }
-  },
-  {
-   "lesson": "L02",
-   "key": "portrait_mia",
-   "source": "L02 deck ppt/media/image-30-5.jpg",
-   "source_md5": "61ea6decdc4359ea3ab68c53c0cfcaed",
-   "sm": {
-    "path": "L02/img/portrait_mia.sm.webp",
-    "bytes": 8264,
-    "width": 253,
-    "height": 316
-   },
-   "lg": {
-    "path": "L02/img/portrait_mia.lg.webp",
-    "bytes": 8264,
-    "width": 253,
-    "height": 316
-   }
-  },
-  {
-   "lesson": "L02",
-   "key": "song_poster",
-   "source": "L02 deck ppt/media/image-38-5.png",
-   "source_md5": "d39a8289107978f4cfcd5e2703ddd67a",
-   "sm": {
-    "path": "L02/img/song_poster.sm.webp",
-    "bytes": 14658,
-    "width": 640,
-    "height": 360
-   },
-   "lg": {
-    "path": "L02/img/song_poster.lg.webp",
-    "bytes": 35508,
-    "width": 1280,
-    "height": 720
-   }
-  },
-  {
-   "lesson": "L02",
-   "key": "classroom_scene",
-   "source": "L02 deck ppt/media/image-44-3.jpg",
-   "source_md5": "92a69f9395b3ee9bca83d2bd54c3c155",
-   "sm": {
-    "path": "L02/img/classroom_scene.sm.webp",
-    "bytes": 22078,
-    "width": 640,
-    "height": 360
-   },
-   "lg": {
-    "path": "L02/img/classroom_scene.lg.webp",
-    "bytes": 48754,
-    "width": 1280,
-    "height": 720
-   }
-  },
-  {
-   "lesson": "L02",
-   "key": "beatriz",
-   "source": "L02 deck ppt/media/image-41-4.jpg",
-   "source_md5": "5055b593f4d54ccbaab6497880d61ee5",
-   "sm": {
-    "path": "L02/img/beatriz.sm.webp",
-    "bytes": 5122,
-    "width": 196,
-    "height": 246
-   },
-   "lg": {
-    "path": "L02/img/beatriz.lg.webp",
-    "bytes": 5122,
-    "width": 196,
-    "height": 246
-   }
-  },
-  {
-   "lesson": "L02",
-   "key": "teacher_carlos",
-   "source": "L02 deck ppt/media/image-43-3.jpg",
-   "source_md5": "80fb184f1a539f19e2ef303e7a88e0e2",
-   "sm": {
-    "path": "L02/img/teacher_carlos.sm.webp",
-    "bytes": 18412,
-    "width": 640,
-    "height": 800
-   },
-   "lg": {
-    "path": "L02/img/teacher_carlos.lg.webp",
-    "bytes": 29310,
-    "width": 800,
-    "height": 1000
-   }
-  },
-  {
-   "lesson": "L02",
-   "key": "city_nigeria",
-   "source": "L02 deck ppt/media/image-47-3.jpg",
-   "source_md5": "1d384b1af6d69b4cf51dd91d71dfc9e0",
-   "sm": {
-    "path": "L02/img/city_nigeria.sm.webp",
-    "bytes": 16276,
-    "width": 640,
-    "height": 139
-   },
-   "lg": {
-    "path": "L02/img/city_nigeria.lg.webp",
-    "bytes": 56308,
-    "width": 1280,
-    "height": 278
-   }
-  },
-  {
-   "lesson": "L02",
-   "key": "city_uk",
-   "source": "L02 deck ppt/media/image-47-5.jpg",
-   "source_md5": "d1d86f67557595ac525b5c29f633754c",
-   "sm": {
-    "path": "L02/img/city_uk.sm.webp",
-    "bytes": 18926,
-    "width": 640,
-    "height": 139
-   },
-   "lg": {
-    "path": "L02/img/city_uk.lg.webp",
-    "bytes": 58422,
-    "width": 1280,
-    "height": 278
-   }
-  },
-  {
-   "lesson": "L02",
-   "key": "city_usa",
-   "source": "L02 deck ppt/media/image-47-7.jpg",
-   "source_md5": "6d9886e7777559565eade99eb3ed7e0d",
-   "sm": {
-    "path": "L02/img/city_usa.sm.webp",
-    "bytes": 12764,
-    "width": 640,
-    "height": 137
-   },
-   "lg": {
-    "path": "L02/img/city_usa.lg.webp",
-    "bytes": 39606,
-    "width": 1280,
-    "height": 273
-   }
-  },
-  {
-   "lesson": "L02",
-   "key": "city_canada",
-   "source": "L02 deck ppt/media/image-47-9.jpg",
-   "source_md5": "2932d0db91ff159f7f4dcc7d2adddc67",
-   "sm": {
-    "path": "L02/img/city_canada.sm.webp",
-    "bytes": 13200,
-    "width": 640,
-    "height": 137
-   },
-   "lg": {
-    "path": "L02/img/city_canada.lg.webp",
-    "bytes": 45766,
-    "width": 1280,
-    "height": 273
-   }
-  },
-  {
-   "lesson": "L02",
-   "key": "city_china",
-   "source": "L02 deck ppt/media/image-47-11.jpg",
-   "source_md5": "fdf169b5ef2c7f2bd767edc04299e253",
-   "sm": {
-    "path": "L02/img/city_china.sm.webp",
-    "bytes": 23378,
-    "width": 640,
-    "height": 139
-   },
-   "lg": {
-    "path": "L02/img/city_china.lg.webp",
-    "bytes": 77624,
-    "width": 1280,
-    "height": 278
-   }
-  },
-  {
-   "lesson": "L02",
-   "key": "city_spain",
-   "source": "L02 deck ppt/media/image-48-3.jpg",
-   "source_md5": "e59629a91c8ffc55af9c200c5fa1cb7e",
-   "sm": {
-    "path": "L02/img/city_spain.sm.webp",
-    "bytes": 24832,
-    "width": 640,
-    "height": 139
-   },
-   "lg": {
-    "path": "L02/img/city_spain.lg.webp",
-    "bytes": 84826,
-    "width": 1280,
-    "height": 278
-   }
-  },
-  {
-   "lesson": "L02",
-   "key": "city_argentina",
-   "source": "L02 deck ppt/media/image-48-5.jpg",
-   "source_md5": "917399446d98f672f68fedd137696033",
-   "sm": {
-    "path": "L02/img/city_argentina.sm.webp",
-    "bytes": 25690,
-    "width": 640,
-    "height": 139
-   },
-   "lg": {
-    "path": "L02/img/city_argentina.lg.webp",
-    "bytes": 90978,
-    "width": 1280,
-    "height": 278
-   }
-  },
-  {
-   "lesson": "L02",
-   "key": "city_japan",
-   "source": "L02 deck ppt/media/image-48-7.jpg",
-   "source_md5": "5b98a3b47310475a69727fcf779ae57e",
-   "sm": {
-    "path": "L02/img/city_japan.sm.webp",
-    "bytes": 23704,
-    "width": 640,
-    "height": 137
-   },
-   "lg": {
-    "path": "L02/img/city_japan.lg.webp",
-    "bytes": 81168,
-    "width": 1280,
-    "height": 273
-   }
-  },
-  {
-   "lesson": "L02",
-   "key": "city_australia",
-   "source": "L02 deck ppt/media/image-48-9.jpg",
-   "source_md5": "3f91376ea06968a627d6148f13d64923",
-   "sm": {
-    "path": "L02/img/city_australia.sm.webp",
-    "bytes": 15008,
-    "width": 640,
-    "height": 139
-   },
-   "lg": {
-    "path": "L02/img/city_australia.lg.webp",
-    "bytes": 47824,
-    "width": 1280,
-    "height": 278
-   }
-  },
-  {
-   "lesson": "L02",
-   "key": "city_south_africa",
-   "source": "L02 deck ppt/media/image-48-11.jpg",
-   "source_md5": "ddfe59c25976e10c3247fb44b4af203f",
-   "sm": {
-    "path": "L02/img/city_south_africa.sm.webp",
-    "bytes": 19998,
-    "width": 640,
-    "height": 139
-   },
-   "lg": {
-    "path": "L02/img/city_south_africa.lg.webp",
-    "bytes": 69046,
-    "width": 1280,
-    "height": 278
-   }
-  },
-  {
-   "lesson": "SC01",
-   "key": "cover",
-   "source": "SC01 deck ppt/media/image42.jpg",
-   "source_md5": "2c5d976e34babe8f01620d5c7c23b3c3",
-   "sm": {
-    "path": "SC01/img/cover.sm.webp",
-    "bytes": 22256,
-    "width": 421,
-    "height": 576
-   },
-   "lg": {
-    "path": "SC01/img/cover.lg.webp",
-    "bytes": 22256,
-    "width": 421,
-    "height": 576
-   }
-  },
-  {
-   "lesson": "SC01",
-   "key": "terrace",
-   "source": "SC01 deck ppt/media/image4.jpg",
-   "source_md5": "25a7247b8809f53064f552a05b680fdc",
-   "sm": {
-    "path": "SC01/img/terrace.sm.webp",
-    "bytes": 46872,
-    "width": 640,
-    "height": 517
-   },
-   "lg": {
-    "path": "SC01/img/terrace.lg.webp",
-    "bytes": 108270,
-    "width": 1166,
-    "height": 941
-   }
-  },
-  {
-   "lesson": "SC01",
-   "key": "flag_angola",
-   "source": "SC01 deck ppt/media/image6.png",
-   "source_md5": "2217314b54a0aa9405fbf0408dbd9212",
-   "sm": {
-    "path": "SC01/img/flag_angola.sm.webp",
-    "bytes": 5546,
-    "width": 640,
-    "height": 427
-   },
-   "lg": {
-    "path": "SC01/img/flag_angola.lg.webp",
-    "bytes": 5546,
-    "width": 640,
-    "height": 427
-   }
-  },
-  {
-   "lesson": "SC01",
-   "key": "joana",
-   "source": "SC01 deck ppt/media/image7.jpg",
-   "source_md5": "c844c6119ba92ff19deae6b6740641c9",
-   "sm": {
-    "path": "SC01/img/joana.sm.webp",
-    "bytes": 19138,
-    "width": 640,
-    "height": 399
-   },
-   "lg": {
-    "path": "SC01/img/joana.lg.webp",
-    "bytes": 39772,
-    "width": 1122,
-    "height": 700
-   }
-  },
-  {
-   "lesson": "SC01",
-   "key": "paulo",
-   "source": "SC01 deck ppt/media/image9.png",
-   "source_md5": "3a265085bb60e7412642e8a4658912d3",
-   "sm": {
-    "path": "SC01/img/paulo.sm.webp",
-    "bytes": 43910,
-    "width": 640,
-    "height": 800
-   },
-   "lg": {
-    "path": "SC01/img/paulo.lg.webp",
-    "bytes": 93146,
-    "width": 1122,
-    "height": 1402
-   }
-  },
-  {
-   "lesson": "SC01",
-   "key": "spelling",
-   "source": "SC01 deck ppt/media/image10.jpg",
-   "source_md5": "dc739f486eed9e4d19bba147b6815702",
-   "sm": {
-    "path": "SC01/img/spelling.sm.webp",
-    "bytes": 38078,
-    "width": 640,
-    "height": 529
-   },
-   "lg": {
-    "path": "SC01/img/spelling.lg.webp",
-    "bytes": 107428,
-    "width": 1239,
-    "height": 1024
-   }
-  },
-  {
-   "lesson": "SC01",
-   "key": "sara_card",
-   "source": "SC01 deck ppt/media/image11.png",
-   "source_md5": "163da45d98a686cd178f8a2eec61da48",
-   "sm": {
-    "path": "SC01/img/sara_card.sm.webp",
-    "bytes": 23634,
-    "width": 640,
-    "height": 453
-   },
-   "lg": {
-    "path": "SC01/img/sara_card.lg.webp",
-    "bytes": 48984,
-    "width": 1155,
-    "height": 817
-   }
-  },
-  {
-   "lesson": "SC01",
-   "key": "guest_card_example",
-   "source": "SC01 deck ppt/media/image12.png",
-   "source_md5": "1fb3c5b8f4a7bbaf1b97aee29654e2e3",
-   "sm": {
-    "path": "SC01/img/guest_card_example.sm.webp",
-    "bytes": 17824,
-    "width": 640,
-    "height": 427
-   },
-   "lg": {
-    "path": "SC01/img/guest_card_example.lg.webp",
-    "bytes": 43224,
-    "width": 1280,
-    "height": 853
-   }
-  },
-  {
-   "lesson": "SC01",
-   "key": "card_sara_dias",
-   "source": "SC01 deck ppt/media/image15.png",
-   "source_md5": "76f81b9d0f33584e326adee814dc4c9f",
-   "sm": {
-    "path": "SC01/img/card_sara_dias.sm.webp",
-    "bytes": 8406,
-    "width": 640,
-    "height": 451
-   },
-   "lg": {
-    "path": "SC01/img/card_sara_dias.lg.webp",
-    "bytes": 18740,
-    "width": 1220,
-    "height": 860
-   }
-  },
-  {
-   "lesson": "SC01",
-   "key": "card_ines_costa",
-   "source": "SC01 deck ppt/media/image17.png",
-   "source_md5": "4fade2175a81db3bb33e651a385206ae",
-   "sm": {
-    "path": "SC01/img/card_ines_costa.sm.webp",
-    "bytes": 8082,
-    "width": 640,
-    "height": 451
-   },
-   "lg": {
-    "path": "SC01/img/card_ines_costa.lg.webp",
-    "bytes": 16120,
-    "width": 1220,
-    "height": 860
-   }
-  },
-  {
-   "lesson": "SC01",
-   "key": "card_joana_mota",
-   "source": "SC01 deck ppt/media/image19.png",
-   "source_md5": "fcb378eab331891788f4ffec237bcc4d",
-   "sm": {
-    "path": "SC01/img/card_joana_mota.sm.webp",
-    "bytes": 9146,
-    "width": 640,
-    "height": 451
-   },
-   "lg": {
-    "path": "SC01/img/card_joana_mota.lg.webp",
-    "bytes": 19936,
-    "width": 1220,
-    "height": 860
-   }
-  },
-  {
-   "lesson": "SC01",
-   "key": "card_paulo_melo",
-   "source": "SC01 deck ppt/media/image21.png",
-   "source_md5": "9bd36cb1c443d36c998cd49d896788a0",
-   "sm": {
-    "path": "SC01/img/card_paulo_melo.sm.webp",
-    "bytes": 9836,
-    "width": 640,
-    "height": 451
-   },
-   "lg": {
-    "path": "SC01/img/card_paulo_melo.lg.webp",
-    "bytes": 21132,
-    "width": 1220,
-    "height": 860
-   }
-  },
-  {
-   "lesson": "SC01",
-   "key": "card_daniel_pires",
-   "source": "SC01 deck ppt/media/image23.png",
-   "source_md5": "60ddfb3809f9dcbb87ea4c6f1b888823",
-   "sm": {
-    "path": "SC01/img/card_daniel_pires.sm.webp",
-    "bytes": 7990,
-    "width": 640,
-    "height": 451
-   },
-   "lg": {
-    "path": "SC01/img/card_daniel_pires.lg.webp",
-    "bytes": 16498,
-    "width": 1220,
-    "height": 860
-   }
-  },
-  {
-   "lesson": "SC01",
-   "key": "card_alex_lima",
-   "source": "SC01 deck ppt/media/image24.png",
-   "source_md5": "3a11abd0f241871d4b7c7d54fb1a3e1c",
-   "sm": {
-    "path": "SC01/img/card_alex_lima.sm.webp",
-    "bytes": 8986,
-    "width": 640,
-    "height": 451
-   },
-   "lg": {
-    "path": "SC01/img/card_alex_lima.lg.webp",
-    "bytes": 18736,
-    "width": 1220,
-    "height": 860
-   }
-  },
-  {
-   "lesson": "SC01",
-   "key": "card_sara_costa",
-   "source": "SC01 deck ppt/media/image41.png",
-   "source_md5": "6dfcce1885d845ea71d93fb50d5ea6b9",
-   "sm": {
-    "path": "SC01/img/card_sara_costa.sm.webp",
-    "bytes": 8086,
-    "width": 640,
-    "height": 451
-   },
-   "lg": {
-    "path": "SC01/img/card_sara_costa.lg.webp",
-    "bytes": 16856,
-    "width": 1220,
-    "height": 860
-   }
-  },
-  {
-   "lesson": "SC01",
-   "key": "registration",
-   "source": "SC01 deck ppt/media/image25.png",
-   "source_md5": "0a652d8992e1caf3537f4d6392a0ef76",
-   "sm": {
-    "path": "SC01/img/registration.sm.webp",
-    "bytes": 34068,
-    "width": 640,
-    "height": 427
-   },
-   "lg": {
-    "path": "SC01/img/registration.lg.webp",
-    "bytes": 98472,
-    "width": 1280,
-    "height": 853
-   }
-  },
-  {
-   "lesson": "SC01",
-   "key": "mia_form",
-   "source": "SC01 deck ppt/media/image26.png",
-   "source_md5": "1717252c511c42d5d4028e3835219ee5",
-   "sm": {
-    "path": "SC01/img/mia_form.sm.webp",
-    "bytes": 30890,
-    "width": 640,
-    "height": 453
-   },
-   "lg": {
-    "path": "SC01/img/mia_form.lg.webp",
-    "bytes": 60198,
-    "width": 1155,
-    "height": 817
-   }
-  },
-  {
-   "lesson": "SC01",
-   "key": "mia_interviews_alex",
-   "source": "SC01 deck ppt/media/image27.png",
-   "source_md5": "e76d0f32fdbe5b51e261a122aba53f3e",
-   "sm": {
-    "path": "SC01/img/mia_interviews_alex.sm.webp",
-    "bytes": 30966,
-    "width": 640,
-    "height": 403
-   },
-   "lg": {
-    "path": "SC01/img/mia_interviews_alex.lg.webp",
-    "bytes": 58990,
-    "width": 1132,
-    "height": 712
-   }
-  },
-  {
-   "lesson": "SC01",
-   "key": "trio",
-   "source": "SC01 deck ppt/media/image28.jpg",
-   "source_md5": "0dd04d658fcf4e7fb514282f1eda0c08",
-   "sm": {
-    "path": "SC01/img/trio.sm.webp",
-    "bytes": 40614,
-    "width": 640,
-    "height": 512
-   },
-   "lg": {
-    "path": "SC01/img/trio.lg.webp",
-    "bytes": 95008,
-    "width": 1280,
-    "height": 1023
-   }
-  },
-  {
-   "lesson": "SC01",
-   "key": "alex_mia_joana",
-   "source": "SC01 deck ppt/media/image29.png",
-   "source_md5": "31cdea47e9e8f26380eccc56485bbaa8",
-   "sm": {
-    "path": "SC01/img/alex_mia_joana.sm.webp",
-    "bytes": 38614,
-    "width": 640,
-    "height": 453
-   },
-   "lg": {
-    "path": "SC01/img/alex_mia_joana.lg.webp",
-    "bytes": 78926,
-    "width": 1155,
-    "height": 817
-   }
-  },
-  {
-   "lesson": "SC01",
-   "key": "cafe",
-   "source": "SC01 deck ppt/media/image30.jpg",
-   "source_md5": "1cf25639f51e2a6f9a15075acc73102e",
-   "sm": {
-    "path": "SC01/img/cafe.sm.webp",
-    "bytes": 48094,
-    "width": 640,
-    "height": 553
-   },
-   "lg": {
-    "path": "SC01/img/cafe.lg.webp",
-    "bytes": 97676,
-    "width": 1145,
-    "height": 989
-   }
-  },
-  {
-   "lesson": "SC01",
-   "key": "host_form",
-   "source": "SC01 deck ppt/media/image32.png",
-   "source_md5": "7eb89a3d39f854206ff98dc64e77339c",
-   "sm": {
-    "path": "SC01/img/host_form.sm.webp",
-    "bytes": 37484,
-    "width": 640,
-    "height": 453
-   },
-   "lg": {
-    "path": "SC01/img/host_form.lg.webp",
-    "bytes": 83936,
-    "width": 1155,
-    "height": 817
-   }
-  },
-  {
-   "lesson": "SC01",
-   "key": "alex_mia",
-   "source": "SC01 deck ppt/media/image35.png",
-   "source_md5": "dfb9d1a61460f68ed4b3ba845f31614b",
-   "sm": {
-    "path": "SC01/img/alex_mia.sm.webp",
-    "bytes": 55506,
-    "width": 640,
-    "height": 689
-   },
-   "lg": {
-    "path": "SC01/img/alex_mia.lg.webp",
-    "bytes": 61232,
-    "width": 682,
-    "height": 734
-   }
-  },
-  {
-   "lesson": "SC01",
-   "key": "joana_photo",
-   "source": "SC01 deck ppt/media/image36.png",
-   "source_md5": "52a653227ae5dfcab8fd8d07e658e457",
-   "sm": {
-    "path": "SC01/img/joana_photo.sm.webp",
-    "bytes": 11088,
-    "width": 330,
-    "height": 315
-   },
-   "lg": {
-    "path": "SC01/img/joana_photo.lg.webp",
-    "bytes": 11088,
-    "width": 330,
-    "height": 315
-   }
-  },
-  {
-   "lesson": "SC01",
-   "key": "mia_registers_alex",
-   "source": "SC01 deck ppt/media/image37.png",
-   "source_md5": "8cea6f60a45e277f460f9d086378f420",
-   "sm": {
-    "path": "SC01/img/mia_registers_alex.sm.webp",
-    "bytes": 34476,
-    "width": 640,
-    "height": 689
-   },
-   "lg": {
-    "path": "SC01/img/mia_registers_alex.lg.webp",
-    "bytes": 36490,
-    "width": 682,
-    "height": 734
-   }
-  },
-  {
-   "lesson": "SC01",
-   "key": "car",
-   "source": "SC01 deck ppt/media/image38.jpg",
-   "source_md5": "902e443ceb14f10537c4dac6c27d7e67",
-   "sm": {
-    "path": "SC01/img/car.sm.webp",
-    "bytes": 17870,
-    "width": 640,
-    "height": 400
-   },
-   "lg": {
-    "path": "SC01/img/car.lg.webp",
-    "bytes": 55298,
-    "width": 1280,
-    "height": 799
-   }
-  },
-  {
-   "lesson": "SC01",
-   "key": "thanks",
-   "source": "SC01 deck ppt/media/image39.jpg",
-   "source_md5": "cea7bc8ef8971cb28c1db04af838d227",
-   "sm": {
-    "path": "SC01/img/thanks.sm.webp",
-    "bytes": 62638,
-    "width": 640,
-    "height": 723
-   },
-   "lg": {
-    "path": "SC01/img/thanks.lg.webp",
-    "bytes": 125002,
-    "width": 1145,
-    "height": 1294
-   }
-  },
-  {
-   "lesson": "SC01",
-   "key": "gcard_sara_dias",
-   "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
-   "lg": {
-    "path": "SC01/img/gcard_sara_dias.lg.webp",
-    "bytes": 34834,
-    "width": 1100,
-    "height": 703
-   },
-   "sm": {
-    "path": "SC01/img/gcard_sara_dias.sm.webp",
-    "bytes": 16612,
-    "width": 550,
-    "height": 352
-   }
-  },
-  {
-   "lesson": "SC01",
-   "key": "gcard_ines_costa",
-   "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
-   "lg": {
-    "path": "SC01/img/gcard_ines_costa.lg.webp",
-    "bytes": 30532,
-    "width": 1100,
-    "height": 705
-   },
-   "sm": {
-    "path": "SC01/img/gcard_ines_costa.sm.webp",
-    "bytes": 15652,
-    "width": 550,
-    "height": 352
-   }
-  },
-  {
-   "lesson": "SC01",
-   "key": "gcard_joana_mota",
-   "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
-   "lg": {
-    "path": "SC01/img/gcard_joana_mota.lg.webp",
-    "bytes": 36334,
-    "width": 1100,
-    "height": 705
-   },
-   "sm": {
-    "path": "SC01/img/gcard_joana_mota.sm.webp",
-    "bytes": 17728,
-    "width": 550,
-    "height": 352
-   }
-  },
-  {
-   "lesson": "SC01",
-   "key": "gcard_paulo_melo",
-   "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
-   "lg": {
-    "path": "SC01/img/gcard_paulo_melo.lg.webp",
-    "bytes": 35030,
-    "width": 1100,
-    "height": 705
-   },
-   "sm": {
-    "path": "SC01/img/gcard_paulo_melo.sm.webp",
-    "bytes": 17316,
-    "width": 550,
-    "height": 352
-   }
-  },
-  {
-   "lesson": "SC01",
-   "key": "gcard_daniel_pires",
-   "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
-   "lg": {
-    "path": "SC01/img/gcard_daniel_pires.lg.webp",
-    "bytes": 30424,
-    "width": 1100,
-    "height": 703
-   },
-   "sm": {
-    "path": "SC01/img/gcard_daniel_pires.sm.webp",
-    "bytes": 15574,
-    "width": 550,
-    "height": 352
-   }
-  },
-  {
-   "lesson": "SC01",
-   "key": "gcard_alex_lima",
-   "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
-   "lg": {
-    "path": "SC01/img/gcard_alex_lima.lg.webp",
-    "bytes": 32102,
-    "width": 1100,
-    "height": 703
-   },
-   "sm": {
-    "path": "SC01/img/gcard_alex_lima.sm.webp",
-    "bytes": 16014,
-    "width": 550,
-    "height": 352
-   }
-  },
-  {
-   "lesson": "SC01",
-   "key": "gcard_sara_costa",
-   "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
-   "lg": {
-    "path": "SC01/img/gcard_sara_costa.lg.webp",
-    "bytes": 31956,
-    "width": 1100,
-    "height": 703
-   },
-   "sm": {
-    "path": "SC01/img/gcard_sara_costa.sm.webp",
-    "bytes": 15850,
-    "width": 550,
-    "height": 352
-   }
-  },
-  {
-   "lesson": "SC01",
-   "key": "gcard_rui_neto",
-   "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
-   "lg": {
-    "path": "SC01/img/gcard_rui_neto.lg.webp",
-    "bytes": 20626,
-    "width": 1100,
-    "height": 705
-   },
-   "sm": {
-    "path": "SC01/img/gcard_rui_neto.sm.webp",
-    "bytes": 10038,
-    "width": 550,
-    "height": 352
-   }
-  },
-  {
-   "lesson": "SC01",
-   "key": "gcard_lucia_faria",
-   "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
-   "lg": {
-    "path": "SC01/img/gcard_lucia_faria.lg.webp",
-    "bytes": 21106,
-    "width": 1100,
-    "height": 705
-   },
-   "sm": {
-    "path": "SC01/img/gcard_lucia_faria.sm.webp",
-    "bytes": 10372,
-    "width": 550,
-    "height": 352
-   }
-  },
-  {
-   "lesson": "SC01",
-   "key": "gcard_tomas_vaz",
-   "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
-   "lg": {
-    "path": "SC01/img/gcard_tomas_vaz.lg.webp",
-    "bytes": 24510,
-    "width": 1100,
-    "height": 705
-   },
-   "sm": {
-    "path": "SC01/img/gcard_tomas_vaz.sm.webp",
-    "bytes": 11818,
-    "width": 550,
-    "height": 352
-   }
-  },
-  {
-   "lesson": "SC01",
-   "key": "gcard_ana_reis",
-   "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
-   "lg": {
-    "path": "SC01/img/gcard_ana_reis.lg.webp",
-    "bytes": 23050,
-    "width": 1100,
-    "height": 705
-   },
-   "sm": {
-    "path": "SC01/img/gcard_ana_reis.sm.webp",
-    "bytes": 11324,
-    "width": 550,
-    "height": 352
-   }
-  },
-  {
-   "lesson": "L01",
-   "key": "card_secret_sara",
-   "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
-   "lg": {
-    "path": "L01/img/card_secret_sara.lg.webp",
-    "bytes": 15176,
-    "width": 1100,
-    "height": 705
-   },
-   "sm": {
-    "path": "L01/img/card_secret_sara.sm.webp",
-    "bytes": 7344,
-    "width": 550,
-    "height": 352
-   }
-  },
-  {
-   "lesson": "L01",
-   "key": "card_role_mateus",
-   "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
-   "lg": {
-    "path": "L01/img/card_role_mateus.lg.webp",
-    "bytes": 24720,
-    "width": 1100,
-    "height": 705
-   },
-   "sm": {
-    "path": "L01/img/card_role_mateus.sm.webp",
-    "bytes": 11568,
-    "width": 550,
-    "height": 352
-   }
-  },
-  {
-   "lesson": "L01",
-   "key": "card_nia",
-   "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
-   "lg": {
-    "path": "L01/img/card_nia.lg.webp",
-    "bytes": 29612,
-    "width": 1100,
-    "height": 705
-   },
-   "sm": {
-    "path": "L01/img/card_nia.sm.webp",
-    "bytes": 12672,
-    "width": 550,
-    "height": 352
-   }
-  },
-  {
-   "lesson": "L01",
-   "key": "card_beatriz",
-   "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
-   "lg": {
-    "path": "L01/img/card_beatriz.lg.webp",
-    "bytes": 26662,
-    "width": 1100,
-    "height": 705
-   },
-   "sm": {
-    "path": "L01/img/card_beatriz.sm.webp",
-    "bytes": 12256,
-    "width": 550,
-    "height": 352
-   }
-  },
-  {
-   "lesson": "L01",
-   "key": "card_mia",
-   "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
-   "lg": {
-    "path": "L01/img/card_mia.lg.webp",
-    "bytes": 28496,
-    "width": 1100,
-    "height": 705
-   },
-   "sm": {
-    "path": "L01/img/card_mia.sm.webp",
-    "bytes": 12354,
-    "width": 550,
-    "height": 352
-   }
-  },
-  {
-   "lesson": "L01",
-   "key": "card_alex",
-   "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
-   "lg": {
-    "path": "L01/img/card_alex.lg.webp",
-    "bytes": 31556,
-    "width": 1100,
-    "height": 705
-   },
-   "sm": {
-    "path": "L01/img/card_alex.sm.webp",
-    "bytes": 12438,
-    "width": 550,
-    "height": 352
-   }
-  },
-  {
-   "lesson": "L01",
-   "key": "card_nia_reception",
-   "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
-   "lg": {
-    "path": "L01/img/card_nia_reception.lg.webp",
-    "bytes": 34064,
-    "width": 1100,
-    "height": 705
-   },
-   "sm": {
-    "path": "L01/img/card_nia_reception.sm.webp",
-    "bytes": 15096,
-    "width": 550,
-    "height": 352
-   }
-  },
-  {
-   "lesson": "L02",
-   "key": "card_you_ana",
-   "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
-   "lg": {
-    "path": "L02/img/card_you_ana.lg.webp",
-    "bytes": 16648,
-    "width": 1100,
-    "height": 705
-   },
-   "sm": {
-    "path": "L02/img/card_you_ana.sm.webp",
-    "bytes": 7980,
-    "width": 550,
-    "height": 352
-   }
-  },
-  {
-   "lesson": "L02",
-   "key": "card_beatriz",
-   "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
-   "lg": {
-    "path": "L02/img/card_beatriz.lg.webp",
-    "bytes": 28428,
-    "width": 1100,
-    "height": 705
-   },
-   "sm": {
-    "path": "L02/img/card_beatriz.sm.webp",
-    "bytes": 12956,
-    "width": 550,
-    "height": 352
-   }
-  },
-  {
-   "lesson": "L02",
-   "key": "card_mateus",
-   "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
-   "lg": {
-    "path": "L02/img/card_mateus.lg.webp",
-    "bytes": 26512,
-    "width": 1100,
-    "height": 705
-   },
-   "sm": {
-    "path": "L02/img/card_mateus.sm.webp",
-    "bytes": 12454,
-    "width": 550,
-    "height": 352
-   }
-  },
-  {
-   "lesson": "L02",
-   "key": "card_ana_brazil",
-   "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
-   "lg": {
-    "path": "L02/img/card_ana_brazil.lg.webp",
-    "bytes": 28124,
-    "width": 1100,
-    "height": 705
-   },
-   "sm": {
-    "path": "L02/img/card_ana_brazil.sm.webp",
-    "bytes": 12880,
-    "width": 550,
-    "height": 352
-   }
-  },
-  {
-   "lesson": "L02",
-   "key": "card_you_rita",
-   "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
-   "lg": {
-    "path": "L02/img/card_you_rita.lg.webp",
-    "bytes": 17206,
-    "width": 1100,
-    "height": 705
-   },
-   "sm": {
-    "path": "L02/img/card_you_rita.sm.webp",
-    "bytes": 8224,
-    "width": 550,
-    "height": 352
-   }
-  }
- ],
- "audio": [
-  {
-   "lesson": "L01",
-   "key": "L01_Dialogue_A",
-   "source": "Final_Lesson_01/05_Media/Audio/Dialogue_A.mp3",
-   "source_md5": "2283b3824cf699f4bcbd7800e0b3395c",
-   "duration": 15.1,
-   "original": "L01/audio/Dialogue_A.mp3",
-   "original_bytes": 242042,
-   "low": "L01/audio/Dialogue_A.low.mp3",
-   "low_bytes": 90819,
-   "captions": "L01/audio/Dialogue_A.vtt",
-   "cue_method": "elevenlabs-assembled",
-   "cues_verified_by_ear": false
-  },
-  {
-   "lesson": "L01",
-   "key": "L01_Dialogue_B",
-   "source": "Final_Lesson_01/05_Media/Audio/Dialogue_B.mp3",
-   "source_md5": "a9d828e7afd1933f4fe3edaef4b499df",
-   "duration": 15.18,
-   "original": "L01/audio/Dialogue_B.mp3",
-   "original_bytes": 243296,
-   "low": "L01/audio/Dialogue_B.low.mp3",
-   "low_bytes": 91290,
-   "captions": "L01/audio/Dialogue_B.vtt",
-   "cue_method": "elevenlabs-assembled",
-   "cues_verified_by_ear": false
-  },
-  {
-   "lesson": "L01",
-   "key": "L01_Dialogue_C",
-   "source": "Final_Lesson_01/05_Media/Audio/Dialogue_C.mp3",
-   "source_md5": "be413334a8d7251d3054da1964856409",
-   "duration": 6.24,
-   "original": "L01/audio/Dialogue_C.mp3",
-   "original_bytes": 100354,
-   "low": "L01/audio/Dialogue_C.low.mp3",
-   "low_bytes": 37686,
-   "captions": "L01/audio/Dialogue_C.vtt",
-   "cue_method": "elevenlabs-assembled",
-   "cues_verified_by_ear": false
-  },
-  {
-   "lesson": "L01",
-   "key": "L01_Dialogue_D",
-   "source": "Final_Lesson_01/05_Media/Audio/Dialogue_D.mp3",
-   "source_md5": "b4a5a03df4ac91f08d297cd9fd33369e",
-   "duration": 9.4,
-   "original": "L01/audio/Dialogue_D.mp3",
-   "original_bytes": 150927,
-   "low": "L01/audio/Dialogue_D.low.mp3",
-   "low_bytes": 56651,
-   "captions": "L01/audio/Dialogue_D.vtt",
-   "cue_method": "elevenlabs-assembled",
-   "cues_verified_by_ear": false
-  },
-  {
-   "lesson": "L01",
-   "key": "L01_Dialogue_E",
-   "source": "Final_Lesson_01/05_Media/Audio/Dialogue_E.mp3",
-   "source_md5": "e3a0a445cdf2877d030494337581275e",
-   "duration": 11.49,
-   "original": "L01/audio/Dialogue_E.mp3",
-   "original_bytes": 184364,
-   "low": "L01/audio/Dialogue_E.low.mp3",
-   "low_bytes": 69190,
-   "captions": "L01/audio/Dialogue_E.vtt",
-   "cue_method": "elevenlabs-assembled",
-   "cues_verified_by_ear": false
-  },
-  {
-   "lesson": "L01",
-   "key": "L01_Dialogue_F",
-   "source": "Final_Lesson_01/05_Media/Audio/Dialogue_F.mp3",
-   "source_md5": "b37209d155ac14638f906f09a07947fe",
-   "duration": 9.22,
-   "original": "L01/audio/Dialogue_F.mp3",
-   "original_bytes": 148001,
-   "low": "L01/audio/Dialogue_F.low.mp3",
-   "low_bytes": 55554,
-   "captions": "L01/audio/Dialogue_F.vtt",
-   "cue_method": "elevenlabs-assembled",
-   "cues_verified_by_ear": false
-  },
-  {
-   "lesson": "L01",
-   "key": "L01_Extra_A",
-   "source": "Final_Lesson_01/05_Media/Audio/Extra_A_New_Face.mp3",
-   "source_md5": "cf9d533f884df3bac503274341dc4585",
-   "duration": 10.0,
-   "original": "L01/audio/Extra_A_New_Face.mp3",
-   "original_bytes": 160540,
-   "low": "L01/audio/Extra_A_New_Face.low.mp3",
-   "low_bytes": 60256,
-   "captions": "L01/audio/Extra_A_New_Face.vtt",
-   "cue_method": "elevenlabs-assembled",
-   "cues_verified_by_ear": false
-  },
-  {
-   "lesson": "L01",
-   "key": "L01_Extra_B",
-   "source": "Final_Lesson_01/05_Media/Audio/Extra_B_Class_One_or_Two.mp3",
-   "source_md5": "6ec01f700aa501f872a3f6371c9b4e30",
-   "duration": 8.57,
-   "original": "L01/audio/Extra_B_Class_One_or_Two.mp3",
-   "original_bytes": 137552,
-   "low": "L01/audio/Extra_B_Class_One_or_Two.low.mp3",
-   "low_bytes": 51636,
-   "captions": "L01/audio/Extra_B_Class_One_or_Two.vtt",
-   "cue_method": "elevenlabs-assembled",
-   "cues_verified_by_ear": false
-  },
-  {
-   "lesson": "L01",
-   "key": "L01_Repeat_01D",
-   "source": "Final_Lesson_01/05_Media/Audio/Repeat_01D.mp3",
-   "source_md5": "fe278488937266ea8ae932f1421eb719",
-   "duration": 13.79,
-   "original": "L01/audio/Repeat_01D.mp3",
-   "original_bytes": 221144,
-   "low": "L01/audio/Repeat_01D.low.mp3",
-   "low_bytes": 82983,
-   "captions": "L01/audio/Repeat_01D.vtt",
-   "cue_method": "elevenlabs-assembled",
-   "cues_verified_by_ear": false
-  },
-  {
-   "lesson": "L01",
-   "key": "L01_Pronunciation_Name",
-   "source": "Final_Lesson_01/05_Media/Audio/Pronunciation_Name.mp3",
-   "source_md5": "8f637a4a7f49e0f0042690d0300c50ce",
-   "duration": 12.09,
-   "original": "L01/audio/Pronunciation_Name.mp3",
-   "original_bytes": 193977,
-   "low": "L01/audio/Pronunciation_Name.low.mp3",
-   "low_bytes": 72795,
-   "captions": "L01/audio/Pronunciation_Name.vtt",
-   "cue_method": "elevenlabs-assembled",
-   "cues_verified_by_ear": false
-  },
-  {
-   "lesson": "L01",
-   "key": "L01_Numbers",
-   "source": "Final_Lesson_01/05_Media/Audio/Numbers_0_10.mp3",
-   "source_md5": "d69e107bd8b7dc74e642c4ae56a5d4d1",
-   "duration": 20.51,
-   "original": "L01/audio/Numbers_0_10.mp3",
-   "original_bytes": 328559,
-   "low": "L01/audio/Numbers_0_10.low.mp3",
-   "low_bytes": 123263,
-   "captions": "L01/audio/Numbers_0_10.vtt",
-   "cue_method": "elevenlabs-assembled",
-   "cues_verified_by_ear": false
-  },
-  {
-   "lesson": "L01",
-   "key": "L01_Dictation",
-   "source": "Final_Lesson_01/05_Media/Audio/Dictation_01.mp3",
-   "source_md5": "3fecadf7e52810a937517f04b54fbe3e",
-   "duration": 14.55,
-   "original": "L01/audio/Dictation_01.mp3",
-   "original_bytes": 233265,
-   "low": "L01/audio/Dictation_01.low.mp3",
-   "low_bytes": 87528,
-   "captions": "L01/audio/Dictation_01.vtt",
-   "cue_method": "elevenlabs-assembled",
-   "cues_verified_by_ear": false
-  },
-  {
-   "lesson": "L02",
-   "key": "L02_A02A",
-   "source": "Final_Lesson_02/05_Media/Audio/A02A_Classroom_Two.mp3",
-   "source_md5": "1610970b25626f07d619785d28a42745",
-   "duration": 12.7,
-   "original": "L02/audio/A02A_Classroom_Two.mp3",
-   "original_bytes": 203590,
-   "low": "L02/audio/A02A_Classroom_Two.low.mp3",
-   "low_bytes": 76400,
-   "captions": "L02/audio/A02A_Classroom_Two.vtt",
-   "cue_method": "elevenlabs-assembled",
-   "cues_verified_by_ear": false
-  },
-  {
-   "lesson": "L02",
-   "key": "L02_A02C",
-   "source": "Final_Lesson_02/05_Media/Audio/A02C_Core_Pairs.mp3",
-   "source_md5": "608fb497ccbf16fe8cf775b0d94a6f09",
-   "duration": 21.97,
-   "original": "L02/audio/A02C_Core_Pairs.mp3",
-   "original_bytes": 351965,
-   "low": "L02/audio/A02C_Core_Pairs.low.mp3",
-   "low_bytes": 132041,
-   "captions": "L02/audio/A02C_Core_Pairs.vtt",
-   "cue_method": "elevenlabs-assembled",
-   "cues_verified_by_ear": false
-  },
-  {
-   "lesson": "L02",
-   "key": "L02_A02D_Words",
-   "source": "Final_Lesson_02/05_Media/Audio/A02D_Words.mp3",
-   "source_md5": "2b3a70b373419e65434daf9a143b7d9c",
-   "duration": 9.74,
-   "original": "L02/audio/A02D_Words.mp3",
-   "original_bytes": 156360,
-   "low": "L02/audio/A02D_Words.low.mp3",
-   "low_bytes": 58689,
-   "captions": "L02/audio/A02D_Words.vtt",
-   "cue_method": "elevenlabs-assembled",
-   "cues_verified_by_ear": false
-  },
-  {
-   "lesson": "L02",
-   "key": "L02_A02D_Dialogue",
-   "source": "Final_Lesson_02/05_Media/Audio/A02D_Dialogue.mp3",
-   "source_md5": "266882f909c011de531f9644f8f5d5c8",
-   "duration": 7.5,
-   "original": "L02/audio/A02D_Dialogue.mp3",
-   "original_bytes": 120416,
-   "low": "L02/audio/A02D_Dialogue.low.mp3",
-   "low_bytes": 45210,
-   "captions": "L02/audio/A02D_Dialogue.vtt",
-   "cue_method": "elevenlabs-assembled",
-   "cues_verified_by_ear": false
-  },
-  {
-   "lesson": "L02",
-   "key": "L02_A02F",
-   "source": "Final_Lesson_02/05_Media/Audio/A02F_Listen_and_Identify.mp3",
-   "source_md5": "4919f20f2d1b5ec62067155473c5d71a",
-   "duration": 26.12,
-   "original": "L02/audio/A02F_Listen_and_Identify.mp3",
-   "original_bytes": 418421,
-   "low": "L02/audio/A02F_Listen_and_Identify.low.mp3",
-   "low_bytes": 156961,
-   "captions": "L02/audio/A02F_Listen_and_Identify.vtt",
-   "cue_method": "elevenlabs-assembled",
-   "cues_verified_by_ear": false
-  },
-  {
-   "lesson": "L02",
-   "key": "L02_A02F_a",
-   "source": "Final_Lesson_02/05_Media/Audio/A02F_a_Follow_up.mp3",
-   "source_md5": "982d957961d8b5130b7cf03fc16a7bbd",
-   "duration": 29.02,
-   "original": "L02/audio/A02F_a_Follow_up.mp3",
-   "original_bytes": 464814,
-   "low": "L02/audio/A02F_a_Follow_up.low.mp3",
-   "low_bytes": 174359,
-   "captions": "L02/audio/A02F_a_Follow_up.vtt",
-   "cue_method": "elevenlabs-assembled",
-   "cues_verified_by_ear": false
-  },
-  {
-   "lesson": "L02",
-   "key": "L02_X1",
-   "source": "Final_Lesson_02/05_Media/Audio/A02X1_A_New_Classmate.mp3",
-   "source_md5": "107ee876aadad4da87fd70ae239ebd6b",
-   "duration": 18.55,
-   "original": "L02/audio/A02X1_A_New_Classmate.mp3",
-   "original_bytes": 297213,
-   "low": "L02/audio/A02X1_A_New_Classmate.low.mp3",
-   "low_bytes": 111508,
-   "captions": "L02/audio/A02X1_A_New_Classmate.vtt",
-   "cue_method": "elevenlabs-assembled",
-   "cues_verified_by_ear": false
-  },
-  {
-   "lesson": "L02",
-   "key": "L02_X2",
-   "source": "Final_Lesson_02/05_Media/Audio/A02X2_Same_Country.mp3",
-   "source_md5": "3337ac25622fea61d3023a7d4c4a90a5",
-   "duration": 8.78,
-   "original": "L02/audio/A02X2_Same_Country.mp3",
-   "original_bytes": 140896,
-   "low": "L02/audio/A02X2_Same_Country.low.mp3",
-   "low_bytes": 52890,
-   "captions": "L02/audio/A02X2_Same_Country.vtt",
-   "cue_method": "elevenlabs-assembled",
-   "cues_verified_by_ear": false
-  },
-  {
-   "lesson": "L02",
-   "key": "L02_X4",
-   "source": "Final_Lesson_02/05_Media/Audio/A02X4_Ask_and_Answer.mp3",
-   "source_md5": "42a0880fb1869a00070bfc45c6c03f84",
-   "duration": 12.36,
-   "original": "L02/audio/A02X4_Ask_and_Answer.mp3",
-   "original_bytes": 198156,
-   "low": "L02/audio/A02X4_Ask_and_Answer.low.mp3",
-   "low_bytes": 74362,
-   "captions": "L02/audio/A02X4_Ask_and_Answer.vtt",
-   "cue_method": "elevenlabs-assembled",
-   "cues_verified_by_ear": false
-  },
-  {
-   "lesson": "SC01",
-   "key": "SC01_Joana",
-   "source": "Final_Social_Club_01/05_Media/Audio/SC01_01_Where_Is_She_From_Joana.mp3",
-   "source_md5": "4aa69383fb5a23bf0c47f16d68400087",
-   "duration": 4.36,
-   "original": "SC01/audio/SC01_01_Where_Is_She_From_Joana.mp3",
-   "original_bytes": 70261,
-   "low": "SC01/audio/SC01_01_Where_Is_She_From_Joana.low.mp3",
-   "low_bytes": 26401,
-   "captions": "SC01/audio/SC01_01_Where_Is_She_From_Joana.vtt",
-   "cue_method": "elevenlabs-assembled",
-   "cues_verified_by_ear": false
-  },
-  {
-   "lesson": "SC01",
-   "key": "SC01_Paulo",
-   "source": "Final_Social_Club_01/05_Media/Audio/SC01_02_Where_Is_He_From_Paulo.mp3",
-   "source_md5": "671726a9d1abe5fd17e0023babbb1a3d",
-   "duration": 3.16,
-   "original": "SC01/audio/SC01_02_Where_Is_He_From_Paulo.mp3",
-   "original_bytes": 51035,
-   "low": "SC01/audio/SC01_02_Where_Is_He_From_Paulo.low.mp3",
-   "low_bytes": 19192,
-   "captions": "SC01/audio/SC01_02_Where_Is_He_From_Paulo.vtt",
-   "cue_method": "elevenlabs-assembled",
-   "cues_verified_by_ear": false
-  },
-  {
-   "lesson": "SC01",
-   "key": "SC01_Lima",
-   "source": "Final_Social_Club_01/05_Media/Audio/SC01_03_Listen_and_Choose_Lima.mp3",
-   "source_md5": "8456f545ccea74a9ac5c79917c043e35",
-   "duration": 3.03,
-   "original": "SC01/audio/SC01_03_Listen_and_Choose_Lima.mp3",
-   "original_bytes": 48945,
-   "low": "SC01/audio/SC01_03_Listen_and_Choose_Lima.low.mp3",
-   "low_bytes": 18408,
-   "captions": "SC01/audio/SC01_03_Listen_and_Choose_Lima.vtt",
-   "cue_method": "elevenlabs-assembled",
-   "cues_verified_by_ear": false
-  },
-  {
-   "lesson": "SC01",
-   "key": "SC01_Registration",
-   "source": "Final_Social_Club_01/05_Media/Audio/SC01_04_Registration_Dialogue.mp3",
-   "source_md5": "6aff25c9df9d108a9a9303b75ff7c3e1",
-   "duration": 26.85,
-   "original": "SC01/audio/SC01_04_Registration_Dialogue.mp3",
-   "original_bytes": 430124,
-   "low": "SC01/audio/SC01_04_Registration_Dialogue.low.mp3",
-   "low_bytes": 161350,
-   "captions": "SC01/audio/SC01_04_Registration_Dialogue.vtt",
-   "cue_method": "elevenlabs-assembled",
-   "cues_verified_by_ear": false
-  },
-  {
-   "lesson": "SC01",
-   "key": "SC01_Introduce",
-   "source": "Final_Social_Club_01/05_Media/Audio/SC01_05_Introduce_Someone.mp3",
-   "source_md5": "32a4d82175cb413f1ca354a651590cb9",
-   "duration": 11.68,
-   "original": "SC01/audio/SC01_05_Introduce_Someone.mp3",
-   "original_bytes": 187289,
-   "low": "SC01/audio/SC01_05_Introduce_Someone.low.mp3",
-   "low_bytes": 70287,
-   "captions": "SC01/audio/SC01_05_Introduce_Someone.vtt",
-   "cue_method": "elevenlabs-assembled",
-   "cues_verified_by_ear": false
-  },
-  {
-   "lesson": "SC01",
-   "key": "SC01_Ines",
-   "source": "Final_Social_Club_01/05_Media/Audio/SC01_Ines.mp3",
-   "source_md5": "89a0693eb80bfecf0dd9acc790c913a1",
-   "duration": 3.68,
-   "original": "SC01/audio/SC01_Ines.mp3",
-   "original_bytes": 59394,
-   "low": "SC01/audio/SC01_Ines.low.mp3",
-   "low_bytes": 22326,
-   "captions": "SC01/audio/SC01_Ines.vtt",
-   "cue_method": "elevenlabs-assembled",
-   "cues_verified_by_ear": false
-  },
-  {
-   "lesson": "SC01",
-   "key": "SC01_Carlos",
-   "source": "Final_Social_Club_01/05_Media/Audio/SC01_Carlos.mp3",
-   "source_md5": "267ed9e8603423027d94e9acfd0630c3",
-   "duration": 3.0,
-   "original": "SC01/audio/SC01_Carlos.mp3",
-   "original_bytes": 48527,
-   "low": "SC01/audio/SC01_Carlos.low.mp3",
-   "low_bytes": 18251,
-   "captions": "SC01/audio/SC01_Carlos.vtt",
-   "cue_method": "elevenlabs-assembled",
-   "cues_verified_by_ear": false
-  }
- ],
- "video": [
-  {
-   "lesson": "L01",
-   "key": "L01_Video_Silent",
-   "source": "Final_Lesson_01/05_Media/Video/L01_Video_Silent.mp4",
-   "source_md5": "b4da731c8f3ff6992d5e89993fd0dc66",
-   "duration": 45.93,
-   "has_audio": false,
-   "renditions": {
-    "540p": {
-     "path": "L01/video/L01_Video_Silent.540p.mp4",
-     "bytes": 2823532
+  "images": [
+    {
+      "lesson": "L01",
+      "key": "cover",
+      "source": "L01 deck ppt/media/image-1-1.jpg",
+      "source_md5": "950d4ff20d303b08e0f683de432cdbd8",
+      "sm": {
+        "path": "L01/img/cover.sm.webp",
+        "bytes": 25596,
+        "width": 640,
+        "height": 360
+      },
+      "lg": {
+        "path": "L01/img/cover.lg.webp",
+        "bytes": 82076,
+        "width": 1280,
+        "height": 720
+      }
     },
-    "360p": {
-     "path": "L01/video/L01_Video_Silent.360p.mp4",
-     "bytes": 1214125
-    }
-   },
-   "poster": "L01/video/L01_Video_Silent.poster.webp",
-   "captions": null
-  },
-  {
-   "lesson": "L01",
-   "key": "L01_Video_Extract",
-   "source": "Final_Lesson_01/05_Media/Video/L01_Video_Extract_0015-0035.mp4",
-   "source_md5": "6d232431df2474619ee05ff8ef35177c",
-   "duration": 20.0,
-   "has_audio": true,
-   "renditions": {
-    "540p": {
-     "path": "L01/video/L01_Video_Extract.540p.mp4",
-     "bytes": 1466586
+    {
+      "lesson": "L01",
+      "key": "alex",
+      "source": "L01 deck ppt/media/image-2-3.jpg",
+      "source_md5": "899885f6099c4a352eb7852700252df3",
+      "sm": {
+        "path": "L01/img/alex.sm.webp",
+        "bytes": 11074,
+        "width": 288,
+        "height": 360
+      },
+      "lg": {
+        "path": "L01/img/alex.lg.webp",
+        "bytes": 11074,
+        "width": 288,
+        "height": 360
+      }
     },
-    "360p": {
-     "path": "L01/video/L01_Video_Extract.360p.mp4",
-     "bytes": 722708
-    }
-   },
-   "poster": "L01/video/L01_Video_Extract.poster.webp",
-   "captions": null
-  },
-  {
-   "lesson": "L02",
-   "key": "L02_Where_Are_You_From",
-   "source": "Final_Lesson_02/05_Media/Video/L02_Where_Are_You_From.mp4",
-   "source_md5": "c15fdb71c8f2ae27d14d38dc63dc6df1",
-   "duration": 87.21,
-   "has_audio": true,
-   "renditions": {
-    "540p": {
-     "path": "L02/video/L02_Where_Are_You_From.540p.mp4",
-     "bytes": 5926382
+    {
+      "lesson": "L01",
+      "key": "mia",
+      "source": "L01 deck ppt/media/image-3-3.jpg",
+      "source_md5": "61ea6decdc4359ea3ab68c53c0cfcaed",
+      "sm": {
+        "path": "L01/img/mia.sm.webp",
+        "bytes": 8264,
+        "width": 253,
+        "height": 316
+      },
+      "lg": {
+        "path": "L01/img/mia.lg.webp",
+        "bytes": 8264,
+        "width": 253,
+        "height": 316
+      }
     },
-    "360p": {
-     "path": "L02/video/L02_Where_Are_You_From.360p.mp4",
-     "bytes": 2811763
-    }
-   },
-   "poster": "L02/video/L02_Where_Are_You_From.poster.webp",
-   "captions": null
-  },
-  {
-   "lesson": "L02",
-   "key": "L02_Countries_Song",
-   "source": "Final_Lesson_02/05_Media/Video/L02_Countries_Song.mp4",
-   "source_md5": "45561d4fc218478ee23d245b09b5ba01",
-   "duration": 207.65,
-   "has_audio": true,
-   "renditions": {
-    "540p": {
-     "path": "L02/video/L02_Countries_Song.540p.mp4",
-     "bytes": 6620459
+    {
+      "lesson": "L01",
+      "key": "teacher_carlos",
+      "source": "L01 deck ppt/media/image-4-3.jpg",
+      "source_md5": "80fb184f1a539f19e2ef303e7a88e0e2",
+      "sm": {
+        "path": "L01/img/teacher_carlos.sm.webp",
+        "bytes": 18412,
+        "width": 640,
+        "height": 800
+      },
+      "lg": {
+        "path": "L01/img/teacher_carlos.lg.webp",
+        "bytes": 29310,
+        "width": 800,
+        "height": 1000
+      }
     },
-    "360p": {
-     "path": "L02/video/L02_Countries_Song.360p.mp4",
-     "bytes": 3778317
+    {
+      "lesson": "L01",
+      "key": "hello_circle",
+      "source": "L01 deck ppt/media/image-5-3.jpg",
+      "source_md5": "540fcfcdb0da63706206240241d8c101",
+      "sm": {
+        "path": "L01/img/hello_circle.sm.webp",
+        "bytes": 24336,
+        "width": 640,
+        "height": 424
+      },
+      "lg": {
+        "path": "L01/img/hello_circle.lg.webp",
+        "bytes": 30756,
+        "width": 760,
+        "height": 504
+      }
+    },
+    {
+      "lesson": "L01",
+      "key": "video1_poster",
+      "source": "L01 deck ppt/media/image-6-5.png",
+      "source_md5": "0a957603a8a7e3c92d98f7e8a8e90ce7",
+      "sm": {
+        "path": "L01/img/video1_poster.sm.webp",
+        "bytes": 28244,
+        "width": 640,
+        "height": 360
+      },
+      "lg": {
+        "path": "L01/img/video1_poster.lg.webp",
+        "bytes": 74440,
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "lesson": "L01",
+      "key": "scene_door",
+      "source": "L01 deck ppt/media/image-6-6.jpg",
+      "source_md5": "9bac324496b807bd26372b861ca8d7e3",
+      "sm": {
+        "path": "L01/img/scene_door.sm.webp",
+        "bytes": 15614,
+        "width": 640,
+        "height": 360
+      },
+      "lg": {
+        "path": "L01/img/scene_door.lg.webp",
+        "bytes": 35952,
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "lesson": "L01",
+      "key": "scene_reception",
+      "source": "L01 deck ppt/media/image-6-7.jpg",
+      "source_md5": "726f7536522952dceaf3e4a517db57bf",
+      "sm": {
+        "path": "L01/img/scene_reception.sm.webp",
+        "bytes": 17700,
+        "width": 640,
+        "height": 360
+      },
+      "lg": {
+        "path": "L01/img/scene_reception.lg.webp",
+        "bytes": 41130,
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "lesson": "L01",
+      "key": "scene_corridor",
+      "source": "L01 deck ppt/media/image-6-8.jpg",
+      "source_md5": "1b562ea069dd219fb75f3173c217f158",
+      "sm": {
+        "path": "L01/img/scene_corridor.sm.webp",
+        "bytes": 14402,
+        "width": 640,
+        "height": 360
+      },
+      "lg": {
+        "path": "L01/img/scene_corridor.lg.webp",
+        "bytes": 30282,
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "lesson": "L01",
+      "key": "video2_poster",
+      "source": "L01 deck ppt/media/image-7-5.png",
+      "source_md5": "14d948caef3754710b87cca0ce9717a3",
+      "sm": {
+        "path": "L01/img/video2_poster.sm.webp",
+        "bytes": 13516,
+        "width": 640,
+        "height": 360
+      },
+      "lg": {
+        "path": "L01/img/video2_poster.lg.webp",
+        "bytes": 29310,
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "lesson": "L01",
+      "key": "secret_name",
+      "source": "L01 deck ppt/media/image-8-3.jpg",
+      "source_md5": "627eab14d025addfd9b8a7449bee7266",
+      "sm": {
+        "path": "L01/img/secret_name.sm.webp",
+        "bytes": 27344,
+        "width": 640,
+        "height": 424
+      },
+      "lg": {
+        "path": "L01/img/secret_name.lg.webp",
+        "bytes": 34572,
+        "width": 760,
+        "height": 504
+      }
+    },
+    {
+      "lesson": "L01",
+      "key": "nia",
+      "source": "L01 deck ppt/media/image-9-3.jpg",
+      "source_md5": "aa3068adf3b7159edc8379ff876014af",
+      "sm": {
+        "path": "L01/img/nia.sm.webp",
+        "bytes": 10020,
+        "width": 265,
+        "height": 331
+      },
+      "lg": {
+        "path": "L01/img/nia.lg.webp",
+        "bytes": 10020,
+        "width": 265,
+        "height": 331
+      }
+    },
+    {
+      "lesson": "L01",
+      "key": "nia_alex_reception",
+      "source": "L01 deck ppt/media/image-13-6.jpg",
+      "source_md5": "f415f63e300ee816a05fb4e1905d3707",
+      "sm": {
+        "path": "L01/img/nia_alex_reception.sm.webp",
+        "bytes": 25524,
+        "width": 640,
+        "height": 427
+      },
+      "lg": {
+        "path": "L01/img/nia_alex_reception.lg.webp",
+        "bytes": 31176,
+        "width": 750,
+        "height": 500
+      }
+    },
+    {
+      "lesson": "L01",
+      "key": "alex_mia_corridor",
+      "source": "L01 deck ppt/media/image-15-3.jpg",
+      "source_md5": "8409ab3efd0ab6134d8800d32b40ebc1",
+      "sm": {
+        "path": "L01/img/alex_mia_corridor.sm.webp",
+        "bytes": 27810,
+        "width": 640,
+        "height": 427
+      },
+      "lg": {
+        "path": "L01/img/alex_mia_corridor.lg.webp",
+        "bytes": 35476,
+        "width": 750,
+        "height": 500
+      }
+    },
+    {
+      "lesson": "L01",
+      "key": "carlos_badge",
+      "source": "L01 deck ppt/media/image-18-3.jpg",
+      "source_md5": "1d109637f7575db6010346e3cac1491a",
+      "sm": {
+        "path": "L01/img/carlos_badge.sm.webp",
+        "bytes": 12468,
+        "width": 640,
+        "height": 427
+      },
+      "lg": {
+        "path": "L01/img/carlos_badge.lg.webp",
+        "bytes": 29942,
+        "width": 1280,
+        "height": 853
+      }
+    },
+    {
+      "lesson": "L01",
+      "key": "mia_badge",
+      "source": "L01 deck ppt/media/image-24-3.jpg",
+      "source_md5": "5a8e79d755fd9d4a6f6fa328c0fcac4a",
+      "sm": {
+        "path": "L01/img/mia_badge.sm.webp",
+        "bytes": 23136,
+        "width": 640,
+        "height": 360
+      },
+      "lg": {
+        "path": "L01/img/mia_badge.lg.webp",
+        "bytes": 65276,
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "lesson": "L01",
+      "key": "classroom_door",
+      "source": "L01 deck ppt/media/image-25-3.jpg",
+      "source_md5": "b0e94705e3c98f5cbafb624a32d396a8",
+      "sm": {
+        "path": "L01/img/classroom_door.sm.webp",
+        "bytes": 28520,
+        "width": 640,
+        "height": 427
+      },
+      "lg": {
+        "path": "L01/img/classroom_door.lg.webp",
+        "bytes": 35444,
+        "width": 750,
+        "height": 500
+      }
+    },
+    {
+      "lesson": "L01",
+      "key": "welcome_desk",
+      "source": "L01 deck ppt/media/image-26-3.jpg",
+      "source_md5": "f415f63e300ee816a05fb4e1905d3707",
+      "sm": {
+        "path": "L01/img/welcome_desk.sm.webp",
+        "bytes": 25524,
+        "width": 640,
+        "height": 427
+      },
+      "lg": {
+        "path": "L01/img/welcome_desk.lg.webp",
+        "bytes": 31176,
+        "width": 750,
+        "height": 500
+      }
+    },
+    {
+      "lesson": "L01",
+      "key": "beatriz",
+      "source": "L01 deck ppt/media/image-27-3.jpg",
+      "source_md5": "5055b593f4d54ccbaab6497880d61ee5",
+      "sm": {
+        "path": "L01/img/beatriz.sm.webp",
+        "bytes": 5122,
+        "width": 196,
+        "height": 246
+      },
+      "lg": {
+        "path": "L01/img/beatriz.lg.webp",
+        "bytes": 5122,
+        "width": 196,
+        "height": 246
+      }
+    },
+    {
+      "lesson": "L01",
+      "key": "mateus",
+      "source": "L01 deck ppt/media/image-28-3.jpg",
+      "source_md5": "dd81d7d05c401decc5962f8927b4b765",
+      "sm": {
+        "path": "L01/img/mateus.sm.webp",
+        "bytes": 3472,
+        "width": 178,
+        "height": 223
+      },
+      "lg": {
+        "path": "L01/img/mateus.lg.webp",
+        "bytes": 3472,
+        "width": 178,
+        "height": 223
+      }
+    },
+    {
+      "lesson": "L01",
+      "key": "beatriz_mateus",
+      "source": "L01 deck ppt/media/image-29-3.jpg",
+      "source_md5": "8d8ff3a93483cb48ee575c363f8451af",
+      "sm": {
+        "path": "L01/img/beatriz_mateus.sm.webp",
+        "bytes": 30566,
+        "width": 640,
+        "height": 424
+      },
+      "lg": {
+        "path": "L01/img/beatriz_mateus.lg.webp",
+        "bytes": 39352,
+        "width": 760,
+        "height": 504
+      }
+    },
+    {
+      "lesson": "L01",
+      "key": "nia_mateus",
+      "source": "L01 deck ppt/media/image-30-3.jpg",
+      "source_md5": "bea601d63540654184dae5f56fb69dc0",
+      "sm": {
+        "path": "L01/img/nia_mateus.sm.webp",
+        "bytes": 20722,
+        "width": 640,
+        "height": 424
+      },
+      "lg": {
+        "path": "L01/img/nia_mateus.lg.webp",
+        "bytes": 26216,
+        "width": 760,
+        "height": 504
+      }
+    },
+    {
+      "lesson": "L01",
+      "key": "your_turn",
+      "source": "L01 deck ppt/media/image-31-3.jpg",
+      "source_md5": "594b66489bb67b2ddfabebf6f3735c37",
+      "sm": {
+        "path": "L01/img/your_turn.sm.webp",
+        "bytes": 26716,
+        "width": 640,
+        "height": 427
+      },
+      "lg": {
+        "path": "L01/img/your_turn.lg.webp",
+        "bytes": 33886,
+        "width": 750,
+        "height": 500
+      }
+    },
+    {
+      "lesson": "L01",
+      "key": "blank_badge",
+      "source": "L01 deck ppt/media/image-31-4.jpg",
+      "source_md5": "e8494fc307c1179c943c44354d19f5b5",
+      "sm": {
+        "path": "L01/img/blank_badge.sm.webp",
+        "bytes": 10446,
+        "width": 640,
+        "height": 427
+      },
+      "lg": {
+        "path": "L01/img/blank_badge.lg.webp",
+        "bytes": 26312,
+        "width": 1280,
+        "height": 853
+      }
+    },
+    {
+      "lesson": "L01",
+      "key": "after_class",
+      "source": "L01 deck ppt/media/image-37-3.jpg",
+      "source_md5": "fa181527a4064a88460517105e0ec4a0",
+      "sm": {
+        "path": "L01/img/after_class.sm.webp",
+        "bytes": 24204,
+        "width": 640,
+        "height": 427
+      },
+      "lg": {
+        "path": "L01/img/after_class.lg.webp",
+        "bytes": 29862,
+        "width": 750,
+        "height": 500
+      }
+    },
+    {
+      "lesson": "L01",
+      "key": "is_this_my_class",
+      "source": "L01 deck ppt/media/image-45-3.jpg",
+      "source_md5": "328efcdd95290e9387bc30ba0da004aa",
+      "sm": {
+        "path": "L01/img/is_this_my_class.sm.webp",
+        "bytes": 26734,
+        "width": 640,
+        "height": 427
+      },
+      "lg": {
+        "path": "L01/img/is_this_my_class.lg.webp",
+        "bytes": 33774,
+        "width": 750,
+        "height": 500
+      }
+    },
+    {
+      "lesson": "L01",
+      "key": "in_the_classroom",
+      "source": "L01 deck ppt/media/image-46-3.jpg",
+      "source_md5": "dbb3883d4065e46a74a14db5ab669768",
+      "sm": {
+        "path": "L01/img/in_the_classroom.sm.webp",
+        "bytes": 26488,
+        "width": 640,
+        "height": 427
+      },
+      "lg": {
+        "path": "L01/img/in_the_classroom.lg.webp",
+        "bytes": 34376,
+        "width": 750,
+        "height": 500
+      }
+    },
+    {
+      "lesson": "L02",
+      "key": "cover",
+      "source": "L02 deck ppt/media/image-1-1.jpg",
+      "source_md5": "950d4ff20d303b08e0f683de432cdbd8",
+      "sm": {
+        "path": "L02/img/cover.sm.webp",
+        "bytes": 25596,
+        "width": 640,
+        "height": 360
+      },
+      "lg": {
+        "path": "L02/img/cover.lg.webp",
+        "bytes": 82076,
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "lesson": "L02",
+      "key": "classroom_two",
+      "source": "L02 deck ppt/media/image-2-3.jpg",
+      "source_md5": "49587557829cf2ab692b590aef3262f2",
+      "sm": {
+        "path": "L02/img/classroom_two.sm.webp",
+        "bytes": 33646,
+        "width": 640,
+        "height": 360
+      },
+      "lg": {
+        "path": "L02/img/classroom_two.lg.webp",
+        "bytes": 86616,
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "lesson": "L02",
+      "key": "alex_mia_scene",
+      "source": "L02 deck ppt/media/image-3-3.jpg",
+      "source_md5": "9b0986b395a5acd128a9d30cac89e9db",
+      "sm": {
+        "path": "L02/img/alex_mia_scene.sm.webp",
+        "bytes": 15860,
+        "width": 640,
+        "height": 360
+      },
+      "lg": {
+        "path": "L02/img/alex_mia_scene.lg.webp",
+        "bytes": 38980,
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "lesson": "L02",
+      "key": "video_poster",
+      "source": "L02 deck ppt/media/image-4-5.png",
+      "source_md5": "2e4c31e68ddee83cd3bae8b5c4b7df31",
+      "sm": {
+        "path": "L02/img/video_poster.sm.webp",
+        "bytes": 25068,
+        "width": 640,
+        "height": 360
+      },
+      "lg": {
+        "path": "L02/img/video_poster.lg.webp",
+        "bytes": 58050,
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "lesson": "L02",
+      "key": "city_angola",
+      "source": "L02 deck ppt/media/image-6-3.jpg",
+      "source_md5": "4579ef0c3d2d73a78551174f91c52bac",
+      "sm": {
+        "path": "L02/img/city_angola.sm.webp",
+        "bytes": 20184,
+        "width": 640,
+        "height": 139
+      },
+      "lg": {
+        "path": "L02/img/city_angola.lg.webp",
+        "bytes": 71582,
+        "width": 1280,
+        "height": 278
+      }
+    },
+    {
+      "lesson": "L02",
+      "key": "city_portugal",
+      "source": "L02 deck ppt/media/image-7-3.jpg",
+      "source_md5": "703651d79d6d7219d0d8316ed8c5a96c",
+      "sm": {
+        "path": "L02/img/city_portugal.sm.webp",
+        "bytes": 14910,
+        "width": 640,
+        "height": 137
+      },
+      "lg": {
+        "path": "L02/img/city_portugal.lg.webp",
+        "bytes": 49030,
+        "width": 1280,
+        "height": 273
+      }
+    },
+    {
+      "lesson": "L02",
+      "key": "city_mozambique",
+      "source": "L02 deck ppt/media/image-8-3.jpg",
+      "source_md5": "2cb57edbe77ca77cad07a1d0923d0fb8",
+      "sm": {
+        "path": "L02/img/city_mozambique.sm.webp",
+        "bytes": 21118,
+        "width": 640,
+        "height": 139
+      },
+      "lg": {
+        "path": "L02/img/city_mozambique.lg.webp",
+        "bytes": 72394,
+        "width": 1280,
+        "height": 278
+      }
+    },
+    {
+      "lesson": "L02",
+      "key": "city_cape_verde",
+      "source": "L02 deck ppt/media/image-9-3.jpg",
+      "source_md5": "9ad4ab74dd2aa4218e6aeda48713700c",
+      "sm": {
+        "path": "L02/img/city_cape_verde.sm.webp",
+        "bytes": 26214,
+        "width": 640,
+        "height": 139
+      },
+      "lg": {
+        "path": "L02/img/city_cape_verde.lg.webp",
+        "bytes": 87956,
+        "width": 1280,
+        "height": 278
+      }
+    },
+    {
+      "lesson": "L02",
+      "key": "city_brazil",
+      "source": "L02 deck ppt/media/image-10-3.jpg",
+      "source_md5": "ff32e041b9e661d67f2a701e06532c5d",
+      "sm": {
+        "path": "L02/img/city_brazil.sm.webp",
+        "bytes": 19832,
+        "width": 640,
+        "height": 137
+      },
+      "lg": {
+        "path": "L02/img/city_brazil.lg.webp",
+        "bytes": 66320,
+        "width": 1280,
+        "height": 273
+      }
+    },
+    {
+      "lesson": "L02",
+      "key": "flag_angola",
+      "source": "L02 deck ppt/media/image-16-3.png",
+      "source_md5": "2217314b54a0aa9405fbf0408dbd9212",
+      "sm": {
+        "path": "L02/img/flag_angola.sm.webp",
+        "bytes": 5546,
+        "width": 640,
+        "height": 427
+      },
+      "lg": {
+        "path": "L02/img/flag_angola.lg.webp",
+        "bytes": 5546,
+        "width": 640,
+        "height": 427
+      }
+    },
+    {
+      "lesson": "L02",
+      "key": "flag_portugal",
+      "source": "L02 deck ppt/media/image-16-4.png",
+      "source_md5": "af337a5266c4d2a86a6d1979cfe71b78",
+      "sm": {
+        "path": "L02/img/flag_portugal.sm.webp",
+        "bytes": 11646,
+        "width": 640,
+        "height": 427
+      },
+      "lg": {
+        "path": "L02/img/flag_portugal.lg.webp",
+        "bytes": 11646,
+        "width": 640,
+        "height": 427
+      }
+    },
+    {
+      "lesson": "L02",
+      "key": "flag_mozambique",
+      "source": "L02 deck ppt/media/image-16-5.png",
+      "source_md5": "ad4fea9cf0bd0c421583f653e16e18ee",
+      "sm": {
+        "path": "L02/img/flag_mozambique.sm.webp",
+        "bytes": 6622,
+        "width": 640,
+        "height": 427
+      },
+      "lg": {
+        "path": "L02/img/flag_mozambique.lg.webp",
+        "bytes": 6622,
+        "width": 640,
+        "height": 427
+      }
+    },
+    {
+      "lesson": "L02",
+      "key": "flag_cape_verde",
+      "source": "L02 deck ppt/media/image-16-6.png",
+      "source_md5": "9ab36d493f764425e71b8d1dab3419f2",
+      "sm": {
+        "path": "L02/img/flag_cape_verde.sm.webp",
+        "bytes": 3942,
+        "width": 640,
+        "height": 376
+      },
+      "lg": {
+        "path": "L02/img/flag_cape_verde.lg.webp",
+        "bytes": 3942,
+        "width": 640,
+        "height": 376
+      }
+    },
+    {
+      "lesson": "L02",
+      "key": "flag_brazil",
+      "source": "L02 deck ppt/media/image-16-7.png",
+      "source_md5": "e289ceb7140bf9dfdcebe9d88a4ab2d8",
+      "sm": {
+        "path": "L02/img/flag_brazil.sm.webp",
+        "bytes": 9398,
+        "width": 640,
+        "height": 448
+      },
+      "lg": {
+        "path": "L02/img/flag_brazil.lg.webp",
+        "bytes": 9398,
+        "width": 640,
+        "height": 448
+      }
+    },
+    {
+      "lesson": "L02",
+      "key": "alex_mia_crop",
+      "source": "L02 deck ppt/media/image-14-3.jpg",
+      "source_md5": "130e7390031f378c6b47b525fcd493f9",
+      "sm": {
+        "path": "L02/img/alex_mia_crop.sm.webp",
+        "bytes": 25824,
+        "width": 640,
+        "height": 508
+      },
+      "lg": {
+        "path": "L02/img/alex_mia_crop.lg.webp",
+        "bytes": 54100,
+        "width": 1280,
+        "height": 1016
+      }
+    },
+    {
+      "lesson": "L02",
+      "key": "frame_alex",
+      "source": "L02 deck ppt/media/image-19-3.jpg",
+      "source_md5": "bcaecc37645b5cf94a7afc38da5856ed",
+      "sm": {
+        "path": "L02/img/frame_alex.sm.webp",
+        "bytes": 12082,
+        "width": 640,
+        "height": 480
+      },
+      "lg": {
+        "path": "L02/img/frame_alex.lg.webp",
+        "bytes": 26778,
+        "width": 1200,
+        "height": 900
+      }
+    },
+    {
+      "lesson": "L02",
+      "key": "frame_mia",
+      "source": "L02 deck ppt/media/image-20-3.jpg",
+      "source_md5": "499452c5afce208650eb3f353e358c8e",
+      "sm": {
+        "path": "L02/img/frame_mia.sm.webp",
+        "bytes": 12250,
+        "width": 640,
+        "height": 480
+      },
+      "lg": {
+        "path": "L02/img/frame_mia.lg.webp",
+        "bytes": 26222,
+        "width": 1200,
+        "height": 900
+      }
+    },
+    {
+      "lesson": "L02",
+      "key": "car",
+      "source": "L02 deck ppt/media/image-21-3.jpg",
+      "source_md5": "c716261e6e742dc2256bae7b3815eafa",
+      "sm": {
+        "path": "L02/img/car.sm.webp",
+        "bytes": 20964,
+        "width": 640,
+        "height": 480
+      },
+      "lg": {
+        "path": "L02/img/car.lg.webp",
+        "bytes": 53306,
+        "width": 1200,
+        "height": 900
+      }
+    },
+    {
+      "lesson": "L02",
+      "key": "flag_china",
+      "source": "L02 deck ppt/media/image-21-4.png",
+      "source_md5": "8da4a47d9a0a052c04584db43f72ab98",
+      "sm": {
+        "path": "L02/img/flag_china.sm.webp",
+        "bytes": 3374,
+        "width": 640,
+        "height": 427
+      },
+      "lg": {
+        "path": "L02/img/flag_china.lg.webp",
+        "bytes": 3374,
+        "width": 640,
+        "height": 427
+      }
+    },
+    {
+      "lesson": "L02",
+      "key": "frame_woman_brazil",
+      "source": "L02 deck ppt/media/image-35-4.jpg",
+      "source_md5": "75c6c5aa0cd3500cfe230b34c8603e70",
+      "sm": {
+        "path": "L02/img/frame_woman_brazil.sm.webp",
+        "bytes": 16066,
+        "width": 640,
+        "height": 480
+      },
+      "lg": {
+        "path": "L02/img/frame_woman_brazil.lg.webp",
+        "bytes": 33840,
+        "width": 1200,
+        "height": 900
+      }
+    },
+    {
+      "lesson": "L02",
+      "key": "frame_man_mozambique",
+      "source": "L02 deck ppt/media/image-35-5.jpg",
+      "source_md5": "b22cfd078fb514f41d5893d6753f08e0",
+      "sm": {
+        "path": "L02/img/frame_man_mozambique.sm.webp",
+        "bytes": 14874,
+        "width": 640,
+        "height": 480
+      },
+      "lg": {
+        "path": "L02/img/frame_man_mozambique.lg.webp",
+        "bytes": 30594,
+        "width": 1200,
+        "height": 900
+      }
+    },
+    {
+      "lesson": "L02",
+      "key": "car_small",
+      "source": "L02 deck ppt/media/image-35-3.jpg",
+      "source_md5": "c716261e6e742dc2256bae7b3815eafa",
+      "sm": {
+        "path": "L02/img/car_small.sm.webp",
+        "bytes": 20964,
+        "width": 640,
+        "height": 480
+      },
+      "lg": {
+        "path": "L02/img/car_small.lg.webp",
+        "bytes": 53306,
+        "width": 1200,
+        "height": 900
+      }
+    },
+    {
+      "lesson": "L02",
+      "key": "group",
+      "source": "L02 deck ppt/media/image-28-3.jpg",
+      "source_md5": "9f5c0b5956407a8480d8131b62e06698",
+      "sm": {
+        "path": "L02/img/group.sm.webp",
+        "bytes": 32680,
+        "width": 640,
+        "height": 360
+      },
+      "lg": {
+        "path": "L02/img/group.lg.webp",
+        "bytes": 78648,
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "lesson": "L02",
+      "key": "portrait_alex",
+      "source": "L02 deck ppt/media/image-30-3.jpg",
+      "source_md5": "899885f6099c4a352eb7852700252df3",
+      "sm": {
+        "path": "L02/img/portrait_alex.sm.webp",
+        "bytes": 11074,
+        "width": 288,
+        "height": 360
+      },
+      "lg": {
+        "path": "L02/img/portrait_alex.lg.webp",
+        "bytes": 11074,
+        "width": 288,
+        "height": 360
+      }
+    },
+    {
+      "lesson": "L02",
+      "key": "portrait_mia",
+      "source": "L02 deck ppt/media/image-30-5.jpg",
+      "source_md5": "61ea6decdc4359ea3ab68c53c0cfcaed",
+      "sm": {
+        "path": "L02/img/portrait_mia.sm.webp",
+        "bytes": 8264,
+        "width": 253,
+        "height": 316
+      },
+      "lg": {
+        "path": "L02/img/portrait_mia.lg.webp",
+        "bytes": 8264,
+        "width": 253,
+        "height": 316
+      }
+    },
+    {
+      "lesson": "L02",
+      "key": "song_poster",
+      "source": "L02 deck ppt/media/image-38-5.png",
+      "source_md5": "d39a8289107978f4cfcd5e2703ddd67a",
+      "sm": {
+        "path": "L02/img/song_poster.sm.webp",
+        "bytes": 14658,
+        "width": 640,
+        "height": 360
+      },
+      "lg": {
+        "path": "L02/img/song_poster.lg.webp",
+        "bytes": 35508,
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "lesson": "L02",
+      "key": "classroom_scene",
+      "source": "L02 deck ppt/media/image-44-3.jpg",
+      "source_md5": "92a69f9395b3ee9bca83d2bd54c3c155",
+      "sm": {
+        "path": "L02/img/classroom_scene.sm.webp",
+        "bytes": 22078,
+        "width": 640,
+        "height": 360
+      },
+      "lg": {
+        "path": "L02/img/classroom_scene.lg.webp",
+        "bytes": 48754,
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "lesson": "L02",
+      "key": "beatriz",
+      "source": "L02 deck ppt/media/image-41-4.jpg",
+      "source_md5": "5055b593f4d54ccbaab6497880d61ee5",
+      "sm": {
+        "path": "L02/img/beatriz.sm.webp",
+        "bytes": 5122,
+        "width": 196,
+        "height": 246
+      },
+      "lg": {
+        "path": "L02/img/beatriz.lg.webp",
+        "bytes": 5122,
+        "width": 196,
+        "height": 246
+      }
+    },
+    {
+      "lesson": "L02",
+      "key": "teacher_carlos",
+      "source": "L02 deck ppt/media/image-43-3.jpg",
+      "source_md5": "80fb184f1a539f19e2ef303e7a88e0e2",
+      "sm": {
+        "path": "L02/img/teacher_carlos.sm.webp",
+        "bytes": 18412,
+        "width": 640,
+        "height": 800
+      },
+      "lg": {
+        "path": "L02/img/teacher_carlos.lg.webp",
+        "bytes": 29310,
+        "width": 800,
+        "height": 1000
+      }
+    },
+    {
+      "lesson": "L02",
+      "key": "city_nigeria",
+      "source": "L02 deck ppt/media/image-47-3.jpg",
+      "source_md5": "1d384b1af6d69b4cf51dd91d71dfc9e0",
+      "sm": {
+        "path": "L02/img/city_nigeria.sm.webp",
+        "bytes": 16276,
+        "width": 640,
+        "height": 139
+      },
+      "lg": {
+        "path": "L02/img/city_nigeria.lg.webp",
+        "bytes": 56308,
+        "width": 1280,
+        "height": 278
+      }
+    },
+    {
+      "lesson": "L02",
+      "key": "city_uk",
+      "source": "L02 deck ppt/media/image-47-5.jpg",
+      "source_md5": "d1d86f67557595ac525b5c29f633754c",
+      "sm": {
+        "path": "L02/img/city_uk.sm.webp",
+        "bytes": 18926,
+        "width": 640,
+        "height": 139
+      },
+      "lg": {
+        "path": "L02/img/city_uk.lg.webp",
+        "bytes": 58422,
+        "width": 1280,
+        "height": 278
+      }
+    },
+    {
+      "lesson": "L02",
+      "key": "city_usa",
+      "source": "L02 deck ppt/media/image-47-7.jpg",
+      "source_md5": "6d9886e7777559565eade99eb3ed7e0d",
+      "sm": {
+        "path": "L02/img/city_usa.sm.webp",
+        "bytes": 12764,
+        "width": 640,
+        "height": 137
+      },
+      "lg": {
+        "path": "L02/img/city_usa.lg.webp",
+        "bytes": 39606,
+        "width": 1280,
+        "height": 273
+      }
+    },
+    {
+      "lesson": "L02",
+      "key": "city_canada",
+      "source": "L02 deck ppt/media/image-47-9.jpg",
+      "source_md5": "2932d0db91ff159f7f4dcc7d2adddc67",
+      "sm": {
+        "path": "L02/img/city_canada.sm.webp",
+        "bytes": 13200,
+        "width": 640,
+        "height": 137
+      },
+      "lg": {
+        "path": "L02/img/city_canada.lg.webp",
+        "bytes": 45766,
+        "width": 1280,
+        "height": 273
+      }
+    },
+    {
+      "lesson": "L02",
+      "key": "city_china",
+      "source": "L02 deck ppt/media/image-47-11.jpg",
+      "source_md5": "fdf169b5ef2c7f2bd767edc04299e253",
+      "sm": {
+        "path": "L02/img/city_china.sm.webp",
+        "bytes": 23378,
+        "width": 640,
+        "height": 139
+      },
+      "lg": {
+        "path": "L02/img/city_china.lg.webp",
+        "bytes": 77624,
+        "width": 1280,
+        "height": 278
+      }
+    },
+    {
+      "lesson": "L02",
+      "key": "city_spain",
+      "source": "L02 deck ppt/media/image-48-3.jpg",
+      "source_md5": "e59629a91c8ffc55af9c200c5fa1cb7e",
+      "sm": {
+        "path": "L02/img/city_spain.sm.webp",
+        "bytes": 24832,
+        "width": 640,
+        "height": 139
+      },
+      "lg": {
+        "path": "L02/img/city_spain.lg.webp",
+        "bytes": 84826,
+        "width": 1280,
+        "height": 278
+      }
+    },
+    {
+      "lesson": "L02",
+      "key": "city_argentina",
+      "source": "L02 deck ppt/media/image-48-5.jpg",
+      "source_md5": "917399446d98f672f68fedd137696033",
+      "sm": {
+        "path": "L02/img/city_argentina.sm.webp",
+        "bytes": 25690,
+        "width": 640,
+        "height": 139
+      },
+      "lg": {
+        "path": "L02/img/city_argentina.lg.webp",
+        "bytes": 90978,
+        "width": 1280,
+        "height": 278
+      }
+    },
+    {
+      "lesson": "L02",
+      "key": "city_japan",
+      "source": "L02 deck ppt/media/image-48-7.jpg",
+      "source_md5": "5b98a3b47310475a69727fcf779ae57e",
+      "sm": {
+        "path": "L02/img/city_japan.sm.webp",
+        "bytes": 23704,
+        "width": 640,
+        "height": 137
+      },
+      "lg": {
+        "path": "L02/img/city_japan.lg.webp",
+        "bytes": 81168,
+        "width": 1280,
+        "height": 273
+      }
+    },
+    {
+      "lesson": "L02",
+      "key": "city_australia",
+      "source": "L02 deck ppt/media/image-48-9.jpg",
+      "source_md5": "3f91376ea06968a627d6148f13d64923",
+      "sm": {
+        "path": "L02/img/city_australia.sm.webp",
+        "bytes": 15008,
+        "width": 640,
+        "height": 139
+      },
+      "lg": {
+        "path": "L02/img/city_australia.lg.webp",
+        "bytes": 47824,
+        "width": 1280,
+        "height": 278
+      }
+    },
+    {
+      "lesson": "L02",
+      "key": "city_south_africa",
+      "source": "L02 deck ppt/media/image-48-11.jpg",
+      "source_md5": "ddfe59c25976e10c3247fb44b4af203f",
+      "sm": {
+        "path": "L02/img/city_south_africa.sm.webp",
+        "bytes": 19998,
+        "width": 640,
+        "height": 139
+      },
+      "lg": {
+        "path": "L02/img/city_south_africa.lg.webp",
+        "bytes": 69046,
+        "width": 1280,
+        "height": 278
+      }
+    },
+    {
+      "lesson": "SC01",
+      "key": "cover",
+      "source": "SC01 deck ppt/media/image42.jpg",
+      "source_md5": "2c5d976e34babe8f01620d5c7c23b3c3",
+      "sm": {
+        "path": "SC01/img/cover.sm.webp",
+        "bytes": 22256,
+        "width": 421,
+        "height": 576
+      },
+      "lg": {
+        "path": "SC01/img/cover.lg.webp",
+        "bytes": 22256,
+        "width": 421,
+        "height": 576
+      }
+    },
+    {
+      "lesson": "SC01",
+      "key": "terrace",
+      "source": "SC01 deck ppt/media/image4.jpg",
+      "source_md5": "25a7247b8809f53064f552a05b680fdc",
+      "sm": {
+        "path": "SC01/img/terrace.sm.webp",
+        "bytes": 46872,
+        "width": 640,
+        "height": 517
+      },
+      "lg": {
+        "path": "SC01/img/terrace.lg.webp",
+        "bytes": 108270,
+        "width": 1166,
+        "height": 941
+      }
+    },
+    {
+      "lesson": "SC01",
+      "key": "flag_angola",
+      "source": "SC01 deck ppt/media/image6.png",
+      "source_md5": "2217314b54a0aa9405fbf0408dbd9212",
+      "sm": {
+        "path": "SC01/img/flag_angola.sm.webp",
+        "bytes": 5546,
+        "width": 640,
+        "height": 427
+      },
+      "lg": {
+        "path": "SC01/img/flag_angola.lg.webp",
+        "bytes": 5546,
+        "width": 640,
+        "height": 427
+      }
+    },
+    {
+      "lesson": "SC01",
+      "key": "joana",
+      "source": "SC01 deck ppt/media/image7.jpg",
+      "source_md5": "c844c6119ba92ff19deae6b6740641c9",
+      "sm": {
+        "path": "SC01/img/joana.sm.webp",
+        "bytes": 19138,
+        "width": 640,
+        "height": 399
+      },
+      "lg": {
+        "path": "SC01/img/joana.lg.webp",
+        "bytes": 39772,
+        "width": 1122,
+        "height": 700
+      }
+    },
+    {
+      "lesson": "SC01",
+      "key": "paulo",
+      "source": "SC01 deck ppt/media/image9.png",
+      "source_md5": "3a265085bb60e7412642e8a4658912d3",
+      "sm": {
+        "path": "SC01/img/paulo.sm.webp",
+        "bytes": 43910,
+        "width": 640,
+        "height": 800
+      },
+      "lg": {
+        "path": "SC01/img/paulo.lg.webp",
+        "bytes": 93146,
+        "width": 1122,
+        "height": 1402
+      }
+    },
+    {
+      "lesson": "SC01",
+      "key": "spelling",
+      "source": "SC01 deck ppt/media/image10.jpg",
+      "source_md5": "dc739f486eed9e4d19bba147b6815702",
+      "sm": {
+        "path": "SC01/img/spelling.sm.webp",
+        "bytes": 38078,
+        "width": 640,
+        "height": 529
+      },
+      "lg": {
+        "path": "SC01/img/spelling.lg.webp",
+        "bytes": 107428,
+        "width": 1239,
+        "height": 1024
+      }
+    },
+    {
+      "lesson": "SC01",
+      "key": "sara_card",
+      "source": "SC01 deck ppt/media/image11.png",
+      "source_md5": "163da45d98a686cd178f8a2eec61da48",
+      "sm": {
+        "path": "SC01/img/sara_card.sm.webp",
+        "bytes": 23634,
+        "width": 640,
+        "height": 453
+      },
+      "lg": {
+        "path": "SC01/img/sara_card.lg.webp",
+        "bytes": 48984,
+        "width": 1155,
+        "height": 817
+      }
+    },
+    {
+      "lesson": "SC01",
+      "key": "guest_card_example",
+      "source": "SC01 deck ppt/media/image12.png",
+      "source_md5": "1fb3c5b8f4a7bbaf1b97aee29654e2e3",
+      "sm": {
+        "path": "SC01/img/guest_card_example.sm.webp",
+        "bytes": 17824,
+        "width": 640,
+        "height": 427
+      },
+      "lg": {
+        "path": "SC01/img/guest_card_example.lg.webp",
+        "bytes": 43224,
+        "width": 1280,
+        "height": 853
+      }
+    },
+    {
+      "lesson": "SC01",
+      "key": "card_sara_dias",
+      "source": "SC01 deck ppt/media/image15.png",
+      "source_md5": "76f81b9d0f33584e326adee814dc4c9f",
+      "sm": {
+        "path": "SC01/img/card_sara_dias.sm.webp",
+        "bytes": 8406,
+        "width": 640,
+        "height": 451
+      },
+      "lg": {
+        "path": "SC01/img/card_sara_dias.lg.webp",
+        "bytes": 18740,
+        "width": 1220,
+        "height": 860
+      }
+    },
+    {
+      "lesson": "SC01",
+      "key": "card_ines_costa",
+      "source": "SC01 deck ppt/media/image17.png",
+      "source_md5": "4fade2175a81db3bb33e651a385206ae",
+      "sm": {
+        "path": "SC01/img/card_ines_costa.sm.webp",
+        "bytes": 8082,
+        "width": 640,
+        "height": 451
+      },
+      "lg": {
+        "path": "SC01/img/card_ines_costa.lg.webp",
+        "bytes": 16120,
+        "width": 1220,
+        "height": 860
+      }
+    },
+    {
+      "lesson": "SC01",
+      "key": "card_joana_mota",
+      "source": "SC01 deck ppt/media/image19.png",
+      "source_md5": "fcb378eab331891788f4ffec237bcc4d",
+      "sm": {
+        "path": "SC01/img/card_joana_mota.sm.webp",
+        "bytes": 9146,
+        "width": 640,
+        "height": 451
+      },
+      "lg": {
+        "path": "SC01/img/card_joana_mota.lg.webp",
+        "bytes": 19936,
+        "width": 1220,
+        "height": 860
+      }
+    },
+    {
+      "lesson": "SC01",
+      "key": "card_paulo_melo",
+      "source": "SC01 deck ppt/media/image21.png",
+      "source_md5": "9bd36cb1c443d36c998cd49d896788a0",
+      "sm": {
+        "path": "SC01/img/card_paulo_melo.sm.webp",
+        "bytes": 9836,
+        "width": 640,
+        "height": 451
+      },
+      "lg": {
+        "path": "SC01/img/card_paulo_melo.lg.webp",
+        "bytes": 21132,
+        "width": 1220,
+        "height": 860
+      }
+    },
+    {
+      "lesson": "SC01",
+      "key": "card_daniel_pires",
+      "source": "SC01 deck ppt/media/image23.png",
+      "source_md5": "60ddfb3809f9dcbb87ea4c6f1b888823",
+      "sm": {
+        "path": "SC01/img/card_daniel_pires.sm.webp",
+        "bytes": 7990,
+        "width": 640,
+        "height": 451
+      },
+      "lg": {
+        "path": "SC01/img/card_daniel_pires.lg.webp",
+        "bytes": 16498,
+        "width": 1220,
+        "height": 860
+      }
+    },
+    {
+      "lesson": "SC01",
+      "key": "card_alex_lima",
+      "source": "SC01 deck ppt/media/image24.png",
+      "source_md5": "3a11abd0f241871d4b7c7d54fb1a3e1c",
+      "sm": {
+        "path": "SC01/img/card_alex_lima.sm.webp",
+        "bytes": 8986,
+        "width": 640,
+        "height": 451
+      },
+      "lg": {
+        "path": "SC01/img/card_alex_lima.lg.webp",
+        "bytes": 18736,
+        "width": 1220,
+        "height": 860
+      }
+    },
+    {
+      "lesson": "SC01",
+      "key": "card_sara_costa",
+      "source": "SC01 deck ppt/media/image41.png",
+      "source_md5": "6dfcce1885d845ea71d93fb50d5ea6b9",
+      "sm": {
+        "path": "SC01/img/card_sara_costa.sm.webp",
+        "bytes": 8086,
+        "width": 640,
+        "height": 451
+      },
+      "lg": {
+        "path": "SC01/img/card_sara_costa.lg.webp",
+        "bytes": 16856,
+        "width": 1220,
+        "height": 860
+      }
+    },
+    {
+      "lesson": "SC01",
+      "key": "registration",
+      "source": "SC01 deck ppt/media/image25.png",
+      "source_md5": "0a652d8992e1caf3537f4d6392a0ef76",
+      "sm": {
+        "path": "SC01/img/registration.sm.webp",
+        "bytes": 34068,
+        "width": 640,
+        "height": 427
+      },
+      "lg": {
+        "path": "SC01/img/registration.lg.webp",
+        "bytes": 98472,
+        "width": 1280,
+        "height": 853
+      }
+    },
+    {
+      "lesson": "SC01",
+      "key": "mia_form",
+      "source": "SC01 deck ppt/media/image26.png",
+      "source_md5": "1717252c511c42d5d4028e3835219ee5",
+      "sm": {
+        "path": "SC01/img/mia_form.sm.webp",
+        "bytes": 30890,
+        "width": 640,
+        "height": 453
+      },
+      "lg": {
+        "path": "SC01/img/mia_form.lg.webp",
+        "bytes": 60198,
+        "width": 1155,
+        "height": 817
+      }
+    },
+    {
+      "lesson": "SC01",
+      "key": "mia_interviews_alex",
+      "source": "SC01 deck ppt/media/image27.png",
+      "source_md5": "e76d0f32fdbe5b51e261a122aba53f3e",
+      "sm": {
+        "path": "SC01/img/mia_interviews_alex.sm.webp",
+        "bytes": 30966,
+        "width": 640,
+        "height": 403
+      },
+      "lg": {
+        "path": "SC01/img/mia_interviews_alex.lg.webp",
+        "bytes": 58990,
+        "width": 1132,
+        "height": 712
+      }
+    },
+    {
+      "lesson": "SC01",
+      "key": "trio",
+      "source": "SC01 deck ppt/media/image28.jpg",
+      "source_md5": "0dd04d658fcf4e7fb514282f1eda0c08",
+      "sm": {
+        "path": "SC01/img/trio.sm.webp",
+        "bytes": 40614,
+        "width": 640,
+        "height": 512
+      },
+      "lg": {
+        "path": "SC01/img/trio.lg.webp",
+        "bytes": 95008,
+        "width": 1280,
+        "height": 1023
+      }
+    },
+    {
+      "lesson": "SC01",
+      "key": "alex_mia_joana",
+      "source": "SC01 deck ppt/media/image29.png",
+      "source_md5": "31cdea47e9e8f26380eccc56485bbaa8",
+      "sm": {
+        "path": "SC01/img/alex_mia_joana.sm.webp",
+        "bytes": 38614,
+        "width": 640,
+        "height": 453
+      },
+      "lg": {
+        "path": "SC01/img/alex_mia_joana.lg.webp",
+        "bytes": 78926,
+        "width": 1155,
+        "height": 817
+      }
+    },
+    {
+      "lesson": "SC01",
+      "key": "cafe",
+      "source": "SC01 deck ppt/media/image30.jpg",
+      "source_md5": "1cf25639f51e2a6f9a15075acc73102e",
+      "sm": {
+        "path": "SC01/img/cafe.sm.webp",
+        "bytes": 48094,
+        "width": 640,
+        "height": 553
+      },
+      "lg": {
+        "path": "SC01/img/cafe.lg.webp",
+        "bytes": 97676,
+        "width": 1145,
+        "height": 989
+      }
+    },
+    {
+      "lesson": "SC01",
+      "key": "host_form",
+      "source": "SC01 deck ppt/media/image32.png",
+      "source_md5": "7eb89a3d39f854206ff98dc64e77339c",
+      "sm": {
+        "path": "SC01/img/host_form.sm.webp",
+        "bytes": 37484,
+        "width": 640,
+        "height": 453
+      },
+      "lg": {
+        "path": "SC01/img/host_form.lg.webp",
+        "bytes": 83936,
+        "width": 1155,
+        "height": 817
+      }
+    },
+    {
+      "lesson": "SC01",
+      "key": "alex_mia",
+      "source": "SC01 deck ppt/media/image35.png",
+      "source_md5": "dfb9d1a61460f68ed4b3ba845f31614b",
+      "sm": {
+        "path": "SC01/img/alex_mia.sm.webp",
+        "bytes": 55506,
+        "width": 640,
+        "height": 689
+      },
+      "lg": {
+        "path": "SC01/img/alex_mia.lg.webp",
+        "bytes": 61232,
+        "width": 682,
+        "height": 734
+      }
+    },
+    {
+      "lesson": "SC01",
+      "key": "joana_photo",
+      "source": "SC01 deck ppt/media/image36.png",
+      "source_md5": "52a653227ae5dfcab8fd8d07e658e457",
+      "sm": {
+        "path": "SC01/img/joana_photo.sm.webp",
+        "bytes": 11088,
+        "width": 330,
+        "height": 315
+      },
+      "lg": {
+        "path": "SC01/img/joana_photo.lg.webp",
+        "bytes": 11088,
+        "width": 330,
+        "height": 315
+      }
+    },
+    {
+      "lesson": "SC01",
+      "key": "mia_registers_alex",
+      "source": "SC01 deck ppt/media/image37.png",
+      "source_md5": "8cea6f60a45e277f460f9d086378f420",
+      "sm": {
+        "path": "SC01/img/mia_registers_alex.sm.webp",
+        "bytes": 34476,
+        "width": 640,
+        "height": 689
+      },
+      "lg": {
+        "path": "SC01/img/mia_registers_alex.lg.webp",
+        "bytes": 36490,
+        "width": 682,
+        "height": 734
+      }
+    },
+    {
+      "lesson": "SC01",
+      "key": "car",
+      "source": "SC01 deck ppt/media/image38.jpg",
+      "source_md5": "902e443ceb14f10537c4dac6c27d7e67",
+      "sm": {
+        "path": "SC01/img/car.sm.webp",
+        "bytes": 17870,
+        "width": 640,
+        "height": 400
+      },
+      "lg": {
+        "path": "SC01/img/car.lg.webp",
+        "bytes": 55298,
+        "width": 1280,
+        "height": 799
+      }
+    },
+    {
+      "lesson": "SC01",
+      "key": "thanks",
+      "source": "SC01 deck ppt/media/image39.jpg",
+      "source_md5": "cea7bc8ef8971cb28c1db04af838d227",
+      "sm": {
+        "path": "SC01/img/thanks.sm.webp",
+        "bytes": 62638,
+        "width": 640,
+        "height": 723
+      },
+      "lg": {
+        "path": "SC01/img/thanks.lg.webp",
+        "bytes": 125002,
+        "width": 1145,
+        "height": 1294
+      }
+    },
+    {
+      "lesson": "SC01",
+      "key": "gcard_sara_dias",
+      "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
+      "lg": {
+        "path": "SC01/img/gcard_sara_dias.lg.webp",
+        "bytes": 34834,
+        "width": 1100,
+        "height": 703
+      },
+      "sm": {
+        "path": "SC01/img/gcard_sara_dias.sm.webp",
+        "bytes": 16612,
+        "width": 550,
+        "height": 352
+      }
+    },
+    {
+      "lesson": "SC01",
+      "key": "gcard_ines_costa",
+      "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
+      "lg": {
+        "path": "SC01/img/gcard_ines_costa.lg.webp",
+        "bytes": 30532,
+        "width": 1100,
+        "height": 705
+      },
+      "sm": {
+        "path": "SC01/img/gcard_ines_costa.sm.webp",
+        "bytes": 15652,
+        "width": 550,
+        "height": 352
+      }
+    },
+    {
+      "lesson": "SC01",
+      "key": "gcard_joana_mota",
+      "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
+      "lg": {
+        "path": "SC01/img/gcard_joana_mota.lg.webp",
+        "bytes": 36334,
+        "width": 1100,
+        "height": 705
+      },
+      "sm": {
+        "path": "SC01/img/gcard_joana_mota.sm.webp",
+        "bytes": 17728,
+        "width": 550,
+        "height": 352
+      }
+    },
+    {
+      "lesson": "SC01",
+      "key": "gcard_paulo_melo",
+      "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
+      "lg": {
+        "path": "SC01/img/gcard_paulo_melo.lg.webp",
+        "bytes": 35030,
+        "width": 1100,
+        "height": 705
+      },
+      "sm": {
+        "path": "SC01/img/gcard_paulo_melo.sm.webp",
+        "bytes": 17316,
+        "width": 550,
+        "height": 352
+      }
+    },
+    {
+      "lesson": "SC01",
+      "key": "gcard_daniel_pires",
+      "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
+      "lg": {
+        "path": "SC01/img/gcard_daniel_pires.lg.webp",
+        "bytes": 30424,
+        "width": 1100,
+        "height": 703
+      },
+      "sm": {
+        "path": "SC01/img/gcard_daniel_pires.sm.webp",
+        "bytes": 15574,
+        "width": 550,
+        "height": 352
+      }
+    },
+    {
+      "lesson": "SC01",
+      "key": "gcard_alex_lima",
+      "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
+      "lg": {
+        "path": "SC01/img/gcard_alex_lima.lg.webp",
+        "bytes": 32102,
+        "width": 1100,
+        "height": 703
+      },
+      "sm": {
+        "path": "SC01/img/gcard_alex_lima.sm.webp",
+        "bytes": 16014,
+        "width": 550,
+        "height": 352
+      }
+    },
+    {
+      "lesson": "SC01",
+      "key": "gcard_sara_costa",
+      "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
+      "lg": {
+        "path": "SC01/img/gcard_sara_costa.lg.webp",
+        "bytes": 31956,
+        "width": 1100,
+        "height": 703
+      },
+      "sm": {
+        "path": "SC01/img/gcard_sara_costa.sm.webp",
+        "bytes": 15850,
+        "width": 550,
+        "height": 352
+      }
+    },
+    {
+      "lesson": "SC01",
+      "key": "gcard_rui_neto",
+      "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
+      "lg": {
+        "path": "SC01/img/gcard_rui_neto.lg.webp",
+        "bytes": 20626,
+        "width": 1100,
+        "height": 705
+      },
+      "sm": {
+        "path": "SC01/img/gcard_rui_neto.sm.webp",
+        "bytes": 10038,
+        "width": 550,
+        "height": 352
+      }
+    },
+    {
+      "lesson": "SC01",
+      "key": "gcard_lucia_faria",
+      "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
+      "lg": {
+        "path": "SC01/img/gcard_lucia_faria.lg.webp",
+        "bytes": 21106,
+        "width": 1100,
+        "height": 705
+      },
+      "sm": {
+        "path": "SC01/img/gcard_lucia_faria.sm.webp",
+        "bytes": 10372,
+        "width": 550,
+        "height": 352
+      }
+    },
+    {
+      "lesson": "SC01",
+      "key": "gcard_tomas_vaz",
+      "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
+      "lg": {
+        "path": "SC01/img/gcard_tomas_vaz.lg.webp",
+        "bytes": 24510,
+        "width": 1100,
+        "height": 705
+      },
+      "sm": {
+        "path": "SC01/img/gcard_tomas_vaz.sm.webp",
+        "bytes": 11818,
+        "width": 550,
+        "height": 352
+      }
+    },
+    {
+      "lesson": "SC01",
+      "key": "gcard_ana_reis",
+      "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
+      "lg": {
+        "path": "SC01/img/gcard_ana_reis.lg.webp",
+        "bytes": 23050,
+        "width": 1100,
+        "height": 705
+      },
+      "sm": {
+        "path": "SC01/img/gcard_ana_reis.sm.webp",
+        "bytes": 11324,
+        "width": 550,
+        "height": 352
+      }
+    },
+    {
+      "lesson": "L01",
+      "key": "card_secret_sara",
+      "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
+      "lg": {
+        "path": "L01/img/card_secret_sara.lg.webp",
+        "bytes": 15176,
+        "width": 1100,
+        "height": 705
+      },
+      "sm": {
+        "path": "L01/img/card_secret_sara.sm.webp",
+        "bytes": 7344,
+        "width": 550,
+        "height": 352
+      }
+    },
+    {
+      "lesson": "L01",
+      "key": "card_role_mateus",
+      "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
+      "lg": {
+        "path": "L01/img/card_role_mateus.lg.webp",
+        "bytes": 24720,
+        "width": 1100,
+        "height": 705
+      },
+      "sm": {
+        "path": "L01/img/card_role_mateus.sm.webp",
+        "bytes": 11568,
+        "width": 550,
+        "height": 352
+      }
+    },
+    {
+      "lesson": "L01",
+      "key": "card_nia",
+      "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
+      "lg": {
+        "path": "L01/img/card_nia.lg.webp",
+        "bytes": 29612,
+        "width": 1100,
+        "height": 705
+      },
+      "sm": {
+        "path": "L01/img/card_nia.sm.webp",
+        "bytes": 12672,
+        "width": 550,
+        "height": 352
+      }
+    },
+    {
+      "lesson": "L01",
+      "key": "card_beatriz",
+      "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
+      "lg": {
+        "path": "L01/img/card_beatriz.lg.webp",
+        "bytes": 26662,
+        "width": 1100,
+        "height": 705
+      },
+      "sm": {
+        "path": "L01/img/card_beatriz.sm.webp",
+        "bytes": 12256,
+        "width": 550,
+        "height": 352
+      }
+    },
+    {
+      "lesson": "L01",
+      "key": "card_mia",
+      "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
+      "lg": {
+        "path": "L01/img/card_mia.lg.webp",
+        "bytes": 28496,
+        "width": 1100,
+        "height": 705
+      },
+      "sm": {
+        "path": "L01/img/card_mia.sm.webp",
+        "bytes": 12354,
+        "width": 550,
+        "height": 352
+      }
+    },
+    {
+      "lesson": "L01",
+      "key": "card_alex",
+      "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
+      "lg": {
+        "path": "L01/img/card_alex.lg.webp",
+        "bytes": 31556,
+        "width": 1100,
+        "height": 705
+      },
+      "sm": {
+        "path": "L01/img/card_alex.sm.webp",
+        "bytes": 12438,
+        "width": 550,
+        "height": 352
+      }
+    },
+    {
+      "lesson": "L01",
+      "key": "card_nia_reception",
+      "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
+      "lg": {
+        "path": "L01/img/card_nia_reception.lg.webp",
+        "bytes": 34064,
+        "width": 1100,
+        "height": 705
+      },
+      "sm": {
+        "path": "L01/img/card_nia_reception.sm.webp",
+        "bytes": 15096,
+        "width": 550,
+        "height": 352
+      }
+    },
+    {
+      "lesson": "L02",
+      "key": "card_you_ana",
+      "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
+      "lg": {
+        "path": "L02/img/card_you_ana.lg.webp",
+        "bytes": 16648,
+        "width": 1100,
+        "height": 705
+      },
+      "sm": {
+        "path": "L02/img/card_you_ana.sm.webp",
+        "bytes": 7980,
+        "width": 550,
+        "height": 352
+      }
+    },
+    {
+      "lesson": "L02",
+      "key": "card_beatriz",
+      "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
+      "lg": {
+        "path": "L02/img/card_beatriz.lg.webp",
+        "bytes": 28428,
+        "width": 1100,
+        "height": 705
+      },
+      "sm": {
+        "path": "L02/img/card_beatriz.sm.webp",
+        "bytes": 12956,
+        "width": 550,
+        "height": 352
+      }
+    },
+    {
+      "lesson": "L02",
+      "key": "card_mateus",
+      "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
+      "lg": {
+        "path": "L02/img/card_mateus.lg.webp",
+        "bytes": 26512,
+        "width": 1100,
+        "height": 705
+      },
+      "sm": {
+        "path": "L02/img/card_mateus.sm.webp",
+        "bytes": 12454,
+        "width": 550,
+        "height": 352
+      }
+    },
+    {
+      "lesson": "L02",
+      "key": "card_ana_brazil",
+      "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
+      "lg": {
+        "path": "L02/img/card_ana_brazil.lg.webp",
+        "bytes": 28124,
+        "width": 1100,
+        "height": 705
+      },
+      "sm": {
+        "path": "L02/img/card_ana_brazil.sm.webp",
+        "bytes": 12880,
+        "width": 550,
+        "height": 352
+      }
+    },
+    {
+      "lesson": "L02",
+      "key": "card_you_rita",
+      "source": "Gerado no modelo do cartão Fixe Learning (SC01/card_joana_mota)",
+      "lg": {
+        "path": "L02/img/card_you_rita.lg.webp",
+        "bytes": 17206,
+        "width": 1100,
+        "height": 705
+      },
+      "sm": {
+        "path": "L02/img/card_you_rita.sm.webp",
+        "bytes": 8224,
+        "width": 550,
+        "height": 352
+      }
+    },
+    {
+      "lesson": "L01",
+      "key": "howmany_bag",
+      "source": "Gerado com IA (ElevenLabs, gpt-image-2) e montado com 1 cópia(s) — scripts/make-howmany.py",
+      "lg": {
+        "path": "L01/img/howmany_bag.lg.webp",
+        "bytes": 24288,
+        "width": 1200,
+        "height": 800
+      },
+      "sm": {
+        "path": "L01/img/howmany_bag.sm.webp",
+        "bytes": 9830,
+        "width": 600,
+        "height": 400
+      }
+    },
+    {
+      "lesson": "L01",
+      "key": "howmany_computer",
+      "source": "Gerado com IA (ElevenLabs, gpt-image-2) e montado com 2 cópia(s) — scripts/make-howmany.py",
+      "lg": {
+        "path": "L01/img/howmany_computer.lg.webp",
+        "bytes": 32090,
+        "width": 1200,
+        "height": 800
+      },
+      "sm": {
+        "path": "L01/img/howmany_computer.sm.webp",
+        "bytes": 14524,
+        "width": 600,
+        "height": 400
+      }
+    },
+    {
+      "lesson": "L01",
+      "key": "howmany_phone",
+      "source": "Gerado com IA (ElevenLabs, gpt-image-2) e montado com 3 cópia(s) — scripts/make-howmany.py",
+      "lg": {
+        "path": "L01/img/howmany_phone.lg.webp",
+        "bytes": 22720,
+        "width": 1200,
+        "height": 800
+      },
+      "sm": {
+        "path": "L01/img/howmany_phone.sm.webp",
+        "bytes": 10894,
+        "width": 600,
+        "height": 400
+      }
+    },
+    {
+      "lesson": "L01",
+      "key": "howmany_apple",
+      "source": "Gerado com IA (ElevenLabs, gpt-image-2) e montado com 4 cópia(s) — scripts/make-howmany.py",
+      "lg": {
+        "path": "L01/img/howmany_apple.lg.webp",
+        "bytes": 32204,
+        "width": 1200,
+        "height": 800
+      },
+      "sm": {
+        "path": "L01/img/howmany_apple.sm.webp",
+        "bytes": 11796,
+        "width": 600,
+        "height": 400
+      }
+    },
+    {
+      "lesson": "L01",
+      "key": "howmany_book",
+      "source": "Gerado com IA (ElevenLabs, gpt-image-2) e montado com 5 cópia(s) — scripts/make-howmany.py",
+      "lg": {
+        "path": "L01/img/howmany_book.lg.webp",
+        "bytes": 41122,
+        "width": 1200,
+        "height": 800
+      },
+      "sm": {
+        "path": "L01/img/howmany_book.sm.webp",
+        "bytes": 14252,
+        "width": 600,
+        "height": 400
+      }
+    },
+    {
+      "lesson": "L01",
+      "key": "howmany_chair",
+      "source": "Gerado com IA (ElevenLabs, gpt-image-2) e montado com 6 cópia(s) — scripts/make-howmany.py",
+      "lg": {
+        "path": "L01/img/howmany_chair.lg.webp",
+        "bytes": 44690,
+        "width": 1200,
+        "height": 800
+      },
+      "sm": {
+        "path": "L01/img/howmany_chair.sm.webp",
+        "bytes": 18244,
+        "width": 600,
+        "height": 400
+      }
+    },
+    {
+      "lesson": "L01",
+      "key": "howmany_pen",
+      "source": "Gerado com IA (ElevenLabs, gpt-image-2) e montado com 7 cópia(s) — scripts/make-howmany.py",
+      "lg": {
+        "path": "L01/img/howmany_pen.lg.webp",
+        "bytes": 31698,
+        "width": 1200,
+        "height": 800
+      },
+      "sm": {
+        "path": "L01/img/howmany_pen.sm.webp",
+        "bytes": 12450,
+        "width": 600,
+        "height": 400
+      }
+    },
+    {
+      "lesson": "L01",
+      "key": "howmany_cup",
+      "source": "Gerado com IA (ElevenLabs, gpt-image-2) e montado com 8 cópia(s) — scripts/make-howmany.py",
+      "lg": {
+        "path": "L01/img/howmany_cup.lg.webp",
+        "bytes": 34882,
+        "width": 1200,
+        "height": 800
+      },
+      "sm": {
+        "path": "L01/img/howmany_cup.sm.webp",
+        "bytes": 14124,
+        "width": 600,
+        "height": 400
+      }
+    },
+    {
+      "lesson": "L01",
+      "key": "howmany_banana",
+      "source": "Gerado com IA (ElevenLabs, gpt-image-2) e montado com 9 cópia(s) — scripts/make-howmany.py",
+      "lg": {
+        "path": "L01/img/howmany_banana.lg.webp",
+        "bytes": 23544,
+        "width": 1200,
+        "height": 800
+      },
+      "sm": {
+        "path": "L01/img/howmany_banana.sm.webp",
+        "bytes": 9956,
+        "width": 600,
+        "height": 400
+      }
+    },
+    {
+      "lesson": "L01",
+      "key": "howmany_car",
+      "source": "Gerado com IA (ElevenLabs, gpt-image-2) e montado com 10 cópia(s) — scripts/make-howmany.py",
+      "lg": {
+        "path": "L01/img/howmany_car.lg.webp",
+        "bytes": 55068,
+        "width": 1200,
+        "height": 800
+      },
+      "sm": {
+        "path": "L01/img/howmany_car.sm.webp",
+        "bytes": 20046,
+        "width": 600,
+        "height": 400
+      }
     }
-   },
-   "poster": "L02/video/L02_Countries_Song.poster.webp",
-   "captions": null
-  }
- ],
- "cards": [
-  {
-   "key": "alex_lima",
-   "source": "Final_Social_Club_01/07_Printables/Digital_Cards/SC01_Private_Card_Alex_Lima.png",
-   "path": "SC01/cards/alex_lima.webp",
-   "bytes": 21972
-  },
-  {
-   "key": "daniel_pires",
-   "source": "Final_Social_Club_01/07_Printables/Digital_Cards/SC01_Private_Card_Daniel_Pires.png",
-   "path": "SC01/cards/daniel_pires.webp",
-   "bytes": 21284
-  },
-  {
-   "key": "ines_costa",
-   "source": "Final_Social_Club_01/07_Printables/Digital_Cards/SC01_Private_Card_Ines_Costa.png",
-   "path": "SC01/cards/ines_costa.webp",
-   "bytes": 21308
-  },
-  {
-   "key": "joana_mota",
-   "source": "Final_Social_Club_01/07_Printables/Digital_Cards/SC01_Private_Card_Joana_Mota.png",
-   "path": "SC01/cards/joana_mota.webp",
-   "bytes": 24494
-  },
-  {
-   "key": "paulo_melo",
-   "source": "Final_Social_Club_01/07_Printables/Digital_Cards/SC01_Private_Card_Paulo_Melo.png",
-   "path": "SC01/cards/paulo_melo.webp",
-   "bytes": 24442
-  },
-  {
-   "key": "sara_costa",
-   "source": "Final_Social_Club_01/07_Printables/Digital_Cards/SC01_Private_Card_Sara_Costa.png",
-   "path": "SC01/cards/sara_costa.webp",
-   "bytes": 21854
-  },
-  {
-   "key": "sara_dias",
-   "source": "Final_Social_Club_01/07_Printables/Digital_Cards/SC01_Private_Card_Sara_Dias.png",
-   "path": "SC01/cards/sara_dias.webp",
-   "bytes": 22956
-  }
- ]
+  ],
+  "audio": [
+    {
+      "lesson": "L01",
+      "key": "L01_Dialogue_A",
+      "source": "Final_Lesson_01/05_Media/Audio/Dialogue_A.mp3",
+      "source_md5": "2283b3824cf699f4bcbd7800e0b3395c",
+      "duration": 15.1,
+      "original": "L01/audio/Dialogue_A.mp3",
+      "original_bytes": 242042,
+      "low": "L01/audio/Dialogue_A.low.mp3",
+      "low_bytes": 90819,
+      "captions": "L01/audio/Dialogue_A.vtt",
+      "cue_method": "elevenlabs-assembled",
+      "cues_verified_by_ear": false
+    },
+    {
+      "lesson": "L01",
+      "key": "L01_Dialogue_B",
+      "source": "Final_Lesson_01/05_Media/Audio/Dialogue_B.mp3",
+      "source_md5": "a9d828e7afd1933f4fe3edaef4b499df",
+      "duration": 15.18,
+      "original": "L01/audio/Dialogue_B.mp3",
+      "original_bytes": 243296,
+      "low": "L01/audio/Dialogue_B.low.mp3",
+      "low_bytes": 91290,
+      "captions": "L01/audio/Dialogue_B.vtt",
+      "cue_method": "elevenlabs-assembled",
+      "cues_verified_by_ear": false
+    },
+    {
+      "lesson": "L01",
+      "key": "L01_Dialogue_C",
+      "source": "Final_Lesson_01/05_Media/Audio/Dialogue_C.mp3",
+      "source_md5": "be413334a8d7251d3054da1964856409",
+      "duration": 6.24,
+      "original": "L01/audio/Dialogue_C.mp3",
+      "original_bytes": 100354,
+      "low": "L01/audio/Dialogue_C.low.mp3",
+      "low_bytes": 37686,
+      "captions": "L01/audio/Dialogue_C.vtt",
+      "cue_method": "elevenlabs-assembled",
+      "cues_verified_by_ear": false
+    },
+    {
+      "lesson": "L01",
+      "key": "L01_Dialogue_D",
+      "source": "Final_Lesson_01/05_Media/Audio/Dialogue_D.mp3",
+      "source_md5": "b4a5a03df4ac91f08d297cd9fd33369e",
+      "duration": 9.4,
+      "original": "L01/audio/Dialogue_D.mp3",
+      "original_bytes": 150927,
+      "low": "L01/audio/Dialogue_D.low.mp3",
+      "low_bytes": 56651,
+      "captions": "L01/audio/Dialogue_D.vtt",
+      "cue_method": "elevenlabs-assembled",
+      "cues_verified_by_ear": false
+    },
+    {
+      "lesson": "L01",
+      "key": "L01_Dialogue_E",
+      "source": "Final_Lesson_01/05_Media/Audio/Dialogue_E.mp3",
+      "source_md5": "e3a0a445cdf2877d030494337581275e",
+      "duration": 11.49,
+      "original": "L01/audio/Dialogue_E.mp3",
+      "original_bytes": 184364,
+      "low": "L01/audio/Dialogue_E.low.mp3",
+      "low_bytes": 69190,
+      "captions": "L01/audio/Dialogue_E.vtt",
+      "cue_method": "elevenlabs-assembled",
+      "cues_verified_by_ear": false
+    },
+    {
+      "lesson": "L01",
+      "key": "L01_Dialogue_F",
+      "source": "Final_Lesson_01/05_Media/Audio/Dialogue_F.mp3",
+      "source_md5": "b37209d155ac14638f906f09a07947fe",
+      "duration": 9.22,
+      "original": "L01/audio/Dialogue_F.mp3",
+      "original_bytes": 148001,
+      "low": "L01/audio/Dialogue_F.low.mp3",
+      "low_bytes": 55554,
+      "captions": "L01/audio/Dialogue_F.vtt",
+      "cue_method": "elevenlabs-assembled",
+      "cues_verified_by_ear": false
+    },
+    {
+      "lesson": "L01",
+      "key": "L01_Extra_A",
+      "source": "Final_Lesson_01/05_Media/Audio/Extra_A_New_Face.mp3",
+      "source_md5": "cf9d533f884df3bac503274341dc4585",
+      "duration": 10.0,
+      "original": "L01/audio/Extra_A_New_Face.mp3",
+      "original_bytes": 160540,
+      "low": "L01/audio/Extra_A_New_Face.low.mp3",
+      "low_bytes": 60256,
+      "captions": "L01/audio/Extra_A_New_Face.vtt",
+      "cue_method": "elevenlabs-assembled",
+      "cues_verified_by_ear": false
+    },
+    {
+      "lesson": "L01",
+      "key": "L01_Extra_B",
+      "source": "Final_Lesson_01/05_Media/Audio/Extra_B_Class_One_or_Two.mp3",
+      "source_md5": "6ec01f700aa501f872a3f6371c9b4e30",
+      "duration": 8.57,
+      "original": "L01/audio/Extra_B_Class_One_or_Two.mp3",
+      "original_bytes": 137552,
+      "low": "L01/audio/Extra_B_Class_One_or_Two.low.mp3",
+      "low_bytes": 51636,
+      "captions": "L01/audio/Extra_B_Class_One_or_Two.vtt",
+      "cue_method": "elevenlabs-assembled",
+      "cues_verified_by_ear": false
+    },
+    {
+      "lesson": "L01",
+      "key": "L01_Repeat_01D",
+      "source": "Final_Lesson_01/05_Media/Audio/Repeat_01D.mp3",
+      "source_md5": "fe278488937266ea8ae932f1421eb719",
+      "duration": 13.79,
+      "original": "L01/audio/Repeat_01D.mp3",
+      "original_bytes": 221144,
+      "low": "L01/audio/Repeat_01D.low.mp3",
+      "low_bytes": 82983,
+      "captions": "L01/audio/Repeat_01D.vtt",
+      "cue_method": "elevenlabs-assembled",
+      "cues_verified_by_ear": false
+    },
+    {
+      "lesson": "L01",
+      "key": "L01_Pronunciation_Name",
+      "source": "Final_Lesson_01/05_Media/Audio/Pronunciation_Name.mp3",
+      "source_md5": "8f637a4a7f49e0f0042690d0300c50ce",
+      "duration": 12.09,
+      "original": "L01/audio/Pronunciation_Name.mp3",
+      "original_bytes": 193977,
+      "low": "L01/audio/Pronunciation_Name.low.mp3",
+      "low_bytes": 72795,
+      "captions": "L01/audio/Pronunciation_Name.vtt",
+      "cue_method": "elevenlabs-assembled",
+      "cues_verified_by_ear": false
+    },
+    {
+      "lesson": "L01",
+      "key": "L01_Numbers",
+      "source": "Final_Lesson_01/05_Media/Audio/Numbers_0_10.mp3",
+      "source_md5": "d69e107bd8b7dc74e642c4ae56a5d4d1",
+      "duration": 20.51,
+      "original": "L01/audio/Numbers_0_10.mp3",
+      "original_bytes": 328559,
+      "low": "L01/audio/Numbers_0_10.low.mp3",
+      "low_bytes": 123263,
+      "captions": "L01/audio/Numbers_0_10.vtt",
+      "cue_method": "elevenlabs-assembled",
+      "cues_verified_by_ear": false
+    },
+    {
+      "lesson": "L01",
+      "key": "L01_Dictation",
+      "source": "Final_Lesson_01/05_Media/Audio/Dictation_01.mp3",
+      "source_md5": "3fecadf7e52810a937517f04b54fbe3e",
+      "duration": 14.55,
+      "original": "L01/audio/Dictation_01.mp3",
+      "original_bytes": 233265,
+      "low": "L01/audio/Dictation_01.low.mp3",
+      "low_bytes": 87528,
+      "captions": "L01/audio/Dictation_01.vtt",
+      "cue_method": "elevenlabs-assembled",
+      "cues_verified_by_ear": false
+    },
+    {
+      "lesson": "L02",
+      "key": "L02_A02A",
+      "source": "Final_Lesson_02/05_Media/Audio/A02A_Classroom_Two.mp3",
+      "source_md5": "1610970b25626f07d619785d28a42745",
+      "duration": 12.7,
+      "original": "L02/audio/A02A_Classroom_Two.mp3",
+      "original_bytes": 203590,
+      "low": "L02/audio/A02A_Classroom_Two.low.mp3",
+      "low_bytes": 76400,
+      "captions": "L02/audio/A02A_Classroom_Two.vtt",
+      "cue_method": "elevenlabs-assembled",
+      "cues_verified_by_ear": false
+    },
+    {
+      "lesson": "L02",
+      "key": "L02_A02C",
+      "source": "Final_Lesson_02/05_Media/Audio/A02C_Core_Pairs.mp3",
+      "source_md5": "608fb497ccbf16fe8cf775b0d94a6f09",
+      "duration": 21.97,
+      "original": "L02/audio/A02C_Core_Pairs.mp3",
+      "original_bytes": 351965,
+      "low": "L02/audio/A02C_Core_Pairs.low.mp3",
+      "low_bytes": 132041,
+      "captions": "L02/audio/A02C_Core_Pairs.vtt",
+      "cue_method": "elevenlabs-assembled",
+      "cues_verified_by_ear": false
+    },
+    {
+      "lesson": "L02",
+      "key": "L02_A02D_Words",
+      "source": "Final_Lesson_02/05_Media/Audio/A02D_Words.mp3",
+      "source_md5": "2b3a70b373419e65434daf9a143b7d9c",
+      "duration": 9.74,
+      "original": "L02/audio/A02D_Words.mp3",
+      "original_bytes": 156360,
+      "low": "L02/audio/A02D_Words.low.mp3",
+      "low_bytes": 58689,
+      "captions": "L02/audio/A02D_Words.vtt",
+      "cue_method": "elevenlabs-assembled",
+      "cues_verified_by_ear": false
+    },
+    {
+      "lesson": "L02",
+      "key": "L02_A02D_Dialogue",
+      "source": "Final_Lesson_02/05_Media/Audio/A02D_Dialogue.mp3",
+      "source_md5": "266882f909c011de531f9644f8f5d5c8",
+      "duration": 7.5,
+      "original": "L02/audio/A02D_Dialogue.mp3",
+      "original_bytes": 120416,
+      "low": "L02/audio/A02D_Dialogue.low.mp3",
+      "low_bytes": 45210,
+      "captions": "L02/audio/A02D_Dialogue.vtt",
+      "cue_method": "elevenlabs-assembled",
+      "cues_verified_by_ear": false
+    },
+    {
+      "lesson": "L02",
+      "key": "L02_A02F",
+      "source": "Final_Lesson_02/05_Media/Audio/A02F_Listen_and_Identify.mp3",
+      "source_md5": "4919f20f2d1b5ec62067155473c5d71a",
+      "duration": 26.12,
+      "original": "L02/audio/A02F_Listen_and_Identify.mp3",
+      "original_bytes": 418421,
+      "low": "L02/audio/A02F_Listen_and_Identify.low.mp3",
+      "low_bytes": 156961,
+      "captions": "L02/audio/A02F_Listen_and_Identify.vtt",
+      "cue_method": "elevenlabs-assembled",
+      "cues_verified_by_ear": false
+    },
+    {
+      "lesson": "L02",
+      "key": "L02_A02F_a",
+      "source": "Final_Lesson_02/05_Media/Audio/A02F_a_Follow_up.mp3",
+      "source_md5": "982d957961d8b5130b7cf03fc16a7bbd",
+      "duration": 29.02,
+      "original": "L02/audio/A02F_a_Follow_up.mp3",
+      "original_bytes": 464814,
+      "low": "L02/audio/A02F_a_Follow_up.low.mp3",
+      "low_bytes": 174359,
+      "captions": "L02/audio/A02F_a_Follow_up.vtt",
+      "cue_method": "elevenlabs-assembled",
+      "cues_verified_by_ear": false
+    },
+    {
+      "lesson": "L02",
+      "key": "L02_X1",
+      "source": "Final_Lesson_02/05_Media/Audio/A02X1_A_New_Classmate.mp3",
+      "source_md5": "107ee876aadad4da87fd70ae239ebd6b",
+      "duration": 18.55,
+      "original": "L02/audio/A02X1_A_New_Classmate.mp3",
+      "original_bytes": 297213,
+      "low": "L02/audio/A02X1_A_New_Classmate.low.mp3",
+      "low_bytes": 111508,
+      "captions": "L02/audio/A02X1_A_New_Classmate.vtt",
+      "cue_method": "elevenlabs-assembled",
+      "cues_verified_by_ear": false
+    },
+    {
+      "lesson": "L02",
+      "key": "L02_X2",
+      "source": "Final_Lesson_02/05_Media/Audio/A02X2_Same_Country.mp3",
+      "source_md5": "3337ac25622fea61d3023a7d4c4a90a5",
+      "duration": 8.78,
+      "original": "L02/audio/A02X2_Same_Country.mp3",
+      "original_bytes": 140896,
+      "low": "L02/audio/A02X2_Same_Country.low.mp3",
+      "low_bytes": 52890,
+      "captions": "L02/audio/A02X2_Same_Country.vtt",
+      "cue_method": "elevenlabs-assembled",
+      "cues_verified_by_ear": false
+    },
+    {
+      "lesson": "L02",
+      "key": "L02_X4",
+      "source": "Final_Lesson_02/05_Media/Audio/A02X4_Ask_and_Answer.mp3",
+      "source_md5": "42a0880fb1869a00070bfc45c6c03f84",
+      "duration": 12.36,
+      "original": "L02/audio/A02X4_Ask_and_Answer.mp3",
+      "original_bytes": 198156,
+      "low": "L02/audio/A02X4_Ask_and_Answer.low.mp3",
+      "low_bytes": 74362,
+      "captions": "L02/audio/A02X4_Ask_and_Answer.vtt",
+      "cue_method": "elevenlabs-assembled",
+      "cues_verified_by_ear": false
+    },
+    {
+      "lesson": "SC01",
+      "key": "SC01_Joana",
+      "source": "Final_Social_Club_01/05_Media/Audio/SC01_01_Where_Is_She_From_Joana.mp3",
+      "source_md5": "4aa69383fb5a23bf0c47f16d68400087",
+      "duration": 4.36,
+      "original": "SC01/audio/SC01_01_Where_Is_She_From_Joana.mp3",
+      "original_bytes": 70261,
+      "low": "SC01/audio/SC01_01_Where_Is_She_From_Joana.low.mp3",
+      "low_bytes": 26401,
+      "captions": "SC01/audio/SC01_01_Where_Is_She_From_Joana.vtt",
+      "cue_method": "elevenlabs-assembled",
+      "cues_verified_by_ear": false
+    },
+    {
+      "lesson": "SC01",
+      "key": "SC01_Paulo",
+      "source": "Final_Social_Club_01/05_Media/Audio/SC01_02_Where_Is_He_From_Paulo.mp3",
+      "source_md5": "671726a9d1abe5fd17e0023babbb1a3d",
+      "duration": 3.16,
+      "original": "SC01/audio/SC01_02_Where_Is_He_From_Paulo.mp3",
+      "original_bytes": 51035,
+      "low": "SC01/audio/SC01_02_Where_Is_He_From_Paulo.low.mp3",
+      "low_bytes": 19192,
+      "captions": "SC01/audio/SC01_02_Where_Is_He_From_Paulo.vtt",
+      "cue_method": "elevenlabs-assembled",
+      "cues_verified_by_ear": false
+    },
+    {
+      "lesson": "SC01",
+      "key": "SC01_Lima",
+      "source": "Final_Social_Club_01/05_Media/Audio/SC01_03_Listen_and_Choose_Lima.mp3",
+      "source_md5": "8456f545ccea74a9ac5c79917c043e35",
+      "duration": 3.03,
+      "original": "SC01/audio/SC01_03_Listen_and_Choose_Lima.mp3",
+      "original_bytes": 48945,
+      "low": "SC01/audio/SC01_03_Listen_and_Choose_Lima.low.mp3",
+      "low_bytes": 18408,
+      "captions": "SC01/audio/SC01_03_Listen_and_Choose_Lima.vtt",
+      "cue_method": "elevenlabs-assembled",
+      "cues_verified_by_ear": false
+    },
+    {
+      "lesson": "SC01",
+      "key": "SC01_Registration",
+      "source": "Final_Social_Club_01/05_Media/Audio/SC01_04_Registration_Dialogue.mp3",
+      "source_md5": "6aff25c9df9d108a9a9303b75ff7c3e1",
+      "duration": 26.85,
+      "original": "SC01/audio/SC01_04_Registration_Dialogue.mp3",
+      "original_bytes": 430124,
+      "low": "SC01/audio/SC01_04_Registration_Dialogue.low.mp3",
+      "low_bytes": 161350,
+      "captions": "SC01/audio/SC01_04_Registration_Dialogue.vtt",
+      "cue_method": "elevenlabs-assembled",
+      "cues_verified_by_ear": false
+    },
+    {
+      "lesson": "SC01",
+      "key": "SC01_Introduce",
+      "source": "Final_Social_Club_01/05_Media/Audio/SC01_05_Introduce_Someone.mp3",
+      "source_md5": "32a4d82175cb413f1ca354a651590cb9",
+      "duration": 11.68,
+      "original": "SC01/audio/SC01_05_Introduce_Someone.mp3",
+      "original_bytes": 187289,
+      "low": "SC01/audio/SC01_05_Introduce_Someone.low.mp3",
+      "low_bytes": 70287,
+      "captions": "SC01/audio/SC01_05_Introduce_Someone.vtt",
+      "cue_method": "elevenlabs-assembled",
+      "cues_verified_by_ear": false
+    },
+    {
+      "lesson": "SC01",
+      "key": "SC01_Ines",
+      "source": "Final_Social_Club_01/05_Media/Audio/SC01_Ines.mp3",
+      "source_md5": "89a0693eb80bfecf0dd9acc790c913a1",
+      "duration": 3.68,
+      "original": "SC01/audio/SC01_Ines.mp3",
+      "original_bytes": 59394,
+      "low": "SC01/audio/SC01_Ines.low.mp3",
+      "low_bytes": 22326,
+      "captions": "SC01/audio/SC01_Ines.vtt",
+      "cue_method": "elevenlabs-assembled",
+      "cues_verified_by_ear": false
+    },
+    {
+      "lesson": "SC01",
+      "key": "SC01_Carlos",
+      "source": "Final_Social_Club_01/05_Media/Audio/SC01_Carlos.mp3",
+      "source_md5": "267ed9e8603423027d94e9acfd0630c3",
+      "duration": 3.0,
+      "original": "SC01/audio/SC01_Carlos.mp3",
+      "original_bytes": 48527,
+      "low": "SC01/audio/SC01_Carlos.low.mp3",
+      "low_bytes": 18251,
+      "captions": "SC01/audio/SC01_Carlos.vtt",
+      "cue_method": "elevenlabs-assembled",
+      "cues_verified_by_ear": false
+    },
+    {
+      "lesson": "L01",
+      "key": "L01_HowMany",
+      "source": "Final_Lesson_01/05_Media/Audio/HowMany.mp3",
+      "source_md5": "8b49d3531b43ead84b0969d54e427e2e",
+      "duration": 21.58,
+      "original": "L01/audio/HowMany.mp3",
+      "original_bytes": 345696,
+      "low": "L01/audio/HowMany.low.mp3",
+      "low_bytes": 129690,
+      "captions": "L01/audio/HowMany.vtt",
+      "cue_method": "elevenlabs-assembled",
+      "cues_verified_by_ear": false
+    }
+  ],
+  "video": [
+    {
+      "lesson": "L01",
+      "key": "L01_Video_Silent",
+      "source": "Final_Lesson_01/05_Media/Video/L01_Video_Silent.mp4",
+      "source_md5": "b4da731c8f3ff6992d5e89993fd0dc66",
+      "duration": 45.93,
+      "has_audio": false,
+      "renditions": {
+        "540p": {
+          "path": "L01/video/L01_Video_Silent.540p.mp4",
+          "bytes": 2823532
+        },
+        "360p": {
+          "path": "L01/video/L01_Video_Silent.360p.mp4",
+          "bytes": 1214125
+        }
+      },
+      "poster": "L01/video/L01_Video_Silent.poster.webp",
+      "captions": null
+    },
+    {
+      "lesson": "L01",
+      "key": "L01_Video_Extract",
+      "source": "Final_Lesson_01/05_Media/Video/L01_Video_Extract_0015-0035.mp4",
+      "source_md5": "6d232431df2474619ee05ff8ef35177c",
+      "duration": 20.0,
+      "has_audio": true,
+      "renditions": {
+        "540p": {
+          "path": "L01/video/L01_Video_Extract.540p.mp4",
+          "bytes": 1466586
+        },
+        "360p": {
+          "path": "L01/video/L01_Video_Extract.360p.mp4",
+          "bytes": 722708
+        }
+      },
+      "poster": "L01/video/L01_Video_Extract.poster.webp",
+      "captions": null
+    },
+    {
+      "lesson": "L02",
+      "key": "L02_Where_Are_You_From",
+      "source": "Final_Lesson_02/05_Media/Video/L02_Where_Are_You_From.mp4",
+      "source_md5": "c15fdb71c8f2ae27d14d38dc63dc6df1",
+      "duration": 87.21,
+      "has_audio": true,
+      "renditions": {
+        "540p": {
+          "path": "L02/video/L02_Where_Are_You_From.540p.mp4",
+          "bytes": 5926382
+        },
+        "360p": {
+          "path": "L02/video/L02_Where_Are_You_From.360p.mp4",
+          "bytes": 2811763
+        }
+      },
+      "poster": "L02/video/L02_Where_Are_You_From.poster.webp",
+      "captions": null
+    },
+    {
+      "lesson": "L02",
+      "key": "L02_Countries_Song",
+      "source": "Final_Lesson_02/05_Media/Video/L02_Countries_Song.mp4",
+      "source_md5": "45561d4fc218478ee23d245b09b5ba01",
+      "duration": 207.65,
+      "has_audio": true,
+      "renditions": {
+        "540p": {
+          "path": "L02/video/L02_Countries_Song.540p.mp4",
+          "bytes": 6620459
+        },
+        "360p": {
+          "path": "L02/video/L02_Countries_Song.360p.mp4",
+          "bytes": 3778317
+        }
+      },
+      "poster": "L02/video/L02_Countries_Song.poster.webp",
+      "captions": null
+    }
+  ],
+  "cards": [
+    {
+      "key": "alex_lima",
+      "source": "Final_Social_Club_01/07_Printables/Digital_Cards/SC01_Private_Card_Alex_Lima.png",
+      "path": "SC01/cards/alex_lima.webp",
+      "bytes": 21972
+    },
+    {
+      "key": "daniel_pires",
+      "source": "Final_Social_Club_01/07_Printables/Digital_Cards/SC01_Private_Card_Daniel_Pires.png",
+      "path": "SC01/cards/daniel_pires.webp",
+      "bytes": 21284
+    },
+    {
+      "key": "ines_costa",
+      "source": "Final_Social_Club_01/07_Printables/Digital_Cards/SC01_Private_Card_Ines_Costa.png",
+      "path": "SC01/cards/ines_costa.webp",
+      "bytes": 21308
+    },
+    {
+      "key": "joana_mota",
+      "source": "Final_Social_Club_01/07_Printables/Digital_Cards/SC01_Private_Card_Joana_Mota.png",
+      "path": "SC01/cards/joana_mota.webp",
+      "bytes": 24494
+    },
+    {
+      "key": "paulo_melo",
+      "source": "Final_Social_Club_01/07_Printables/Digital_Cards/SC01_Private_Card_Paulo_Melo.png",
+      "path": "SC01/cards/paulo_melo.webp",
+      "bytes": 24442
+    },
+    {
+      "key": "sara_costa",
+      "source": "Final_Social_Club_01/07_Printables/Digital_Cards/SC01_Private_Card_Sara_Costa.png",
+      "path": "SC01/cards/sara_costa.webp",
+      "bytes": 21854
+    },
+    {
+      "key": "sara_dias",
+      "source": "Final_Social_Club_01/07_Printables/Digital_Cards/SC01_Private_Card_Sara_Dias.png",
+      "path": "SC01/cards/sara_dias.webp",
+      "bytes": 22956
+    }
+  ]
 }

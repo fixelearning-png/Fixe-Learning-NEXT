@@ -819,3 +819,17 @@ html.fl-fs .player .stage { max-width: 1500px; max-height: calc(100vh - 20px) !i
 .repeatrow .msg.me { position: relative; border-bottom-right-radius: 18px; border-bottom-left-radius: 6px; }
 .repeatrow .msg.me::after { right: auto; left: -9px; top: auto; bottom: 10px; border: 8px solid transparent; border-right-color: var(--orange); border-left: 0; }
 .rollup .solo .rollbox { width: min(560px, 100%); margin: 0 auto; }
+
+/* grelha de gramática: uma linha por pessoa, uma coluna por regra, dois exemplos que se ouvem */
+.ggrid { display: grid; grid-template-columns: auto repeat(var(--cols), minmax(0, 1fr)); gap: 8px; width: 100%; max-width: 980px; margin: 0 auto; }
+.ggrid .gh { font-size: .78rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted, #5b6b82); padding: 4px 10px; align-self: end; }
+.ggrid .gsubj { display: flex; align-items: center; justify-content: center; padding: 10px 14px; border-radius: 12px; background: var(--navy); color: #fff; font-weight: 800; font-size: 1.05rem; text-align: center; }
+.ggrid .gcell { display: flex; flex-direction: column; gap: 6px; padding: 8px; border-radius: 12px; background: #f4f7fc; border: 1px solid #e3e9f3; }
+.ggrid .gex { display: block; width: 100%; text-align: left; padding: 8px 10px; border-radius: 9px; background: #fff; border: 1px solid #e3e9f3; font-size: 1.02rem; line-height: 1.3; cursor: pointer; }
+.ggrid .gex:hover { border-color: var(--orange); }
+@media (max-width: 760px) {
+  .ggrid { grid-template-columns: 1fr; }
+  .ggrid .gh { display: none; }
+  .ggrid .gsubj { justify-content: flex-start; margin-top: 10px; }
+  .ggrid .gcell::before { content: attr(data-col); font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted, #5b6b82); }
+}

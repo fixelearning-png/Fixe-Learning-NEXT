@@ -19,6 +19,7 @@ export type ChoiceItem = {
   image?: string;
   audio?: string;
   cue?: number; // reproduzir só esta fala do áudio
+  after?: { audio: string; cue?: number }; // áudio da resposta certa, ouvido depois de responder
   options: string[];
   task?: TaskName; // instrução-padrão com sticker
   optionImages?: Record<string, string>; // imagem (ex.: bandeira) ao lado de cada opção
@@ -107,7 +108,7 @@ export type ActivityContent = { block?: string } & (
       roles?: string[];
       speakAs?: string; // diálogo falado: o aluno diz as falas desta personagem
     }
-  | { type: 'grammar'; table?: { head: string[]; rows: string[][] }; panels?: { title: string; rows: string[]; note?: string; image?: string; pics?: string[] }[]; example?: Line[]; rule?: string }
+  | { type: 'grammar'; table?: { head: string[]; rows: (string | string[])[][] }; panels?: { title: string; rows: string[]; note?: string; image?: string; pics?: string[] }[]; example?: Line[]; rule?: string }
   | { type: 'flashcards'; audio?: string; cards: { image?: string; flag?: string; front: string; back: string; cue?: number; label?: string }[] }
   | { type: 'form'; image?: string; title: string; host: string; guest: string; steps: FormStep[]; swap?: { card: GuestCard; questions: { t: string; audio?: string; cue?: number; model: string }[] } }
   | { type: 'spell_cards'; model: Line[]; cards: GuestCard[]; hostTask?: { audio: string; cue: number; answer: string[]; prompt: string; prompt_pt?: string }; askAudio?: { audio: string; cues: number[] } }
