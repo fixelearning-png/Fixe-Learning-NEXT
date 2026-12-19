@@ -96,7 +96,7 @@ export type ActivityContent = { block?: string } & (
     }
   | { type: 'gapfill'; bank?: string[]; items: GapItem[]; note?: string }
   | { type: 'typed'; image?: string; audio?: string; transcriptAfter?: boolean; items: TypedItem[] }
-  | { type: 'listen_repeat'; audio: string; image?: string; words?: { label: string; sub?: string; cue: number }[]; tip_en?: string; tip_pt?: string; speak?: boolean }
+  | { type: 'listen_repeat'; audio: string; image?: string; words?: { label: string; sub?: string; cue: number }[]; tip_en?: string; tip_pt?: string; speak?: boolean; grid?: boolean }
   | { type: 'oral'; image?: string; steps: OralStepSeed[] }
   | {
       type: 'dialogue';

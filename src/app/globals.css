@@ -843,3 +843,14 @@ html.fl-fs .player .stage { max-width: 1500px; max-height: calc(100vh - 20px) !i
 .infoactions { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .infolang { border: 0; background: #eef3fb; color: var(--navy); font-weight: 700; font-size: .85rem; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
 .infoclose { border: 0; background: none; color: var(--muted, #5b6b82); font-size: 1rem; cursor: pointer; padding: 4px 6px; }
+
+/* grelha de números: tocar num cartão diz só esse número */
+.tilegrid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; width: min(820px, 100%); margin: 0 auto; }
+.tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 16px 6px; border-radius: 16px; border: 2px solid #e3e9f3; background: #fff; cursor: pointer; transition: transform .12s, border-color .2s, background .2s; position: relative; }
+.tile:hover { border-color: var(--orange); transform: translateY(-2px); }
+.tile .tbig { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; color: var(--navy); line-height: 1; }
+.tile .tsub { font-size: 1rem; font-weight: 600; color: var(--muted, #5b6b82); }
+.tile.on { border-color: var(--orange); background: #fff4ea; transform: scale(1.05); }
+.tile.heard::after { content: '✓'; position: absolute; top: 6px; right: 8px; font-size: .8rem; font-weight: 800; color: var(--ok, #1a7f45); }
+.listenall { display: inline-flex; align-items: center; gap: 8px; }
+@media (max-width: 760px) { .tilegrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .tile { padding: 12px 4px; } }

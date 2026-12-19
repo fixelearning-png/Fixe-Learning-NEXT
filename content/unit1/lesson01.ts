@@ -105,9 +105,9 @@ export const lesson01: LessonSeed = {
     },
     {
       slug: 'numeros', title: 'Numbers 0–10', stage: 'model', slides: '16 (e 47, revisão opcional)',
-      instructions_en: 'Listen and say.', instructions_pt: 'Ouve e diz em voz alta.',
+      instructions_en: 'Tap a number and listen.', instructions_pt: 'Toca num número e ouve.',
       content: { block: 'Numbers 0–10',
-        type: 'listen_repeat', speak: true, audio: 'L01_Numbers',
+        type: 'listen_repeat', grid: true, audio: 'L01_Numbers',
         words: ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'].map((w, i) => ({ label: String(i), sub: w, cue: i })),
       },
     },

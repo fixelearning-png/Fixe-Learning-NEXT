@@ -28,6 +28,7 @@ export type Card = {
   passage?: { image?: string; lines: string[] }[];
   bubbles?: Bubble[]; // contexto (falas) mostrado por cima da pergunta
   progressive?: boolean; // diálogo: as falas aparecem enquanto o áudio toca
+  tiles?: { label: string; sub?: string; cue: number }[]; // grelha de palavras que se ouvem (ex.: números 0–10)
   rollup?: boolean; // fim de diálogo completo: guião inteiro ao lado da foto, a subir devagar com o áudio
   prompt?: string; prompt_pt?: string;
   gap?: { before: string; after: string };
@@ -156,6 +157,8 @@ export function buildCards(act: { slug: string; content: ActivityContent; title?
       break;
     case 'listen_repeat': {
       const q = cues(c.audio);
+      // Grelha: todas as palavras num só ecrã; tocar numa diz só essa, e há um botão para ouvir todas (revisão).
+      if (c.grid && c.words) { out.push({ id: id('grid'), kind: 'info', tiles: c.words, audio: c.audio, task: 'listen' }); break; }
       if (c.speak && (c.words || q.length)) {
         // Piloto da fala: ouvir o modelo e dizer (microfone é a tarefa principal, com correcção).
         if (c.words) c.words.forEach((w: any) => out.push({ id: id(`w${w.cue}`), kind: 'speak', step: 'repeat', big: w.label, sub: w.sub, say: w.sub ?? w.label, audio: c.audio, cue: w.cue, autoplay: true }));

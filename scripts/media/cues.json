@@ -306,63 +306,63 @@
   },
   "L01_Numbers": {
     "file": "Final_Lesson_01/05_Media/Audio/Numbers_0_10.mp3",
-    "duration": 20.51,
+    "duration": 15.78,
     "ok": true,
     "cues": [
       {
         "start": 0.35,
-        "end": 0.99,
-        "text": "Teacher: Zero."
+        "end": 1.0,
+        "text": "Narrator: Zero."
       },
       {
-        "start": 2.34,
-        "end": 2.82,
-        "text": "Teacher: One."
+        "start": 1.7,
+        "end": 2.34,
+        "text": "Narrator: One."
       },
       {
-        "start": 4.17,
-        "end": 4.58,
-        "text": "Teacher: Two."
+        "start": 3.04,
+        "end": 3.72,
+        "text": "Narrator: Two."
       },
       {
-        "start": 5.93,
-        "end": 6.47,
-        "text": "Teacher: Three."
+        "start": 4.42,
+        "end": 5.07,
+        "text": "Narrator: Three."
       },
       {
-        "start": 7.82,
-        "end": 8.53,
-        "text": "Teacher: Four."
+        "start": 5.77,
+        "end": 6.54,
+        "text": "Narrator: Four."
       },
       {
-        "start": 9.88,
-        "end": 10.4,
-        "text": "Teacher: Five."
+        "start": 7.24,
+        "end": 7.92,
+        "text": "Narrator: Five."
       },
       {
-        "start": 11.75,
-        "end": 12.42,
-        "text": "Teacher: Six."
+        "start": 8.62,
+        "end": 9.42,
+        "text": "Narrator: Six."
       },
       {
-        "start": 13.77,
-        "end": 14.44,
-        "text": "Teacher: Seven."
+        "start": 10.12,
+        "end": 11.03,
+        "text": "Narrator: Seven."
       },
       {
-        "start": 15.79,
-        "end": 16.2,
-        "text": "Teacher: Eight."
+        "start": 11.73,
+        "end": 12.43,
+        "text": "Narrator: Eight."
       },
       {
-        "start": 17.55,
-        "end": 18.07,
-        "text": "Teacher: Nine."
+        "start": 13.13,
+        "end": 13.87,
+        "text": "Narrator: Nine."
       },
       {
-        "start": 19.42,
-        "end": 19.97,
-        "text": "Teacher: Ten."
+        "start": 14.57,
+        "end": 15.25,
+        "text": "Narrator: Ten."
       }
     ],
     "method": "elevenlabs-assembled"

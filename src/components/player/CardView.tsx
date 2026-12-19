@@ -129,7 +129,48 @@ function ContinueBtn({ onClick, disabled, label = 'Continue' }: { onClick: () =>
 const Timeline = ({ ms, ok }: { ms: number; ok: boolean }) => <span className={`timeline ${ok ? 'ok' : 'bad'}`} style={{ animationDuration: `${ms}ms` }} aria-hidden />;
 
 export default function CardView(props: Props) {
-  return props.card.kind === 'speak' ? <SpeakCard {...props} /> : props.card.rollup ? <RollupCard {...props} /> : <CardInner {...props} />;
+  return props.card.kind === 'speak' ? <SpeakCard {...props} /> : props.card.rollup ? <RollupCard {...props} /> : props.card.tiles ? <TilesCard {...props} /> : <CardInner {...props} />;
+}
+
+/** Grelha de palavras (ex.: números 0–10): cada cartão diz só a sua palavra; «Listen to all» toca todas de seguida. */
+function TilesCard({ card, media, onDone }: Props) {
+  const { play, stop } = useAudio();
+  const tiles = card.tiles ?? [];
+  const m = aud(media, card.audio);
+  const [cur, setCur] = useState<number | null>(null);
+  const [heard, setHeard] = useState<Set<number>>(new Set());
+  const run = useRef(0);
+  useEffect(() => () => { run.current++; stop(); }, [stop]);
+  const one = async (i: number) => {
+    const my = ++run.current; stop(); setCur(i); setHeard((h) => new Set(h).add(i));
+    if (m) await play(m, tiles[i].cue);
+    if (run.current === my) setCur(null);
+  };
+  const all = async () => {
+    const my = ++run.current; stop();
+    for (let i = 0; i < tiles.length && run.current === my; i++) {
+      setCur(i); setHeard((h) => new Set(h).add(i));
+      if (m) await play(m, tiles[i].cue); else await wait(800);
+      await wait(250);
+    }
+    if (run.current === my) setCur(null);
+  };
+  return (
+    <div className="cardbody tilescard" lang="en-GB">
+      <div className="tilegrid">
+        {tiles.map((t, i) => (
+          <button key={i} type="button" className={`tile ${cur === i ? 'on' : ''} ${heard.has(i) ? 'heard' : ''}`} onClick={() => one(i)} aria-label={t.sub ?? t.label}>
+            <span className="tbig">{t.label}</span>{t.sub && <span className="tsub">{t.sub}</span>}
+          </button>
+        ))}
+      </div>
+      <div className="chatbar">
+        <button type="button" className="btn ghost listenall" onClick={all}><Sticker name="audio" size={24} tone="line" /> Listen to all</button>
+        <span className="grow" />
+        <ContinueBtn onClick={() => { run.current++; stop(); onDone({}); }} />
+      </div>
+    </div>
+  );
 }
 
 /** Guião da conversa completa ao lado da foto: cada fala acende enquanto toca e o texto sobe devagar. */
